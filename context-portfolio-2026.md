@@ -31,4 +31,4 @@
 - Interviews come from the site: a recruiter or hiring manager replies after viewing it.
 
 ## Open questions
-- Is the first-screen role line right: a frontend developer, 4+ years, open to product engineer roles?
+- Is the first-screen role line right: a frontend-leaning full-stack engineer, 4+ years, open to product engineer roles?
