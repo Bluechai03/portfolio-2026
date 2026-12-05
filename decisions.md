@@ -63,3 +63,9 @@
 - Why: the title and preview are the first thing a recruiter sees from a shared link, and they should name the target role like the hero does.
 - Rejected: keeping the old title, because it would disagree with the hero.
 - Rests on: evaluation-first-screen-portfolio.md, finding 1.
+
+## 2026-12-05 · Current title is frontend-leaning full-stack engineer; product engineer stays the target
+- Decided by: the designer
+- Why: the day job includes the server side of Next.js products (API routes, route handlers, server actions, JWT auth, internal API integrations), so "frontend developer" undersells it. The label keeps frontend first, and the first screen still names the product engineer target.
+- Rejected: claiming "product engineer" as the current title, because the work history does not back it; a longer line with "product-minded" and the target role, because it was confusing on the first screen. No claim of databases, standalone backend services, queues or monitoring.
+- Rests on: the Product engineer journey doc (role update, 2026-12-05). Supersedes the 2026-11-19 role-line decisions for the title wording only.

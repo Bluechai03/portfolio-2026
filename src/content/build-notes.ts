@@ -35,7 +35,7 @@ export const buildNotes = {
       items: [
         {
           title: "The first screen names my real title",
-          text: "The site says I've been a frontend developer since 2022, and names the product engineer roles I want, so a reader finds both without scrolling.",
+          text: "The site says I've been a frontend-leaning full-stack engineer since 2022, and names the product engineer roles I want, so a reader finds both without scrolling.",
           turnedDown:
             "Claiming product engineer as my current title, because my work history doesn't back it. Leaving the line as it was, because the target role only appeared at the bottom of the page.",
         },
