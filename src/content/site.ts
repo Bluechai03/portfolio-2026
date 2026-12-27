@@ -59,7 +59,7 @@ export const site = {
     {
       title: "Early Boots",
       description:
-        "A demo website for a hiking company I made up. I wanted the team behind a site like this to be able to change the hikes, dates, prices and homepage themselves, so there's a Strapi editor with plain names and a preview. Each hike is a 3D map made from real heights in the UAE, and you can walk along the route. The live demo shows sample content, and the editor is in the repo.",
+        "A demo website for a hiking company I made up. Each hike is a 3D map made from real heights in the UAE. You can walk along the route, see how steep it gets, and compare the hikes before you pick one.",
       status: "Live",
       preview: "map",
       links: [
