@@ -24,12 +24,12 @@ export const site = {
       {
         title: "Early proofs of concept",
         description:
-          "I often get a new idea before it has a plan. I explore it, build it end to end, then hand it to the team.",
+          "I've built early versions of new ideas end to end, to see if they work.",
       },
       {
-        title: "Figma to first release",
+        title: "Requirements to release",
         description:
-          "I've taken new products from design handoff to launch, working daily with design, QA, backend and DevOps.",
+          "I get the requirements, a new design or a backend update, then I build what's needed. I work with design, QA, backend and DevOps.",
       },
       {
         title: "CMS pages, docs and dashboards",
