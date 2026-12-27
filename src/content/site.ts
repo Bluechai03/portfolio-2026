@@ -29,12 +29,12 @@ export const site = {
       {
         title: "The server side",
         description:
-          "I build API routes, server actions and sign-in for Next.js products, and connect them to internal APIs.",
+          "I build API routes, server actions and sign-in for Next.js products, and connect them to other APIs.",
       },
       {
         title: "CMS pages, docs and dashboards",
         description:
-          "I built CMS pages, a public developer docs portal and internal dashboards, then improved them based on how people used them.",
+          "I built CMS pages, a public developer docs portal and dashboards, then improved them based on how people used them.",
       },
       {
         title: "Real-time interfaces",
