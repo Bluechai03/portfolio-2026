@@ -147,19 +147,15 @@ body {
 }
 
 .animate-rise {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-rise-delay-1 {
-  animation-delay: 0.12s;
+  animation-delay: 0.06s;
 }
 
 .animate-rise-delay-2 {
-  animation-delay: 0.24s;
-}
-
-.animate-rise-delay-3 {
-  animation-delay: 0.36s;
+  animation-delay: 0.12s;
 }
 
 .grain::before {
@@ -176,6 +172,13 @@ body {
 
 .link-underline {
   position: relative;
+}
+
+/* Room to tap around the words, without changing the layout. */
+.link-underline::before {
+  content: "";
+  position: absolute;
+  inset: -0.375rem -0.25rem;
 }
 
 .link-underline::after {

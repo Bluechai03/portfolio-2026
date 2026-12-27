@@ -1,7 +1,10 @@
-import { describe, expect, it } from "vitest";
-import { render } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, render } from "@testing-library/react";
 import Home from "@/app/page";
 import { site } from "@/content/site";
+
+// Unmount after each test, so React has no work left when the test window closes.
+afterEach(cleanup);
 
 describe("home page", () => {
   it("has a section for every nav link", () => {

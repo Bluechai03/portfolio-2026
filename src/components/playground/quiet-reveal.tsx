@@ -28,11 +28,11 @@ export function QuietReveal() {
       <button
         type="button"
         aria-expanded={open}
-        aria-controls={listId}
+        aria-controls={open ? listId : undefined}
         onClick={toggle}
         className="font-display text-sm font-semibold tracking-[0.01em] text-accent transition-colors hover:text-accent-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
       >
-        {open ? "Hide stack" : "Reveal stack"}
+        {open ? "Hide the lines" : "Show the lines"}
       </button>
 
       {open ? (
@@ -47,11 +47,7 @@ export function QuietReveal() {
             </li>
           ))}
         </ul>
-      ) : (
-        <p id={listId} className="text-sm text-muted">
-          Stack is hidden — reveal it to see the staggered entrance.
-        </p>
-      )}
+      ) : null}
     </div>
   );
 }

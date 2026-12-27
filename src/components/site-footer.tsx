@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { buildNotes } from "@/content/build-notes";
 import { site } from "@/content/site";
 
 export function SiteFooter() {
@@ -27,7 +29,7 @@ export function SiteFooter() {
           >
             {site.email}
           </a>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:justify-end">
             <a
               href={site.resume}
               target="_blank"
@@ -53,6 +55,9 @@ export function SiteFooter() {
               GitHub
             </a>
           </div>
+          <Link href={buildNotes.path} className="link-underline self-start text-sm text-ink-soft hover:text-ink md:self-end">
+            {buildNotes.title}
+          </Link>
         </div>
       </div>
     </footer>

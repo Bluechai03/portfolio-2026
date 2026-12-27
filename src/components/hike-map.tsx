@@ -135,7 +135,7 @@ export function HikeMap() {
         <button
           type="button"
           onClick={() => setTurn((turn + 1) % 4)}
-          className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#22093a]"
+          className="shrink-0 whitespace-nowrap rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#22093a]"
         >
           Turn the map
         </button>
