@@ -2,6 +2,7 @@
 
 import { Archivo } from "next/font/google";
 import { useState } from "react";
+import { HikeMap } from "@/components/hike-map";
 import { Badge, Button } from "@/design-system";
 
 // The timer preview uses the app's own countdown face: one variable font whose
@@ -102,6 +103,7 @@ function PortfolioPreview() {
 
 const PREVIEWS = {
   timer: TimerPreview,
+  map: HikeMap,
   portfolio: PortfolioPreview,
 };
 
