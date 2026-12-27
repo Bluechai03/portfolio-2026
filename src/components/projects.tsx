@@ -47,6 +47,9 @@ export function Projects() {
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">
             {site.projectsIntro}
           </p>
+          <p className="mt-3 max-w-lg text-base leading-relaxed text-ink-soft">
+            {site.howProjectsAreMade}
+          </p>
         </div>
 
         <ul className="divide-y divide-line border-y border-line">

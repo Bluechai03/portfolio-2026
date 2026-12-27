@@ -84,6 +84,8 @@ export const site = {
   ],
   projectsIntro:
     "Each preview is a small working sample of the project. I'll update this list as things ship. Give it a try!",
+  howProjectsAreMade:
+    "I decide what to build and what to leave out, and I test it. Claude Code writes much of the code.",
   contactHeading: "Let's talk!",
   contactSupport:
     "I'm open to full-stack and product engineering roles, remote or here in Dubai. If any of my work caught your eye, I'd love to chat!",
