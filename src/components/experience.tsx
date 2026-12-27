@@ -18,6 +18,14 @@ export function Experience() {
           <p className="mt-4 max-w-sm text-base leading-relaxed text-ink-soft">
             {site.experience.intro}
           </p>
+          <a
+            href={site.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex font-semibold text-accent hover:text-accent-deep"
+          >
+            <span className="link-underline">See my resume</span>
+          </a>
         </div>
 
         <ul className="scroll-reveal space-y-8">

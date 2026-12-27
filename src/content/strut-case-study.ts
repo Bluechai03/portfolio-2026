@@ -31,6 +31,45 @@ export const strutCaseStudy = {
       ],
     },
     {
+      id: "real-walks",
+      title: "What real walks taught me",
+      intro: "I found these on my own phone. The tests missed all three.",
+      items: [
+        {
+          title: "My reminder didn't come",
+          body: "I connected the timer to an Apple Watch workout with a Shortcut. On a real walk I locked my screen, and no reminder came. The Shortcut had opened Strut in Safari, and on iPhone only the installed app can send reminders. The walk now starts in the app, and the browser version tells you reminders won't come.",
+          links: [{ label: "The fix", href: `${REPO}/pull/32` }],
+        },
+        {
+          title: "The app forgot my name",
+          body: "The first time I saved my name, the form went blank and asked again. Saving it had created my guest account, and the page thought I was someone new. I fixed it and added a test for that moment.",
+          links: [{ label: "The fix", href: `${REPO}/pull/31` }],
+        },
+        {
+          title: "A permission my local tests couldn't see",
+          body: "Saving a name failed on my real Supabase project. New projects don't let signed-in people touch a table until you allow it, and my test database allowed it by default. The tests now start without that permission, like the real project.",
+        },
+      ],
+    },
+    {
+      id: "rooms",
+      title: "Walk with friends",
+      status: "In progress",
+      intro: "The hard part is the clock. Two phones rarely agree on the exact time, and everyone has to switch pace together. Each phone measures how far it is from the server's clock, and all the countdowns follow the server. I build this in small steps and test each one on my phone before the next. Four are done.",
+      works: [
+        "Start a crew and share a four-letter code, a link or a QR code.",
+        "A friend joins with just a name, and everyone sees who's here, live.",
+        "Up to 8 people can join. The host can remove someone, and that person can't rejoin.",
+        "Only people in a crew can see it, and every change goes through checked database functions.",
+        "Everyone starts on the same beat. If you join late, you land in the right place.",
+      ],
+      next: [
+        "Testing the Apple Watch workout inside a crew with friends.",
+        "Checking the delete my data button on the live site.",
+      ],
+      links: [{ label: "Follow the work", href: `${REPO}/pulls?q=is%3Apr` }],
+    },
+    {
       id: "decisions",
       title: "Decisions I made",
       items: [
@@ -69,45 +108,6 @@ export const strutCaseStudy = {
           ],
         },
       ],
-    },
-    {
-      id: "real-walks",
-      title: "What real walks taught me",
-      intro: "I found these on my own phone. The tests missed all three.",
-      items: [
-        {
-          title: "My reminder didn't come",
-          body: "I connected the timer to an Apple Watch workout with a Shortcut. On a real walk I locked my screen, and no reminder came. The Shortcut had opened Strut in Safari, and on iPhone only the installed app can send reminders. The walk now starts in the app, and the browser version tells you reminders won't come.",
-          links: [{ label: "The fix", href: `${REPO}/pull/32` }],
-        },
-        {
-          title: "The app forgot my name",
-          body: "The first time I saved my name, the form went blank and asked again. Saving it had created my guest account, and the page thought I was someone new. I fixed it and added a test for that moment.",
-          links: [{ label: "The fix", href: `${REPO}/pull/31` }],
-        },
-        {
-          title: "A permission my local tests couldn't see",
-          body: "Saving a name failed on my real Supabase project. New projects don't let signed-in people touch a table until you allow it, and my test database allowed it by default. The tests now start without that permission, like the real project.",
-        },
-      ],
-    },
-    {
-      id: "rooms",
-      title: "Walk with friends",
-      status: "In progress",
-      intro: "I build shared walks in small steps and test each one on my phone before the next. Four are done.",
-      works: [
-        "Start a crew and share a four-letter code, a link or a QR code.",
-        "A friend joins with just a name, and everyone sees who's here, live.",
-        "Up to 8 people can join. The host can remove someone, and that person can't rejoin.",
-        "Only people in a crew can see it, and every change goes through checked database functions.",
-        "Everyone's countdown starts on the same beat, even if a phone's clock is wrong. If you join late, you land in the right place.",
-      ],
-      next: [
-        "Testing the Apple Watch workout inside a crew with friends.",
-        "Checking the delete my data button on the live site.",
-      ],
-      links: [{ label: "Follow the work", href: `${REPO}/pulls?q=is%3Apr` }],
     },
     {
       id: "checks",

@@ -19,17 +19,17 @@ export const site = {
   experience: {
     headline: "4+ years building for the web",
     intro:
-      "I started in 2022. Here's what I've owned in my current role.",
+      "I started in 2022. Here's what I do in my current role.",
     items: [
-      {
-        title: "Early proofs of concept",
-        description:
-          "I've built early versions of new ideas end to end, to see if they work.",
-      },
       {
         title: "Requirements to release",
         description:
           "I get the requirements, a new design or a backend update, then I build what's needed. I work with design, QA, backend and DevOps.",
+      },
+      {
+        title: "The server side",
+        description:
+          "I build API routes, server actions and sign-in for Next.js products, and connect them to internal APIs.",
       },
       {
         title: "CMS pages, docs and dashboards",
@@ -40,6 +40,11 @@ export const site = {
         title: "Real-time interfaces",
         description:
           "I built sections and data grids that update live over WebSockets.",
+      },
+      {
+        title: "Early proofs of concept",
+        description:
+          "I've built early versions of new ideas end to end, to see if they work.",
       },
     ],
   },
@@ -65,19 +70,7 @@ export const site = {
       builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
       links: [
         { label: "Open the demo", href: "https://early-boots.vercel.app" },
-        { label: "See the code on GitHub", href: "https://github.com/Bluechai03/early-boots" },
-      ],
-    },
-    {
-      title: "Portfolio 2026",
-      description:
-        "You're looking at it. The build notes explain what I chose and what I turned down.",
-      status: "Live",
-      preview: "portfolio",
-      builtWith: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Playwright"],
-      links: [
-        { label: "View the code on GitHub", href: "https://github.com/Bluechai03/portfolio-2026" },
-        { label: "Read the build notes", href: "/how-its-built" },
+        { label: "See what I chose and why", href: "/work/early-boots" },
       ],
     },
   ],

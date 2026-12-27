@@ -3,7 +3,6 @@
 import { Archivo } from "next/font/google";
 import { useState } from "react";
 import { HikeMap } from "@/components/hike-map";
-import { Badge, Button } from "@/design-system";
 
 // The timer preview uses the app's own countdown face: one variable font whose
 // width axis gives the narrow numerals and the wide instruction.
@@ -67,47 +66,9 @@ function TimerPreview() {
   );
 }
 
-const SWATCHES = [
-  { name: "Bone", value: "var(--bone)" },
-  { name: "Mocha", value: "var(--mocha)" },
-  { name: "Tan", value: "var(--muted)" },
-  { name: "Ink", value: "var(--ink)" },
-  { name: "Blue", value: "var(--accent)" },
-];
-
-// The site's own components and colors.
-function PortfolioPreview() {
-  const [saved, setSaved] = useState(false);
-  return (
-    <div className="flex h-full flex-col justify-between gap-4 p-5">
-      <div className="flex flex-wrap items-center gap-3">
-        <Button size="sm" onClick={() => setSaved(true)}>Save changes</Button>
-        <Button size="sm" variant="secondary" onClick={() => setSaved(false)}>
-          Undo
-        </Button>
-        <span role="status">
-          <Badge tone={saved ? "success" : "neutral"}>{saved ? "Saved" : "Not saved"}</Badge>
-        </span>
-      </div>
-      <ul className="grid grid-cols-5 gap-1.5">
-        {SWATCHES.map((swatch) => (
-          <li key={swatch.name} className="min-w-0">
-            <span
-              className="block h-8 rounded-sm border border-line"
-              style={{ background: swatch.value }}
-            />
-            <span className="mt-1 block truncate text-xs text-ink-soft">{swatch.name}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 const PREVIEWS = {
   timer: TimerPreview,
   map: HikeMap,
-  portfolio: PortfolioPreview,
 };
 
 // Looked up here because a server component can't read this client module's objects.
