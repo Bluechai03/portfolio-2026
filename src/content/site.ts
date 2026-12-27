@@ -7,7 +7,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/anna-montero-3a36301a4/",
   resume: "/resume.pdf",
   heroSupport:
-    "Hi, I'm Anna! I'm a frontend-leaning full-stack engineer in Dubai with 4+ years of experience in React, Next.js and TypeScript. I care about how things look and feel on a phone. I'm looking for product engineer roles.",
+    "Hi, I'm Anna! I'm a frontend-leaning full-stack engineer in Dubai. For 4+ years I've been taking web products from Figma to release with React, Next.js and TypeScript. I'm open to product engineer roles, remote or in Dubai.",
   about: {
     headline: "A bit about me",
     body: [
@@ -47,7 +47,7 @@ export const site = {
     {
       title: "Strut",
       description:
-        "I wanted a simple way to get healthier, and a routine I'd stick with. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. It also works for the elliptical and bike, and you can bring your friends.",
+        "I wanted a simple way to get healthier, and a routine I'd stick with. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. You can walk with friends too, and everyone's countdown stays in sync even if a phone's clock is wrong.",
       status: "Live",
       preview: "timer",
       builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],
