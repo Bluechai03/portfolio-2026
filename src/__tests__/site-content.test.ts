@@ -19,6 +19,13 @@ describe("site content", () => {
     }
   });
 
+  it("says how every project was made", () => {
+    for (const project of site.projects) {
+      expect(project.madeBy.label, project.title).toMatch(/^Made /);
+      expect(project.madeBy.role.length, project.title).toBeGreaterThan(0);
+    }
+  });
+
   it("gives every experience item a title and a description", () => {
     for (const item of site.experience.items) {
       expect(item.title.length).toBeGreaterThan(0);

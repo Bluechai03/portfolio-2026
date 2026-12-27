@@ -17,9 +17,6 @@ export function Projects() {
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">
             {site.projectsIntro}
           </p>
-          <p className="mt-3 max-w-lg text-base leading-relaxed text-ink-soft">
-            {site.howProjectsAreMade}
-          </p>
         </div>
 
         <ul className="divide-y divide-line border-t border-line">
@@ -34,6 +31,9 @@ export function Projects() {
                     <p className="mt-1 text-sm text-muted">{project.status}</p>
                     <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
                       {project.description}
+                    </p>
+                    <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft">
+                      <strong className="font-semibold text-muted">{project.madeBy.label}.</strong> {project.madeBy.role}
                     </p>
                     <ul aria-label={`${project.title} is built with`} className="mt-5 flex flex-wrap gap-2">
                       {project.builtWith.map((technology) => (
