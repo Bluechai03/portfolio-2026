@@ -7,7 +7,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/anna-montero-3a36301a4/",
   resume: "/resume.pdf",
   heroSupport:
-    "Hi, I'm Anna! I'm a frontend-leaning full-stack engineer in Dubai. For 4+ years I've been taking web products from Figma to release with React, Next.js and TypeScript. I'm open to product engineer roles, remote or in Dubai.",
+    "Hi, I'm Anna! I'm a frontend-leaning full-stack engineer in Dubai. For 4+ years I've been taking web products from Figma to release with React, Next.js and TypeScript. I also make things I use myself, like Strut.",
   about: {
     headline: "A bit about me",
     body: [
@@ -55,6 +55,7 @@ export const site = {
         "I wanted a simple way to get healthier, and a routine I'd stick with. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. You can walk with friends too, and everyone's countdown stays in sync even if a phone's clock is wrong.",
       status: "Live",
       preview: "timer",
+      madeBy: { label: "Made with Claude Code", role: "I decide what goes in and test it on real walks." },
       builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],
       links: [
         { label: "Open the app", href: "https://strutwalk.vercel.app" },
@@ -67,6 +68,7 @@ export const site = {
         "A demo website for a hiking company I made up. It shows the choices I make when I create a product, like using real places in the UAE and leaving out fake reviews. Walk along a 3D route and see which hike you'd pick.",
       status: "Live",
       preview: "map",
+      madeBy: { label: "Made with Claude Code", role: "I chose the design and tested it." },
       builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
       links: [
         { label: "Open the demo", href: "https://early-boots.vercel.app" },
@@ -76,11 +78,9 @@ export const site = {
   ],
   projectsIntro:
     "Each preview is a small working sample. Give it a try!",
-  howProjectsAreMade:
-    "I decide what to build and what to leave out, and I test it. Claude Code writes much of the code.",
   contactHeading: "Let's talk!",
   contactSupport:
-    "I'm open to full-stack and product engineering roles, remote or here in Dubai. If any of my work caught your eye, I'd love to chat!",
+    "If any of my work caught your eye, I'd love to chat!",
   nav: [
     { label: "Work", href: "#work" },
     { label: "Experience", href: "#experience" },
