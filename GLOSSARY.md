@@ -1,6 +1,6 @@
 # Portfolio 2026
 
-Anna Montero's portfolio site: proof of what she builds, aimed at people hiring product engineers.
+Anna Montero's portfolio site: the things she builds and how she makes them.
 
 ## Language
 
