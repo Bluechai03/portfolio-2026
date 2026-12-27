@@ -13,7 +13,7 @@ test.describe("home page", () => {
     }
   });
 
-  test("lists both projects with their links", async ({ page }) => {
+  test("lists every project with its links", async ({ page }) => {
     for (const project of site.projects) {
       await expect(page.getByRole("heading", { name: project.title })).toBeVisible();
       for (const link of project.links) {

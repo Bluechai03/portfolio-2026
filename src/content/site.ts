@@ -57,6 +57,17 @@ export const site = {
       ],
     },
     {
+      title: "Early Boots",
+      description:
+        "A demo website for a hiking company I made up. I wanted the team behind a site like this to be able to change the hikes, dates, prices and homepage themselves, so there's a Strapi editor with plain names and a preview. Each hike is a 3D map made from real heights in the UAE, and you can walk along the route. The live demo shows sample content, and the editor is in the repo.",
+      status: "Live",
+      preview: "map",
+      links: [
+        { label: "Open the demo", href: "https://early-boots.vercel.app" },
+        { label: "See the code on GitHub", href: "https://github.com/Bluechai03/early-boots" },
+      ],
+    },
+    {
       title: "Portfolio 2026",
       description:
         "This site: Next.js and TypeScript, with automated checks on every pull request and a page of build notes on what I chose and what I turned down.",
