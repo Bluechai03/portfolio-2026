@@ -6,7 +6,19 @@ for (const path of ["/how-its-built", "/playground", "/work/interval-walking-tim
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
+
+  test(`${path} ends with a way to get in touch`, async ({ page }) => {
+    await page.goto(path);
+    const contact = page.locator("#contact");
+    await expect(contact.locator('a[href^="mailto:"]')).toBeVisible();
+    await expect(contact.getByRole("link", { name: "Resume" })).toBeVisible();
+  });
 }
+
+test("the case study links to the app at the top", async ({ page }) => {
+  await page.goto("/work/interval-walking-timer");
+  await expect(page.getByRole("link", { name: "Open the app" })).toBeInViewport();
+});
 
 test("the old design system address leads to the build notes", async ({ page }) => {
   await page.goto("/system");

@@ -20,7 +20,7 @@ export function Experience() {
           </p>
         </div>
 
-        <ul className="scroll-reveal space-y-8 border-t border-line pt-8">
+        <ul className="scroll-reveal space-y-8">
           {site.experience.items.map((item) => (
             <li key={item.title}>
               <h3 className="font-display text-lg font-semibold tracking-tight text-ink">

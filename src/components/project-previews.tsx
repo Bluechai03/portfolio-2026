@@ -36,7 +36,7 @@ function TimerPreview() {
         <button
           type="button"
           onClick={() => setPhase(phase === "fast" ? "slow" : "fast")}
-          className="rounded-full border-2 border-current px-3 py-1 text-xs font-semibold focus-visible:outline-current"
+          className="shrink-0 rounded-full border-2 whitespace-nowrap border-current px-3 py-1 text-xs font-semibold focus-visible:outline-current"
         >
           Switch phase
         </button>
@@ -77,14 +77,17 @@ const SWATCHES = [
 
 // The site's own components and colors.
 function PortfolioPreview() {
+  const [saved, setSaved] = useState(false);
   return (
     <div className="flex h-full flex-col justify-between gap-4 p-5">
       <div className="flex flex-wrap items-center gap-3">
-        <Button size="sm">Save changes</Button>
-        <Button size="sm" variant="secondary">
-          Cancel
+        <Button size="sm" onClick={() => setSaved(true)}>Save changes</Button>
+        <Button size="sm" variant="secondary" onClick={() => setSaved(false)}>
+          Undo
         </Button>
-        <Badge tone="success">Live</Badge>
+        <span role="status">
+          <Badge tone={saved ? "success" : "neutral"}>{saved ? "Saved" : "Not saved"}</Badge>
+        </span>
       </div>
       <ul className="grid grid-cols-5 gap-1.5">
         {SWATCHES.map((swatch) => (

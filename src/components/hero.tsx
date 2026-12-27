@@ -1,3 +1,4 @@
+import { LinkRow } from '@/components/link-row'
 import { site } from '@/content/site'
 import { strutCaseStudy } from '@/content/strut-case-study'
 import { Button } from '@/design-system'
@@ -40,13 +41,10 @@ export function Hero() {
             <span className="link-underline">Get in touch</span>
           </a>
         </div>
-        <p className="animate-rise animate-rise-delay-2 mt-6 text-sm text-ink-soft md:ml-[calc(0.6*clamp(3.75rem,15vw,10rem))]">
-          <a href={strutCaseStudy.path} className="font-semibold text-ink">
-            <span className="link-underline">Read the Strut case study</span>
-          </a>
-          <span aria-hidden="true"> · </span>
-          The app is live
-        </p>
+        <LinkRow
+          links={[{ label: 'Read the Strut case study', href: strutCaseStudy.path }]}
+          className="animate-rise animate-rise-delay-2 mt-6 text-sm md:ml-[calc(0.6*clamp(3.75rem,15vw,10rem))]"
+        />
       </div>
     </section>
   )

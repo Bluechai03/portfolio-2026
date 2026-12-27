@@ -1,6 +1,5 @@
 export const playground = {
   title: "UI Playground",
-  eyebrow: "Scratchpad",
   support:
     "A place to try little interaction ideas before I put them in a real project. Some will stick. Some won't.",
   demos: [
@@ -12,12 +11,12 @@ export const playground = {
     {
       id: "focus-path",
       title: "Focus path",
-      note: "Tab through these — focus should be easy to follow without being loud.",
+      note: "Tab through these. Focus should be easy to follow without being loud.",
     },
     {
       id: "reveal",
       title: "Quiet reveal",
-      note: "Hit Reveal stack for a simple staggered entrance.",
+      note: "Each line comes in just after the one before it.",
     },
     {
       id: "confirm-toast",

@@ -25,6 +25,15 @@ test.describe("home page", () => {
     }
   });
 
+  test("the buttons in the portfolio preview do something", async ({ page }) => {
+    const preview = page.locator("figure", { hasText: "Live preview of Portfolio 2026" });
+    await expect(preview.getByRole("status")).toHaveText("Not saved");
+    await preview.getByRole("button", { name: "Save changes" }).click();
+    await expect(preview.getByRole("status")).toHaveText("Saved");
+    await preview.getByRole("button", { name: "Undo" }).click();
+    await expect(preview.getByRole("status")).toHaveText("Not saved");
+  });
+
   test("header links go to their sections", async ({ page, isMobile }) => {
     for (const item of site.nav) {
       if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();

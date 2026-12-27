@@ -27,7 +27,7 @@ export function SiteFooter() {
           >
             {site.email}
           </a>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:justify-end">
             <a
               href={site.resume}
               target="_blank"

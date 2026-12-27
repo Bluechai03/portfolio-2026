@@ -3,7 +3,6 @@ const REPO = "https://github.com/Bluechai03/portfolio-2026";
 export const buildNotes = {
   path: "/how-its-built",
   title: "How this site is built",
-  eyebrow: "Build notes",
   support:
     "What I chose, what I turned down, and where you can check it. Each claim links to the code or the record behind it.",
   sections: [

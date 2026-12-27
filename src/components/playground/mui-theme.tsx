@@ -56,6 +56,7 @@ export const playgroundMuiTheme = createTheme({
       fontFamily: "var(--font-syne), ui-sans-serif, sans-serif",
       fontWeight: 600,
       letterSpacing: "0.01em",
+      textTransform: "none",
     },
     body1: {
       lineHeight: 1.55,
@@ -81,6 +82,10 @@ export const playgroundMuiTheme = createTheme({
             "background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1)",
           "&:active": {
             transform: "scale(0.98)",
+          },
+          "&.Mui-focusVisible": {
+            outline: "2px solid #6EA8DD",
+            outlineOffset: 3,
           },
         },
         outlined: {

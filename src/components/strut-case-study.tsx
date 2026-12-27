@@ -1,29 +1,13 @@
 import Image from "next/image";
+import { LinkRow } from "@/components/link-row";
 import { PageShell } from "@/components/page-shell";
 import { Badge } from "@/design-system";
 import { strutCaseStudy as study } from "@/content/strut-case-study";
 
-type Link = { readonly label: string; readonly href: string };
-
-function LinkRow({ links }: { links: readonly Link[] }) {
-  if (links.length === 0) return null;
-  return (
-    <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-      {links.map((link) => (
-        <li key={link.href}>
-          <a href={link.href} className="link-underline text-sm font-semibold text-ink">
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function Bullets({ title, items }: { title: string; items: readonly string[] }) {
   return (
     <div>
-      <h3 className="font-display text-sm font-semibold tracking-[0.01em] text-accent">{title}</h3>
+      <h3 className="font-display text-lg font-semibold text-ink">{title}</h3>
       <ul className="mt-3 space-y-2 text-base leading-relaxed text-ink-soft">
         {items.map((item) => (
           <li key={item} className="border-l-2 border-line pl-4">
@@ -43,10 +27,11 @@ export function StrutCaseStudy() {
       eyebrow={study.eyebrow}
       title={study.title}
       support={study.support}
+      links={study.links}
       sectionAriaLabel="Strut case study"
     >
       <figure className="animate-rise">
-        <ul className="grid grid-cols-3 gap-3 md:gap-6">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-6">
           {study.screenshots.map((shot) => (
             <li key={shot.src} className="min-w-0">
               <Image
@@ -56,7 +41,7 @@ export function StrutCaseStudy() {
                 height={1520}
                 className="h-auto w-full rounded-md border border-line"
               />
-              <p className="mt-2 text-xs text-muted">{shot.caption}</p>
+              <p className="mt-2 text-sm text-muted">{shot.caption}</p>
             </li>
           ))}
         </ul>
@@ -77,13 +62,13 @@ export function StrutCaseStudy() {
               )}
             </div>
 
-            <div className="space-y-8">
+            <div className="max-w-xl space-y-8">
               {"intro" in section && (
-                <p className="text-lg leading-relaxed text-ink-soft">{section.intro}</p>
+                <p className="text-base leading-relaxed text-ink-soft">{section.intro}</p>
               )}
               {"paragraphs" in section &&
                 section.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="text-lg leading-relaxed text-ink-soft">
+                  <p key={paragraph} className="text-base leading-relaxed text-ink-soft">
                     {paragraph}
                   </p>
                 ))}
@@ -93,14 +78,14 @@ export function StrutCaseStudy() {
                     <li key={item.title}>
                       <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
                       <p className="mt-2 text-base leading-relaxed text-ink-soft">{item.body}</p>
-                      {"links" in item && <LinkRow links={item.links} />}
+                      {"links" in item && <LinkRow links={item.links} className="mt-3 text-sm" />}
                     </li>
                   ))}
                 </ul>
               )}
               {"works" in section && <Bullets title="Working now" items={section.works} />}
               {"next" in section && <Bullets title="Still to do" items={section.next} />}
-              {"links" in section && <LinkRow links={section.links} />}
+              {"links" in section && <LinkRow links={section.links} className="text-sm" />}
             </div>
           </div>
         </article>
@@ -108,7 +93,6 @@ export function StrutCaseStudy() {
 
       <footer className="border-t border-line pt-10">
         <p className="text-sm text-muted">Numbers on this page were true on {study.asOf}.</p>
-        <LinkRow links={study.links} />
       </footer>
     </PageShell>
   );

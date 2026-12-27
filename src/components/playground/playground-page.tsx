@@ -17,7 +17,6 @@ export function PlaygroundPage() {
     <PageShell
       navLabel="Build notes"
       navHref="/how-its-built"
-      eyebrow={playground.eyebrow}
       title={playground.title}
       support={playground.support}
       sectionAriaLabel="Playground demos"
@@ -36,7 +35,7 @@ export function PlaygroundPage() {
                 <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
                   {demo.title}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-muted">{demo.note}</p>
+                <p className="mt-3 text-base leading-relaxed text-ink-soft">{demo.note}</p>
               </div>
               <div className="rounded-md border border-line bg-bone/40 p-5 md:p-8">
                 <Demo />

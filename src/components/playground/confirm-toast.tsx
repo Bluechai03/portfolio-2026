@@ -11,8 +11,6 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import Fade from "@mui/material/Fade";
 import Snackbar from "@mui/material/Snackbar";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 import { PlaygroundMuiProvider } from "@/components/playground/mui-theme";
 
 const TOAST_DELAY_MS = 160;
@@ -56,17 +54,9 @@ function ConfirmToastDemo() {
 
   return (
     <Box>
-      <Stack spacing={2.5}>
-        <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 36 * 8 }}>
-          Confirm first, then a small toast after. Nothing fancy.
-        </Typography>
-
-        <Box>
-          <Button variant="outlined" color="secondary" onClick={openDialog}>
-            Archive draft
-          </Button>
-        </Box>
-      </Stack>
+      <Button variant="outlined" color="secondary" onClick={openDialog}>
+        Archive draft
+      </Button>
 
       <Dialog
         open={dialogOpen}
