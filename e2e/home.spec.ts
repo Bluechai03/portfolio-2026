@@ -13,9 +13,12 @@ test.describe("home page", () => {
     }
   });
 
-  test("lists every project with its links", async ({ page }) => {
+  test("lists every project with its technologies and links", async ({ page }) => {
     for (const project of site.projects) {
       await expect(page.getByRole("heading", { name: project.title })).toBeVisible();
+      await expect(
+        page.getByRole("list", { name: `${project.title} is built with` }).getByRole("listitem"),
+      ).toHaveText(project.builtWith);
       for (const link of project.links) {
         await expect(page.getByRole("link", { name: link.label })).toHaveAttribute("href", link.href);
       }

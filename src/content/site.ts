@@ -48,9 +48,10 @@ export const site = {
     {
       title: "Strut",
       description:
-        "I wanted a simple, reliable way to get healthier, and a routine I'd actually stick with. Strut is a timer for Japanese interval walking (3 minutes fast, 3 minutes slow) with audio cues, so there's nothing to decide mid-walk. It also works for the elliptical and bike, installs on your Home Screen, and friends can start a crew and walk in step. Written in TypeScript, with a Supabase backend and automated tests.",
+        "I wanted a simple, reliable way to get healthier, and a routine I'd actually stick with. Strut is a timer for Japanese interval walking (3 minutes fast, 3 minutes slow) with audio cues, so there's nothing to decide mid-walk. It also works for the elliptical and bike, installs on your Home Screen, and friends can start a crew and walk in step.",
       status: "Live",
       preview: "timer",
+      builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],
       links: [
         { label: "Open the app", href: "https://strutwalk.vercel.app" },
         { label: "Read the case study", href: "/work/interval-walking-timer" },
@@ -62,6 +63,7 @@ export const site = {
         "A demo website for a hiking company I made up. Each hike is a 3D map made from real heights in the UAE. You can walk along the route, see how steep it gets, and compare the hikes before you pick one.",
       status: "Live",
       preview: "map",
+      builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
       links: [
         { label: "Open the demo", href: "https://early-boots.vercel.app" },
         { label: "See the code on GitHub", href: "https://github.com/Bluechai03/early-boots" },
@@ -70,9 +72,10 @@ export const site = {
     {
       title: "Portfolio 2026",
       description:
-        "This site: Next.js and TypeScript, with automated checks on every pull request and a page of build notes on what I chose and what I turned down.",
+        "This site, with automated checks on every pull request and a page of build notes on what I chose and what I turned down.",
       status: "Live",
       preview: "portfolio",
+      builtWith: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Playwright"],
       links: [
         { label: "View the code on GitHub", href: "https://github.com/Bluechai03/portfolio-2026" },
         { label: "Read the build notes", href: "/how-its-built" },

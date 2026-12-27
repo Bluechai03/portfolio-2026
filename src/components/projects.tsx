@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ProjectPreview } from "@/components/project-previews";
 import { site } from "@/content/site";
+import { Badge } from "@/design-system";
 
 function isInternal(href: string) {
   return href.startsWith("/") && !href.startsWith("//");
@@ -61,6 +62,13 @@ export function Projects() {
                     <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
                       {project.description}
                     </p>
+                    <ul aria-label={`${project.title} is built with`} className="mt-5 flex flex-wrap gap-2">
+                      {project.builtWith.map((technology) => (
+                        <li key={technology} className="flex">
+                          <Badge>{technology}</Badge>
+                        </li>
+                      ))}
+                    </ul>
                     <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
                       {project.links.map((link) => (
                         <li key={link.href}>
