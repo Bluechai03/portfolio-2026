@@ -69,3 +69,9 @@
 - Why: the day job includes the server side of Next.js products (API routes, route handlers, server actions, JWT auth, internal API integrations), so "frontend developer" undersells it. The label keeps frontend first, and the first screen still names the product engineer target.
 - Rejected: claiming "product engineer" as the current title, because the work history does not back it; a longer line with "product-minded" and the target role, because it was confusing on the first screen. No claim of databases, standalone backend services, queues or monitoring.
 - Rests on: the Product engineer journey doc (role update, 2026-12-05). Supersedes the 2026-11-19 role-line decisions for the title wording only.
+
+## 2026-12-27 · The site's text is in Anna's own voice: short, friendly and plain
+- Decided by: the designer
+- Why: the hero, About and build notes sounded like a CV. The text now says hello, talks to the visitor and skips filler words, slogans and "so". Few exclamation marks.
+- Rejected: a build note about the job title and one about where "How I built it" sits, because they explained how the site wants to be read instead of how it was made.
+- Rests on: Anna's review of the copy, 27 December 2026.

@@ -1,17 +1,17 @@
 export const playground = {
   title: "UI Playground",
   support:
-    "A place to try little interaction ideas before I put them in a real project. Some will stick. Some won't.",
+    "A place to try little interaction ideas before I put them in a real project. I keep the ones I like.",
   demos: [
     {
       id: "soft-press",
       title: "Soft press",
-      note: "I like buttons that feel pressed, not bouncy. Try click and keyboard.",
+      note: "I like buttons that feel pressed, not bouncy. Try your mouse and keyboard.",
     },
     {
       id: "focus-path",
       title: "Focus path",
-      note: "Tab through these. Focus should be easy to follow without being loud.",
+      note: "Press Tab to go through these. It should be easy to see where you are.",
     },
     {
       id: "reveal",
@@ -21,7 +21,7 @@ export const playground = {
     {
       id: "confirm-toast",
       title: "Confirm → toast",
-      note: "Confirm first, then a small toast after. No drama.",
+      note: "Confirm first, then a small message tells you it worked.",
     },
   ],
 } as const;

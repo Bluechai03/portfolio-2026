@@ -7,40 +7,39 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/anna-montero-3a36301a4/",
   resume: "/resume.pdf",
   heroSupport:
-    "Frontend-leaning full-stack engineer in Dubai, 4+ years, open to product engineer roles. I build React, Next.js and TypeScript interfaces that look right and feel easy on a phone.",
+    "Hi, I'm Anna! I'm a frontend-leaning full-stack engineer in Dubai with 4+ years of experience in React, Next.js and TypeScript. I care about how things look and feel on a phone. I'm looking for product engineer roles.",
   about: {
-    headline: "Interfaces people enjoy using",
+    headline: "A bit about me",
     body: [
-      "I'm a frontend-leaning full-stack engineer in Dubai. Whatever I build has to look good and feel easy on a phone, and that is the bar I hold my own work to.",
-      "I do my best work between design and engineering: taking a Figma file and building it into something real, then paying attention to how people actually use it. At my current job, what users tell me about the CMS pages I built goes straight back into how I improve them.",
-      "I like clear direction and a reliable source of truth. In return I bring the trade-offs and edge cases up early, so the decision is easy to make. I know my area well, and I'd rather say when I don't know something than bluff.",
-      // TODO(Anna): add your Splash story paragraph here. Not written on purpose.
+      "I mostly work on the frontend, and I'm interested in UI and UX design too. If something looks good but is annoying to use on a phone, I'm not done yet.",
+      "My favorite part is turning a Figma file into something real, then seeing how people use it. At my current job, I use their feedback to improve the CMS pages I built.",
+      "I like things simple, no bells and whistles. I bring up trade-offs and edge cases early, and if I don't know something, I'll tell you. I'm always open to learning.",
     ],
   },
   experience: {
-    headline: "4+ years shipping production interfaces",
+    headline: "4+ years building for the web",
     intro:
-      "Frontend-leaning full-stack engineer since 2022. Here is what I owned in my current role.",
+      "I started in 2022. Here's what I've owned in my current role.",
     items: [
       {
         title: "Early proofs of concept",
         description:
-          "I'm often handed a new idea before it has a plan. I explore it, build it end to end, then hand it to the team.",
+          "I often get a new idea before it has a plan. I explore it, build it end to end, then hand it to the team.",
       },
       {
         title: "Figma to first release",
         description:
-          "Took new products from design handoff to launch, working daily with design, QA, backend and DevOps.",
+          "I've taken new products from design handoff to launch, working daily with design, QA, backend and DevOps.",
       },
       {
         title: "CMS pages, docs and dashboards",
         description:
-          "Built CMS-driven pages, a public developer docs portal and internal back-office dashboards, and used how people used them to improve the next version.",
+          "I built CMS pages, a public developer docs portal and internal dashboards, then improved them based on how people used them.",
       },
       {
         title: "Real-time interfaces",
         description:
-          "Built WebSocket-driven sections and data grids that update without a page reload.",
+          "I built sections and data grids that update live over WebSockets.",
       },
     ],
   },
@@ -48,7 +47,7 @@ export const site = {
     {
       title: "Strut",
       description:
-        "I wanted a simple, reliable way to get healthier, and a routine I'd actually stick with. Strut is a timer for Japanese interval walking (3 minutes fast, 3 minutes slow) with audio cues, so there's nothing to decide mid-walk. It also works for the elliptical and bike, installs on your Home Screen, and friends can start a crew and walk in step.",
+        "I wanted a simple way to get healthier, and a routine I'd stick with. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. It also works for the elliptical and bike, and you can bring your friends.",
       status: "Live",
       preview: "timer",
       builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],
@@ -60,7 +59,7 @@ export const site = {
     {
       title: "Early Boots",
       description:
-        "A demo website for a hiking company I made up. Each hike is a 3D map made from real heights in the UAE. You can walk along the route, see how steep it gets, and compare the hikes before you pick one.",
+        "A demo website for a hiking company I made up. It shows the choices I make when I create a product, like using real places in the UAE and leaving out fake reviews. Walk along a 3D route and see which hike you'd pick.",
       status: "Live",
       preview: "map",
       builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
@@ -72,7 +71,7 @@ export const site = {
     {
       title: "Portfolio 2026",
       description:
-        "This site, with automated checks on every pull request and a page of build notes on what I chose and what I turned down.",
+        "You're looking at it. The build notes explain what I chose and what I turned down.",
       status: "Live",
       preview: "portfolio",
       builtWith: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Playwright"],
@@ -83,7 +82,7 @@ export const site = {
     },
   ],
   projectsIntro:
-    "Each preview is a small working sample of the project. I'll update this list as things ship. Give it a try!",
+    "Each preview is a small working sample. Give it a try!",
   howProjectsAreMade:
     "I decide what to build and what to leave out, and I test it. Claude Code writes much of the code.",
   contactHeading: "Let's talk!",
