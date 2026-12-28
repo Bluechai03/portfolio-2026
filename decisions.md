@@ -78,3 +78,23 @@
 - Why: someone who opens the site at night sees the night, and it follows the seasons. The time zone is named after a city, and that is close enough for sunrise and sunset. Once a visitor drags the sun, it stays where they put it.
 - The light is set by a small script in the head before the first paint, because the page is built ahead of time and used to show a sunrise first. The sun or moon then rises into its place.
 - Rejected: asking for a location or looking it up from the network address, because this isn't worth anyone's location.
+
+## 2026-12-28 · The Early Boots hikers stand on the paper map
+- Decided by: the designer
+- Why: they're the people from Early Boots, and lifting the sheets now has a surprise in it. They jump, three of them fall off and the guide holds on. They all come back when the sheets go down.
+- With reduced motion on, they look surprised and stay where they are.
+- Rests on: the hiker tests in src/__tests__/paper.test.ts.
+
+## 2026-12-28 · The page about this site is shorter and sounds like the designer
+- Decided by: the designer
+- Why: "the how I built this site page especially doesn't sound like me". It's now called "How I built this site", starts with who did what, and has four parts, not six. The Early Boots, Strut and Playground pages got smaller edits.
+- Rejected: explaining house rules like status words and sentence case on the page. They stay in GLOSSARY.md.
+
+## 2026-12-28 · "Drag me!" sits inside the sun and the moon
+- Decided by: the designer
+- Why: it's clearer than a line of text beside the sun, and it can't cover the headline. It goes away once you drag.
+- Rejected: a pointer icon. Words say what to do on a phone and a laptop.
+
+## 2026-12-28 · Each project says whose idea it was
+- Decided by: the designer
+- Why: "Made with Claude Code. I chose the design and tested it" didn't show who owns the idea and the product decisions. The new lines do, and still say it was built with Claude Code.

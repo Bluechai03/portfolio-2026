@@ -26,26 +26,26 @@ test("the Early Boots page shows the first version beside the current one", asyn
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.getByText("What I turned down:").first()).toBeVisible();
+  await expect(page.getByText("What I didn't go with:").first()).toBeVisible();
 });
 
 test("every page links to the build notes", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#contact").getByRole("link", { name: "How this site is built" }).click();
+  await page.locator("#contact").getByRole("link", { name: "How I built this site" }).click();
   await expect(page).toHaveURL(/\/how-its-built$/);
 });
 
 test("the old design system address leads to the build notes", async ({ page }) => {
   await page.goto("/system");
   await expect(page).toHaveURL(/\/how-its-built$/);
-  await expect(page.getByRole("heading", { level: 1, name: "How this site is built" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "How I built this site" })).toBeVisible();
 });
 
 test("the build notes show what was turned down and link to their evidence", async ({ page }) => {
   await page.goto("/how-its-built");
-  for (const name of ["What it runs on", "How it's checked", "Decisions, and what I turned down", "What I left out"]) {
+  for (const name of ["How I made it", "How I chose the design", "How it's tested", "What I left out"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
-  await expect(page.getByText("What I turned down:").first()).toBeVisible();
+  await expect(page.getByText("What I didn't go with:").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "The full decision log" })).toHaveAttribute("href", /decisions\.md$/);
 });

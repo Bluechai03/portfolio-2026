@@ -7,7 +7,7 @@ export const strutCaseStudy = {
   eyebrow: "Case study",
   title: "Strut",
   support:
-    "A timer for Japanese interval walking, and what real walks taught me while I built it.",
+    "A timer for Japanese interval walking, and what I learned from using it on real walks.",
   // The facts on this page were checked against the app and its code on this date.
   asOf: "28 December 2026",
   sections: [
@@ -15,21 +15,21 @@ export const strutCaseStudy = {
       id: "why",
       title: "Why I made it",
       paragraphs: [
-        "I wanted a walking routine that's easy to follow and easy to stick with. Japanese interval walking is three minutes fast, three minutes slow, five rounds. It's easy to explain, but hard to do while watching a clock.",
-        "Strut beeps and tells you out loud when to switch. It keeps the screen on, shows a target heart rate, and installs on your Home Screen.",
+        "I wanted a walking routine that's easy to follow and easy to stick with. Japanese interval walking is three minutes fast, three minutes slow, five rounds. I didn't want to keep checking a clock while I walk.",
+        "Strut beeps and tells you out loud when to switch, and you just follow along. It keeps the screen on, shows a target heart rate, and installs on your Home Screen.",
       ],
     },
     {
       id: "how",
       title: "How I built it",
       paragraphs: [
-        "I built Strut with Claude Code, an AI coding assistant. I decide what to build and what to leave out, and I test it on my own iPhone and Apple Watch. Claude Code writes much of the code.",
+        "Strut is my idea. I decide what goes in, test it on my own iPhone and Apple Watch, and change what doesn't work on a real walk. I built it with Claude Code, an AI coding assistant that writes much of the code.",
       ],
     },
     {
       id: "real-walks",
-      title: "What real walks taught me",
-      intro: "I found these on my own phone. The tests missed all three.",
+      title: "What I learned on real walks",
+      intro: "I found these on my own phone. My tests didn't catch any of them.",
       items: [
         {
           title: "My reminder didn't come",
@@ -51,7 +51,7 @@ export const strutCaseStudy = {
       id: "rooms",
       title: "Walk with friends",
       status: "In progress",
-      intro: "Two phones rarely agree on the exact time, and everyone has to switch pace together. Each phone measures how far it is from the server's clock, and all the countdowns follow the server.",
+      intro: "Phones don't always have the exact same time, and everyone has to switch pace together. Each phone measures how far it is from the server's clock, and all the countdowns follow the server.",
       how: {
         label: "See how it works",
         text: "Each phone asks the server for the time a few times and trusts the quickest answer. This is the function from Strut, and it runs the demo above too.",
@@ -91,14 +91,14 @@ export const strutCaseStudy = {
         },
         {
           title: "Guests only, no sign-in, for now",
-          body: "I built Google sign-in, then took it out. It put a login in front of a friend joining a walk. Now they type four letters and a name, and they're in.",
+          body: "I built Google sign-in, then took it out. I didn't want anyone to log in just to join a friend's walk. Now they type a four-letter code and their name, and they're in.",
           links: [
             { label: "Why walks with friends live inside Strut", href: `${REPO}/blob/main/docs/adr/0001-rooms-inside-strut-on-supabase.md` },
           ],
         },
         {
           title: "Fewer things on the first screen",
-          body: "My first version showed every control, which was too much. Now you see your plan as three big numbers, and the rest is behind one Change plan button.",
+          body: "My first version showed every button at once, and it was too much. Now you see your plan as three big numbers, and the rest is behind one Change plan button.",
           links: [
             { label: "The new look", href: `${REPO}/pull/43` },
             { label: "The ready screen", href: `${REPO}/pull/50` },

@@ -108,6 +108,22 @@ test.describe("the time of day", () => {
       expect(Math.abs(after.y - box.y)).toBeLessThan(1);
     });
   }
+
+  for (const time of ["2026-12-28T12:20:00+04:00", "2026-12-28T17:35:00+04:00", "2026-12-28T21:00:00+04:00"]) {
+    test(`has "Drag me!" inside its circle at ${time.slice(11, 16)}`, async ({ page }) => {
+      await page.clock.setFixedTime(new Date(time));
+      await page.goto("/");
+      const hint = page.locator(".sun-hint");
+      await expect(hint).toHaveCSS("opacity", "1");
+      const [sun, words] = [(await sunOnPage(page).boundingBox())!, (await hint.locator("span").boundingBox())!];
+      const [x, y, radius] = [sun.x + sun.width / 2, sun.y + sun.height / 2, sun.width / 2];
+      for (const cornerX of [words.x, words.x + words.width]) {
+        for (const cornerY of [words.y, words.y + words.height]) {
+          expect(Math.hypot(cornerX - x, cornerY - y)).toBeLessThanOrEqual(radius);
+        }
+      }
+    });
+  }
 });
 
 test.describe("things to try", () => {
@@ -123,6 +139,15 @@ test.describe("things to try", () => {
     await page.getByRole("button", { name: "Start", exact: true }).click();
     // 3 minutes take 12 seconds here.
     await expect(page.locator(".timer-pace")).toHaveText("Walk slow", { timeout: 15_000 });
+  });
+
+  test("the Strut walker comes back around before the round is over", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    const walkerX = () => page.locator(".strut .walker").evaluate((walker) => walker.getBoundingClientRect().x);
+    // They start near the middle and walk to the right, so the left side means they came back around.
+    await expect.poll(walkerX, { timeout: 12_000, intervals: [100] }).toBeLessThan(60);
+    await expect(page.locator(".timer-pace")).toHaveText("Walk fast");
   });
 
   test("syncing the phones makes the three countdowns agree", async ({ page }) => {

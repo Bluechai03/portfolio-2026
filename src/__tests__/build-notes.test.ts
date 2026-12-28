@@ -33,7 +33,7 @@ describe("build notes", () => {
   });
 
   it("makes no accessibility claim, only that there is none yet", () => {
-    expect(allText).toMatch(/not claiming this site is accessible/i);
+    expect(allText).toMatch(/before I say it's accessible/i);
     expect(allText).not.toMatch(/\b(wcag|fully accessible|accessible to all)\b/i);
   });
 

@@ -8,7 +8,7 @@ export const site = {
   resume: "/resume.pdf",
   heroRole: "Frontend-leaning full-stack engineer in Dubai",
   heroSupport:
-    "Hi, I'm Anna! For 4+ years I've been taking web products from Figma to release with React, Next.js and TypeScript. I also make things I use myself, like Strut.",
+    "Hi, I'm Anna! I've been building web products for 5 years. These days I'm taking them from Figma to release with React, Next.js and TypeScript. I also make things I use myself, like Strut.",
   about: {
     headline: "A bit about me",
     body: [
@@ -62,7 +62,10 @@ export const site = {
       description:
         "I wanted a walking routine that's easy to follow and easy to stick with. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. You can walk with friends too, and everyone's countdown stays in sync.",
       status: "Live",
-      madeBy: { label: "Made with Claude Code", role: "I decide what goes in and test it on real walks." },
+      myPart: {
+        lead: "Built with Claude Code, from my own idea.",
+        rest: "I decide every feature and test it on my own walks.",
+      },
       builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],
       links: [
         { label: "Open the app", href: "https://strutwalk.vercel.app" },
@@ -72,9 +75,12 @@ export const site = {
     {
       title: "Early Boots",
       description:
-        "A demo website for a hiking company I made up. The hikes are real places in the UAE, and there are no fake reviews. Walk along a 3D route and see which hike you'd pick.",
+        "A demo website for a made-up hiking company. The hikes are real places in the UAE, and there are no fake reviews. Walk along a 3D route and see which hike you'd pick.",
       status: "Live",
-      madeBy: { label: "Made with Claude Code", role: "I chose the design and tested it." },
+      myPart: {
+        lead: "Built with Claude Code.",
+        rest: "I chose the idea and the design, and made the product decisions.",
+      },
       builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
       links: [
         { label: "Open the demo", href: "https://early-boots.vercel.app" },
