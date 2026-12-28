@@ -11,7 +11,7 @@ describe("the shared countdown demo", () => {
     expect(readFileSync("src/lib/server-clock.ts", "utf8")).toContain(code);
   });
 
-  it("trusts the quickest answer", () => {
+  it("uses the quickest answer", () => {
     // This phone is 45 seconds fast. The slow answer would be wrong by 400 milliseconds.
     const slow = { sentAt: 45_000, receivedAt: 46_000, server: 900 };
     const quick = { sentAt: 47_000, receivedAt: 47_040, server: 2_020 };

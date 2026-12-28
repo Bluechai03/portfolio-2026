@@ -94,8 +94,8 @@ describe("Strut case study content", () => {
 
   it("lists the shared start under what works, not under what is still to do", () => {
     const rooms = study.sections.find((section) => section.id === "rooms");
-    expect(rooms && "works" in rooms && rooms.works.some((line) => line.includes("same beat"))).toBe(true);
-    expect(rooms && "next" in rooms && rooms.next.some((line) => line.includes("same beat"))).toBe(false);
+    expect(rooms && "works" in rooms && rooms.works.some((line) => line.includes("starts at the same time"))).toBe(true);
+    expect(rooms && "next" in rooms && rooms.next.some((line) => line.includes("starts at the same time"))).toBe(false);
   });
 
   it("says plainly that it was built with an AI assistant", () => {

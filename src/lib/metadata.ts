@@ -12,7 +12,7 @@ export function pageMetadata({
   description: string;
   path: string;
 }): Metadata {
-  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — ${site.role}` };
+  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} | ${site.role}` };
 
   return {
     title,

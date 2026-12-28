@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${playground.title} — ${site.name}`,
+  title: `${playground.title} | ${site.name}`,
   description: playground.support,
   path: "/playground",
 });

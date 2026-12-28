@@ -42,7 +42,7 @@ export const strutCaseStudy = {
           links: [{ label: "The fix", href: `${REPO}/pull/31` }],
         },
         {
-          title: "A permission my local tests couldn't see",
+          title: "A permission my local tests missed",
           body: "Saving a name failed on the real database. New Supabase projects block a table until you allow it, and my test database allowed it by default. The tests now start blocked too.",
         },
       ],
@@ -54,7 +54,7 @@ export const strutCaseStudy = {
       intro: "Phones don't always have the exact same time, and everyone has to switch pace together. Each phone measures how far it is from the server's clock, and all the countdowns follow the server.",
       how: {
         label: "See how it works",
-        text: "Each phone asks the server for the time a few times and trusts the quickest answer. This is the function from Strut, and it runs the demo above too.",
+        text: "Each phone asks the server for the time a few times and uses the quickest answer. This is the function from Strut, and it runs the demo above too.",
         // A test checks that this matches src/lib/server-clock.ts.
         code: `export const offsetFromSamples = (samples: ClockSample[]): number | null => {
   if (samples.length === 0) return null;
@@ -69,7 +69,7 @@ export const strutCaseStudy = {
       works: [
         "Start a crew and share a four-letter code, a link or a QR code.",
         "Up to 8 people join with just a name, and see who's here, live.",
-        "Everyone starts on the same beat. If you join late, you land in the right place.",
+        "Everyone starts at the same time. If you join late, your countdown matches everyone else's.",
         "Only people in a crew can see it. The host can remove someone, and that person can't rejoin.",
       ],
       next: [
@@ -125,10 +125,10 @@ export const strutCaseStudy = {
     },
   ],
   screenshots: [
-    { src: "/work/strut/strut-start.png", alt: "Strut's ready screen on a phone: a calm near-black card that says Ready to go, the plan as three big numbers (3 min fast, 3 min slow, 5 rounds), the effort strip and a Change plan button, with an amber Start button and the Workout, Crew and Settings tabs below.", caption: "Ready to go" },
-    { src: "/work/strut/strut-plan.png", alt: "Strut's plan sheet: three ready-made plans (Classic, Gentle and Short) and three number tiles for Fast, Slow and Rounds, each with minus and plus buttons, and a Done button.", caption: "Changing the plan, one tap away" },
-    { src: "/work/strut/strut-walking.png", alt: "Strut in the first fast phase on a crimson field: Walk fast, 2:58 left in huge numerals, a target heart rate, the effort strip and amber Pause and Done buttons.", caption: "Walking fast" },
-    { src: "/work/strut/strut-done.png", alt: "Strut's finished screen on a calm green field: Walk complete, 30:00 in huge numerals, Well done, 15 min fast, 15 min slow and 5 rounds, the filled effort strip and an amber Go again button.", caption: "Walk complete" },
+    { src: "/work/strut/strut-start.png", alt: "Strut's ready screen on a phone: a dark card that says Ready to go, the plan as three big numbers (3 min fast, 3 min slow, 5 rounds), the effort strip and a Change plan button, with an amber Start button and the Workout, Crew and Settings tabs below.", caption: "Ready to go" },
+    { src: "/work/strut/strut-plan.png", alt: "Strut's plan sheet: three ready-made plans (Classic, Gentle and Short) and three number tiles for Fast, Slow and Rounds, each with minus and plus buttons, and a Done button.", caption: "Changing the plan" },
+    { src: "/work/strut/strut-walking.png", alt: "Strut in the first fast phase on a red background: Walk fast, 2:58 left in very large numbers, a target heart rate, the effort strip and amber Pause and Done buttons.", caption: "Walking fast" },
+    { src: "/work/strut/strut-done.png", alt: "Strut's finished screen on a green background: Walk complete, 30:00 in very large numbers, Well done, 15 min fast, 15 min slow and 5 rounds, the filled effort strip and an amber Go again button.", caption: "Walk complete" },
   ],
   screenshotNote:
     "Screenshots from a phone-sized browser window. The last one shows a saved walk.",

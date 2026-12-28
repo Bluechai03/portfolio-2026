@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${buildNotes.title} — ${site.name}`,
+  title: `${buildNotes.title} | ${site.name}`,
   description: buildNotes.support,
   path: buildNotes.path,
 });

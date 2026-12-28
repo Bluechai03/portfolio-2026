@@ -38,7 +38,7 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   ...pageMetadata({
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} | ${site.role}`,
     description: `Portfolio of ${site.name}, ${site.role}.`,
     path: "/",
   }),

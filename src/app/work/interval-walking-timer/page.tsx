@@ -5,7 +5,7 @@ import { strutCaseStudy } from "@/content/strut-case-study";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: `Strut, a case study — ${site.name}`,
+  title: `Strut, a case study | ${site.name}`,
   description: strutCaseStudy.support,
   path: strutCaseStudy.path,
 });

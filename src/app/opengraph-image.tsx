@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
 import { CITY, DUNES, FRONT, MOUNTAINS, OASIS, STANDING } from "@/lib/paper/scene";
 
-export const alt = `${site.name} — ${site.role}`;
+export const alt = `${site.name} | ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
