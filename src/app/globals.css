@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Tailwind makes styles for any class name it finds, and the notes in .claude aren't part of the site. */
+@source not "../../.claude";
 @import "./paper.css" layer(components);
 
 :root {
