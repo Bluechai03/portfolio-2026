@@ -17,12 +17,13 @@ function Figure({ coat }: { coat?: string }) {
   );
 }
 
-/** Reads the height of a path at any x, from points measured once. */
+/** Reads the height of a path at any x, from points measured once. Past the ends, the last slope goes on. */
 function readRoad(path: SVGPathElement) {
   const length = path.getTotalLength();
   const points = Array.from({ length: 201 }, (_, i) => path.getPointAtLength((length * i) / 200));
   return (x: number) => {
-    const i = Math.max(1, points.findIndex((point) => point.x >= x));
+    const next = points.findIndex((point) => point.x >= x);
+    const i = next === -1 ? points.length - 1 : Math.max(1, next);
     const [from, to] = [points[i - 1], points[i]];
     return from.y + ((to.y - from.y) * (x - from.x)) / (to.x - from.x);
   };
@@ -60,7 +61,7 @@ export function Walker({ road, height, start, scale, coat, pace }: WalkerProps) 
     let x = start;
     let speed = 0;
     let inView = false;
-    let box = { left: 0, top: 0, unit: 1 };
+    let box = { left: 0, top: 0, unit: 1, from: 0, to: 1440 };
     let steps: Animation[] = [];
 
     const place = () => {
@@ -82,7 +83,17 @@ export function Walker({ road, height, start, scale, coat, pace }: WalkerProps) 
 
     const resize = new ResizeObserver(() => {
       const unit = Math.max(holder.clientWidth / 1440, holder.clientHeight / height);
-      box = { unit, left: (holder.clientWidth - 1440 * unit) / 2, top: holder.clientHeight - height * unit };
+      const left = (holder.clientWidth - 1440 * unit) / 2;
+      // A narrow screen cuts off the sides of the drawing. The walk goes from just off one side of what you
+      // can see to just off the other, so the walker is never away for long.
+      const outside = 60 * scale;
+      box = {
+        unit,
+        left,
+        top: holder.clientHeight - height * unit,
+        from: -left / unit - outside,
+        to: (holder.clientWidth - left) / unit + outside,
+      };
       place();
     });
     const view = new IntersectionObserver(([entry]) => {
@@ -103,7 +114,7 @@ export function Walker({ road, height, start, scale, coat, pace }: WalkerProps) 
       }
       if (steps.length === 0) steps = makeSteps();
       x += speed * seconds;
-      if (x > 1400) x = 30;
+      if (x > box.to || x < box.from) x = box.from;
       const rate = Math.max(0.2, Math.round((speed / scale / 46) * 10) / 10);
       for (const step of steps) {
         if (step.playState !== "running") step.play();

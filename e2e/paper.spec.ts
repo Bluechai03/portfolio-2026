@@ -125,6 +125,15 @@ test.describe("things to try", () => {
     await expect(page.locator(".timer-pace")).toHaveText("Walk slow", { timeout: 15_000 });
   });
 
+  test("the Strut walker comes back around before the round is over", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    const walkerX = () => page.locator(".strut .walker").evaluate((walker) => walker.getBoundingClientRect().x);
+    // They start near the middle and walk to the right, so the left side means they came back around.
+    await expect.poll(walkerX, { timeout: 12_000, intervals: [100] }).toBeLessThan(60);
+    await expect(page.locator(".timer-pace")).toHaveText("Walk fast");
+  });
+
   test("syncing the phones makes the three countdowns agree", async ({ page }) => {
     await page.goto("/work/interval-walking-timer");
     const clocks = page.locator(".phone-screen b");
