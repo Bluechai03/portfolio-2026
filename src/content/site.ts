@@ -75,11 +75,11 @@ export const site = {
     {
       title: "Early Boots",
       description:
-        "A demo website for a hiking company I made up. The hikes are real places in the UAE, and there are no fake reviews. Walk along a 3D route and see which hike you'd pick.",
+        "A demo website for a made-up hiking company. The hikes are real places in the UAE, and there are no fake reviews. Walk along a 3D route and see which hike you'd pick.",
       status: "Live",
       myPart: {
-        lead: "Built with Claude Code, from my own idea.",
-        rest: "I chose the design and made the product decisions.",
+        lead: "Built with Claude Code.",
+        rest: "I chose the idea and the design, and made the product decisions.",
       },
       builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
       links: [

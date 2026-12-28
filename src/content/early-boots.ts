@@ -4,7 +4,7 @@ export const earlyBoots = {
   path: "/work/early-boots",
   eyebrow: "What I chose and why",
   title: "Early Boots",
-  support: "A demo website for a hiking company I made up, and why I made it this way.",
+  support: "A demo website for a made-up hiking company, and why I made it this way.",
   links: [
     { label: "Open the demo", href: "https://early-boots.vercel.app" },
     { label: "View the code on GitHub", href: REPO },
