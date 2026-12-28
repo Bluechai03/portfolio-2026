@@ -320,7 +320,8 @@
   fill-opacity: var(--facet-right);
 }
 
-.sun {
+.sun,
+.sun-hint {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -347,7 +348,8 @@
 }
 
 @container (width < 700px) {
-  .sun {
+  .sun,
+  .sun-hint {
     --start: var(--margin);
     --reach: 0.34;
   }
@@ -410,17 +412,27 @@
   transform: translate(calc(-92% + var(--night) * 62%), calc(-50% + var(--night) * 36%)) scale(0.88);
 }
 
+/* It fits inside the sun. As the moon gets thin, the words stay on the bright part, then move into its curve. */
 .sun-hint {
-  position: absolute;
-  top: 0;
-  left: 0;
   z-index: 3;
-  font-size: 1rem;
-  font-weight: 600;
-  white-space: nowrap;
+  user-select: none;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s;
+}
+
+.sun-hint span {
+  --in-curve: clamp(0, (var(--night) - 0.8) * 1000, 1);
+  position: absolute;
+  top: calc(50% + (var(--night) * 12% * (1 - var(--in-curve))) - 9% * var(--in-curve));
+  left: calc(50% + (var(--night) * 25% * (1 - var(--in-curve))) - 17% * var(--in-curve));
+  width: min-content;
+  color: color-mix(in srgb, var(--paper) calc(var(--in-curve) * 100%), var(--ground));
+  font-size: calc(var(--size) * 0.15);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  translate: -50% -50%;
 }
 
 .sun-hint[data-ready]:not([data-used]) {

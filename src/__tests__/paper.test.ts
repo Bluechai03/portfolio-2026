@@ -5,7 +5,6 @@ import { CITIES, sunAt } from "@/lib/paper/daylight";
 import { contours } from "@/lib/paper/contours";
 import { firstLight } from "@/lib/paper/first-light";
 import { createHikers, fallPath, HIKERS } from "@/lib/paper/hikers";
-import { hintPlace } from "@/lib/paper/hint";
 import { placeVars, shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
 
 describe("the light", () => {
@@ -101,26 +100,6 @@ describe("the script at the top of the page", () => {
     const FixedIntl = { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: "Asia/Dubai" }) }) };
     new Function("document", "Date", "Intl", firstLight)({ documentElement: { style } }, FixedDate, FixedIntl);
     expect(vars).toEqual({ ...shadowVars(sun), ...skyVars(sun, 0), ...placeVars(sun) });
-  });
-});
-
-describe("the hint beside the sun", () => {
-  const sun = { x: 500, y: 300, radius: 90, width: 100, height: 24 };
-
-  it("goes above the sun when there is room", () => {
-    const { x, y } = hintPlace(sun, [], 1000);
-    expect(x).toBe(450);
-    expect(y + sun.height).toBeLessThan(sun.y - sun.radius);
-  });
-
-  it("moves to the side when words are above", () => {
-    const words = [{ left: 100, top: 100, right: 700, bottom: 220 }];
-    expect(hintPlace(sun, words, 1000).x).toBeGreaterThan(sun.x + sun.radius);
-  });
-
-  it("goes below when words are on every other side", () => {
-    const words = [{ left: 0, top: 0, right: 1000, bottom: 320 }];
-    expect(hintPlace(sun, words, 1000).y).toBeGreaterThan(sun.y + sun.radius);
   });
 });
 

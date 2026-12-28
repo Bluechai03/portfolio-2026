@@ -14,7 +14,7 @@ export function Choices({ items }: { items: readonly Choice[] }) {
           <p className="mt-2">{item.text}</p>
           {item.turnedDown && (
             <p className="mt-2">
-              <span className="font-semibold">What I turned down: </span>
+              <span className="font-semibold">What I didn&apos;t go with: </span>
               {item.turnedDown}
             </p>
           )}

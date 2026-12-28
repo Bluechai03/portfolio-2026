@@ -6,12 +6,12 @@ export const playground = {
     {
       id: "soft-press",
       title: "Soft press",
-      note: "I like buttons that feel pressed, not bouncy. Try your mouse and keyboard.",
+      note: "The button sinks a little when you press it. Try it with your mouse and your keyboard.",
     },
     {
       id: "focus-path",
       title: "Focus path",
-      note: "Press Tab to go through these. It should be easy to see where you are.",
+      note: "Press Tab to go through these. You should always be able to see where you are.",
     },
     {
       id: "reveal",

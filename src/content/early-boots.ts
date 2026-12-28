@@ -4,7 +4,7 @@ export const earlyBoots = {
   path: "/work/early-boots",
   eyebrow: "What I chose and why",
   title: "Early Boots",
-  support: "A demo website for a hiking company I made up, and the choices I made along the way.",
+  support: "A demo website for a hiking company I made up, and why I made it this way.",
   links: [
     { label: "Open the demo", href: "https://early-boots.vercel.app" },
     { label: "View the code on GitHub", href: REPO },
@@ -28,13 +28,13 @@ export const earlyBoots = {
       items: [
         {
           title: "Maps you can play with",
-          text: "The first version felt plain and empty. Now each hike is a 3D map, and you can walk a group along the route.",
+          text: "The first version felt plain and empty to me. Now each hike is a 3D map, and you can walk a group along the route.",
           turnedDown: "The flat drawing, and a version built around photos.",
         },
         {
-          title: "Interactive, but still fast",
-          text: "The maps are drawn without a 3D library, and only when something changes.",
-          turnedDown: "Adding a library for four maps.",
+          title: "Still fast, even with 3D maps",
+          text: "The maps are drawn without a 3D library, and only redrawn when something changes.",
+          turnedDown: "Adding a library for just four maps.",
         },
       ],
       links: [
@@ -53,12 +53,12 @@ export const earlyBoots = {
         },
         {
           title: "No reviews",
-          text: "Nobody has booked with this company. Any review would be fake.",
+          text: "The company isn't real, and I didn't want to make up reviews for it.",
           turnedDown: "Sample reviews and star ratings.",
         },
         {
           title: "It tells you it's a demo",
-          text: "A message on your first visit explains it, and a yellow strip stays at the top. I don't want anyone to think they can book a hike.",
+          text: "There's a message on your first visit, and a yellow strip that stays at the top. I don't want anyone to think they can book a hike.",
           turnedDown: "The small note I had at the bottom of the page.",
         },
       ],
@@ -69,7 +69,7 @@ export const earlyBoots = {
       items: [
         {
           title: "Short and plain",
-          text: "When you pick a hike, you need the time, the price and how hard it is.",
+          text: "When you're picking a hike, you just want to know how long it takes, how much it costs and how hard it is.",
           turnedDown: "Slogans and jokes.",
         },
       ],
@@ -78,7 +78,7 @@ export const earlyBoots = {
       id: "how",
       title: "How I made it",
       paragraphs: [
-        "I set the direction, turned down the versions I didn't like and tested the result. Claude Code drew the designs I chose from and wrote the code.",
+        "I told Claude Code what I wanted, tried what it made, and asked for changes until I liked it. Claude Code drew the designs I chose from and wrote the code.",
       ],
       links: [{ label: "The browser tests", href: `${REPO}/tree/main/e2e/tests` }],
     },
