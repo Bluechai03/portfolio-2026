@@ -5,6 +5,7 @@ import { buildNotes } from "@/content/build-notes";
 export function BuildNotesPage() {
   return (
     <PageShell
+      color="teal"
       navLabel="Playground"
       navHref="/playground"
       title={buildNotes.title}

@@ -25,9 +25,8 @@ test.describe("home page", () => {
     }
   });
 
-  test("header links go to their sections", async ({ page, isMobile }) => {
+  test("header links go to their sections", async ({ page }) => {
     for (const item of site.nav) {
-      if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
       await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: item.label }).click();
       await expect(page).toHaveURL(new RegExp(`${item.href}$`));
       await expect(page.locator(item.href)).toBeInViewport();
@@ -46,18 +45,15 @@ test.describe("home page", () => {
     }
   });
 
-  test("opens and closes the mobile menu", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "The menu only exists at phone width.");
-    const button = page.getByRole("button", { name: "Open menu" });
-    await button.click();
-    await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Primary" })).toBeHidden();
+  test("shows every header link without a menu, and nothing hangs off the side", async ({ page }) => {
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    for (const item of site.nav) {
+      await expect(nav.getByRole("link", { name: item.label })).toBeInViewport({ ratio: 1 });
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 
-  test("has the contact and profile links, and a resume that downloads", async ({ page, request, isMobile }) => {
-    if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+  test("has the contact and profile links, and a resume that downloads", async ({ page, request }) => {
     for (const [label, href] of [
       ["LinkedIn", site.linkedin],
       ["GitHub", site.github],

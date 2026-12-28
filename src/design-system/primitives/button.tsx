@@ -1,11 +1,10 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
-type ButtonSize = "md" | "sm";
+/** `primary` is for dark sections, `dark` for light ones. */
+type ButtonVariant = "primary" | "dark";
 
 type ButtonOwnProps = {
   variant?: ButtonVariant;
-  size?: ButtonSize;
   className?: string;
   children: ReactNode;
 };
@@ -18,29 +17,19 @@ type ButtonAsAnchorProps = ButtonOwnProps &
 
 type ButtonProps = ButtonAsButtonProps | ButtonAsAnchorProps;
 
-const baseClass =
-  "inline-flex items-center justify-center rounded-md font-semibold tracking-wide transition-[color,background-color,border-color,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-55";
-
 const variantClass: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-bone hover:bg-accent-deep disabled:bg-muted",
-  secondary:
-    "border border-line bg-bone/70 text-ink-soft hover:border-accent/40 hover:bg-bone hover:text-ink",
-  ghost: "bg-transparent text-ink-soft hover:bg-bone hover:text-ink",
+  primary: "",
+  dark: "cut-dark",
 };
 
-const sizeClass: Record<ButtonSize, string> = {
-  md: "h-12 px-7 text-sm",
-  sm: "h-9 px-4 text-xs",
-};
-
-export function Button({ variant = "primary", size = "md", className = "", children, ...props }: ButtonProps) {
-  const classes = [baseClass, variantClass[variant], sizeClass[size], className].join(" ");
+/** A piece of cut paper you can press. The `cut` class lifts it, and drops it onto its shadow when pressed. */
+export function Button({ variant = "primary", className = "", children, ...props }: ButtonProps) {
+  const classes = ["cut", variantClass[variant], className].filter(Boolean).join(" ");
 
   if (props.href !== undefined) {
     const { href, ...anchorProps } = props as Omit<ButtonAsAnchorProps, keyof ButtonOwnProps>;
-    // A link has no button rule to inherit, so it takes the shared press class.
     return (
-      <a href={href} className={`${classes} press`} {...anchorProps}>
+      <a href={href} className={classes} {...anchorProps}>
         {children}
       </a>
     );

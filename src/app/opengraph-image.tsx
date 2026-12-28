@@ -1,37 +1,48 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { CITY, DUNES, FRONT, MOUNTAINS, OASIS, STANDING } from "@/lib/paper/scene";
 
 export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+const sheet = (edge: string, color: string) =>
+  `<path d="${edge}V600H0Z" fill="#2a1038" opacity=".2" transform="translate(-10 -9)"/><path d="${edge}V600H0Z" fill="${color}"/>`;
+const palm = (x: number, y: number, scale: number) =>
+  `<path d="${STANDING.palm.join("")}" fill="#1c5a66" transform="translate(${x} ${y}) scale(${scale})"/>`;
+
+const scene = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="240 -110 1200 630" width="1200" height="630">
+  <circle cx="930" cy="130" r="150" fill="#fff3da" opacity=".25"/>
+  <circle cx="930" cy="130" r="98" fill="#fff3da"/>
+  <path d="${CITY}" fill="#94b5cc"/>
+  ${sheet(MOUNTAINS, "#f47b5f")}
+  ${sheet(DUNES, "#f0a531")}
+  ${palm(1010, 398, 0.72)}${palm(1068, 390, 0.52)}
+  <path d="${STANDING.tent.join("")}" fill="#fff3da" transform="translate(1190 392) scale(.8)"/>
+  ${sheet(OASIS, "#2f8a80")}
+  ${palm(1292, 500, 1)}
+  ${sheet(FRONT, "#3b1c4c")}
+</svg>`;
+
+/** The preview image people see when they share a link: the hero in daylight. */
+export default async function OpengraphImage() {
+  // The font holds only the letters in this image. Dela Gothic One, SIL Open Font License.
+  const font = await readFile(join(process.cwd(), "src/assets/dela-gothic-one-preview.ttf"));
+
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "72px 80px",
-          color: "#faf3ea",
-          background:
-            "radial-gradient(90% 80% at 88% 18%, #1f3a52 0%, transparent 60%), radial-gradient(80% 70% at 8% 10%, #211712 0%, transparent 55%), linear-gradient(165deg, #120b08 0%, #0b0705 100%)",
-        }}
-      >
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 2, color: "#6ea8dd" }}>
-          {site.role}
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: "40px 64px", color: "#3b1c4c", background: "#aadbec", fontFamily: "Dela" }}>
+        <img alt="" src={`data:image/svg+xml;base64,${Buffer.from(scene).toString("base64")}`} width={1200} height={630} style={{ position: "absolute", left: 0, top: 0 }} />
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 100, lineHeight: 0.98 }}>
+          {site.name.split(" ").map((word) => (
+            <div key={word}>{word}</div>
+          ))}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div style={{ display: "flex", fontSize: 128, fontWeight: 600, letterSpacing: -4, lineHeight: 1 }}>
-            {site.name}
-          </div>
-        </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#e8bf96" }}>{site.url.replace("https://", "")}</div>
+        <div style={{ display: "flex", marginTop: 18, fontSize: 24 }}>{site.heroRole}</div>
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: "Dela", data: font }] },
   );
 }

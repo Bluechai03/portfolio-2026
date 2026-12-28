@@ -30,9 +30,9 @@ export function QuietReveal() {
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         onClick={toggle}
-        className="font-display text-sm font-semibold tracking-[0.01em] text-accent transition-colors hover:text-accent-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+        className="font-semibold"
       >
-        {open ? "Hide the lines" : "Show the lines"}
+        <span className="link-underline">{open ? "Hide the lines" : "Show the lines"}</span>
       </button>
 
       {open ? (
@@ -40,7 +40,7 @@ export function QuietReveal() {
           {items.map((item, index) => (
             <li
               key={item}
-              className="reveal-item rounded-md border border-line bg-bone/50 px-4 py-3 text-base leading-relaxed text-ink-soft"
+              className="reveal-item rounded-sm bg-mint px-4 py-3"
               style={{ "--reveal-index": index } as CSSProperties}
             >
               {item}

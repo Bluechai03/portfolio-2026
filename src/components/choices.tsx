@@ -10,11 +10,11 @@ export function Choices({ items }: { items: readonly Choice[] }) {
     <ul className="space-y-8">
       {items.map((item) => (
         <li key={item.title}>
-          <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
-          <p className="mt-2 text-base leading-relaxed text-ink-soft">{item.text}</p>
+          <h3 className="text-xl leading-snug font-bold">{item.title}</h3>
+          <p className="mt-2">{item.text}</p>
           {item.turnedDown && (
-            <p className="mt-2 text-base leading-relaxed text-ink-soft">
-              <span className="font-semibold text-ink">What I turned down: </span>
+            <p className="mt-2">
+              <span className="font-semibold">What I turned down: </span>
               {item.turnedDown}
             </p>
           )}

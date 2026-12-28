@@ -1,10 +1,20 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { LinkRow } from "@/components/link-row";
+import { Backdrop, Sheet, Standing } from "@/components/paper/cut-paper";
+import { Lit } from "@/components/paper/lit";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/content/site";
 
+// Each page opens on its own sheet of paper. A project keeps the color it has on the home page.
+const PAGE_COLORS = {
+  ground: { page: "var(--ground)", words: "var(--paper)", hill: "var(--ridge-near)", palm: "var(--leaf)" },
+  accent: { page: "var(--accent)", words: "var(--ground)", hill: "var(--coral)", palm: "var(--teal)" },
+  teal: { page: "var(--teal)", words: "var(--paper)", hill: "var(--leaf)", palm: "var(--ground)" },
+} as const;
+
 type PageShellProps = {
+  color: keyof typeof PAGE_COLORS;
   navLabel: string;
   navHref: string;
   eyebrow?: string;
@@ -16,6 +26,7 @@ type PageShellProps = {
 };
 
 export function PageShell({
+  color,
   navLabel,
   navHref,
   eyebrow,
@@ -25,71 +36,38 @@ export function PageShell({
   sectionAriaLabel,
   children,
 }: PageShellProps) {
+  const { page, words, hill, palm } = PAGE_COLORS[color];
+
   return (
-    <div className="relative min-h-full overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,_var(--bg)_0%,_var(--bg-deep)_100%)]"
-      />
-      {/* The glow has a height of its own. Sized to the page, it turned into a blue stripe behind the text. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_at_top,_var(--glow-mist)_0%,_transparent_60%)]"
-      />
-      <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 opacity-40" />
-
-      <header className="relative z-10 border-b border-line/70">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-6 md:px-10">
-          <Link
-            href="/"
-            className="font-display text-sm font-semibold tracking-[0.01em] text-ink transition-colors hover:text-accent"
-          >
-            {site.name}
-          </Link>
-          <nav className="flex items-center gap-5">
-            <Link
-              href={navHref}
-              className="link-underline text-sm text-ink-soft transition-colors hover:text-ink"
-            >
-              {navLabel}
-            </Link>
-            <Link
-              href="/"
-              className="link-underline text-sm text-ink-soft transition-colors hover:text-ink"
-            >
-              Back home
-            </Link>
+    <>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
+        <Lit as="div" className="page-header" style={{ "--page": page, color: words } as CSSProperties}>
+          <nav className="wrap site-nav" aria-label="Primary">
+            <Link href="/" className="mr-auto">{site.name}</Link>
+            <Link href={navHref}>{navLabel}</Link>
+            <Link href="/">Back home</Link>
           </nav>
-        </div>
-      </header>
+          <div className="wrap pt-10 pb-6 md:pt-16">
+            {eyebrow && <p className="mb-3 font-bold">{eyebrow}</p>}
+            <h1 className="paper-title">{title}</h1>
+            <p className="mt-7 max-w-xl text-xl leading-normal font-medium">{support}</p>
+            <LinkRow links={links} className="mt-4" />
+          </div>
+          <div className="page-hills" aria-hidden="true">
+            <Backdrop height={200}>
+              <Sheet edge="M0 96C180 40 340 120 560 80S920 10 1120 66S1340 120 1440 84" color={hill} bottom={220} />
+              <Standing shape="palm" x={1128} y={72} scale={0.5} color={palm} />
+              <Standing shape="palm" x={1178} y={84} scale={0.38} color={palm} />
+              <Sheet edge="M0 150C200 120 420 178 640 142S1080 104 1440 156" color="var(--paper)" bottom={220} />
+            </Backdrop>
+          </div>
+        </Lit>
 
-      <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
-        <section className="mx-auto w-full max-w-6xl px-4 pt-16 pb-12 md:px-10 md:pt-24 md:pb-16">
-          {eyebrow && (
-            <p className="animate-rise font-display mb-4 text-sm font-semibold tracking-[0.01em] text-muted">
-              {eyebrow}
-            </p>
-          )}
-          <h1 className="animate-rise animate-rise-delay-1 font-display max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight text-ink md:text-6xl">
-            {title}
-          </h1>
-          <p className="animate-rise animate-rise-delay-2 mt-5 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">
-            {support}
-          </p>
-          <LinkRow links={links} className="animate-rise animate-rise-delay-2 mt-6 text-base" />
-        </section>
-
-        <section
-          aria-label={sectionAriaLabel}
-          className="mx-auto w-full max-w-6xl space-y-16 px-4 pb-24 md:space-y-20 md:px-10 md:pb-32"
-        >
+        <Lit aria-label={sectionAriaLabel} className="wrap space-y-16 pt-8 pb-32 md:space-y-20 md:pb-44">
           {children}
-        </section>
+        </Lit>
       </main>
-
-      <div className="relative z-10">
-        <SiteFooter />
-      </div>
-    </div>
+      <SiteFooter />
+    </>
   );
 }

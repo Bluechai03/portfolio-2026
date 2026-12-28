@@ -1,5 +1,6 @@
 import { Choices, type Choice } from "@/components/choices";
 import { LinkRow } from "@/components/link-row";
+import { PageArticle } from "@/components/page-article";
 
 type Section = {
   readonly id: string;
@@ -9,22 +10,15 @@ type Section = {
   readonly links?: readonly { readonly label: string; readonly href: string }[];
 };
 
-/** Sections with the heading beside the text, shared by the build notes and the Early Boots page. */
+/** The text sections shared by the build notes and the Early Boots page. */
 export function NotesSections({ sections }: { sections: readonly Section[] }) {
   return sections.map((section) => (
-    <article key={section.id} id={section.id} className="animate-rise border-t border-line pt-10">
-      <div className="grid gap-8 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-12">
-        <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">{section.title}</h2>
-        <div className="max-w-xl space-y-6">
-          {section.paragraphs?.map((paragraph) => (
-            <p key={paragraph} className="text-base leading-relaxed text-ink-soft">
-              {paragraph}
-            </p>
-          ))}
-          {section.items && <Choices items={section.items} />}
-          {section.links && <LinkRow links={section.links} className="text-sm" />}
-        </div>
+    <PageArticle key={section.id} id={section.id} title={section.title}>
+      <div className="space-y-6">
+        {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {section.items && <Choices items={section.items} />}
+        {section.links && <LinkRow links={section.links} />}
       </div>
-    </article>
+    </PageArticle>
   ));
 }

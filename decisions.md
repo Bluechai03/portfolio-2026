@@ -40,3 +40,29 @@
 - Decided by: the designer
 - Why: a bold label on each project ("Made with Claude Code") and what Anna did is more exact than one line for the whole list, and a later project can say something different.
 - Rejected: color alone, because a visitor can't tell what the color means.
+
+## 2026-12-28 · The site is made of cut paper, lit by one sun
+- Decided by: the designer
+- Why: one material, one light and one thing to play with make the site easy to remember. Dragging the sun moves every shadow and takes the page from sunrise to night. The scene is from the UAE, where Anna lives.
+- Rejected: a glass direction (slide a pane from outline to finished product) and a music player direction (turn a dial). Three were drawn before any code was written.
+- Rests on: a working prototype that Anna reviewed, 28 December 2026.
+
+## 2026-12-28 · Desert is the only set of colors
+- Decided by: the designer
+- Why: six sets were tried on the prototype and Desert was picked. A color menu would be one more thing to work out on a short visit.
+- Rejected: rose, wadi, tangerine, lilac and newsprint, and keeping the menu.
+
+## 2026-12-28 · Each project shows one working thing
+- Decided by: the designer
+- Why: a visitor should be impressed, not overwhelmed. Strut has its timer and the shared countdown, Early Boots has its map, and the code stays folded away until someone asks for it.
+- Rejected: showing the engineering details on the page from the start.
+
+## 2026-12-28 · The countdown demo runs Strut's own function
+- Decided by: Claude Code, approved with the prototype
+- Why: the demo is only proof if it runs the real code. src/lib/server-clock.ts is copied from Strut, and a test checks that the code shown on the page is the code that runs.
+- Rejected: a drawing of the idea, because nobody can check it.
+
+## 2026-12-28 · No phone menu and no back to top button
+- Decided by: Claude Code, approved with the prototype
+- Why: the four links fit across a phone, and the corner now holds the sun slider. Resume is on the first screen, and LinkedIn and GitHub are in the contact section on every page.
+- Rejected: keeping both, because the page is shorter to read with fewer controls.

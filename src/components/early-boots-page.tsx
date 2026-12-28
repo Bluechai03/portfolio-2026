@@ -6,6 +6,7 @@ import { earlyBoots } from "@/content/early-boots";
 export function EarlyBootsPage() {
   return (
     <PageShell
+      color="accent"
       navLabel="Work"
       navHref="/#work"
       eyebrow={earlyBoots.eyebrow}
@@ -14,7 +15,7 @@ export function EarlyBootsPage() {
       links={earlyBoots.links}
       sectionAriaLabel="Early Boots choices"
     >
-      <ul className="animate-rise grid gap-6 md:grid-cols-2">
+      <ul className="grid gap-10 md:grid-cols-2">
         {earlyBoots.screenshots.map((shot) => (
           <li key={shot.src}>
             <figure>
@@ -24,9 +25,9 @@ export function EarlyBootsPage() {
                 width={1600}
                 height={1000}
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="h-auto w-full rounded-md border border-line"
+                className="photo"
               />
-              <figcaption className="mt-2 text-sm text-muted">{shot.caption}</figcaption>
+              <figcaption className="mt-6 text-base text-muted">{shot.caption}</figcaption>
             </figure>
           </li>
         ))}

@@ -1,0 +1,1034 @@
+/* Everything cut from paper. The sun sets --sx (which way shadows fall), --skew and --long. */
+
+/* ---------- pieces ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: max(1.25rem, 4.5vw);
+}
+
+.paper-title {
+  font-family: var(--font-dela), Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.625rem, 6.2vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.paper-title-medium {
+  max-width: 50rem;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+}
+
+.paper-title-small {
+  font-size: clamp(2.125rem, 4.6vw, 3.875rem);
+}
+
+/* A button cut from paper. It lifts toward the light, and drops onto its shadow when pressed. */
+.cut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.125rem;
+  padding-inline: 1.5rem;
+  background: var(--accent);
+  color: var(--ground);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.1;
+  border-radius: 3px 5px 4px 6px / 6px 3px 5px 4px;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.35),
+    calc(var(--sx) * 7px) 7px 0 rgb(0 0 0 / 0.26);
+  transition:
+    translate 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+
+.cut-dark {
+  background: var(--ground);
+  color: var(--paper);
+}
+
+.cut-sky {
+  background: var(--ink-now);
+  color: var(--sky);
+}
+
+.cut:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cut:not(:disabled):hover {
+    translate: calc(var(--sx) * -3px) -3px;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.35),
+      calc(var(--sx) * 12px) 12px 0 rgb(0 0 0 / 0.2);
+  }
+
+  .cut:not(:disabled):active {
+    scale: none;
+    translate: calc(var(--sx) * 5px) 5px;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.35),
+      calc(var(--sx) * 2px) 2px 0 rgb(0 0 0 / 0.33);
+  }
+}
+
+.shade {
+  fill: var(--shadow);
+}
+
+.shade-near {
+  opacity: 0.2;
+  transform: translate(calc(var(--sx) * 26px), -7px);
+}
+
+.shade-far {
+  opacity: 0.1;
+  transform: translate(calc(var(--sx) * 48px), -13px);
+}
+
+.lit-edge {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.42;
+  stroke-width: 3;
+}
+
+/* A flat piece standing on the ground throws its own shape. */
+.cast {
+  fill: var(--shadow);
+  opacity: 0.3;
+  transform: skewX(var(--skew)) scaleY(calc(var(--long) * -1));
+}
+
+.paper-shade {
+  fill: var(--shadow);
+  opacity: 0.25;
+  transform: translate(calc(var(--sx) * 8px), 7px);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cut-edge {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 2px);
+  width: 100%;
+  height: clamp(28px, 4.4vw, 66px);
+  pointer-events: none;
+}
+
+.cut-edge-shade {
+  fill: #1c0a28;
+  opacity: 0.26;
+  transform: translate(calc(var(--sx) * 34px), -8px);
+}
+
+.walker-holder {
+  position: absolute;
+  inset: 0;
+}
+
+.walker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  overflow: visible;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.leg {
+  transform-origin: 0 -34px;
+}
+
+.arm {
+  transform-origin: 0 -64px;
+}
+
+/* ---------- first screen ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: max(760px, 100svh);
+  overflow: hidden;
+  background: var(--sky);
+  color: var(--ink-now);
+  /* The color of the words: dark by day, light at night. */
+  --ink-now: var(--ground);
+}
+
+.site-header {
+  position: relative;
+  z-index: 4;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 1.625rem;
+  padding-top: 0.75rem;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* The sun can be dragged behind the words, but not through the links. */
+.hero-words {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-words a {
+  pointer-events: auto;
+}
+
+.hero-name {
+  margin-top: clamp(10px, 2vw, 26px);
+  font-size: clamp(3.375rem, 8.9vw, 8rem);
+  line-height: 0.96;
+}
+
+.hero-role {
+  margin-top: 1.375rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero-support {
+  max-width: 33.75rem;
+  margin-top: 0.625rem;
+  font-weight: 500;
+}
+
+.hero-links,
+.link-line,
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1.625rem;
+}
+
+.hero-links {
+  margin-top: 1.375rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.scene {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: clamp(340px, 23vw, 520px);
+  margin-top: auto;
+  pointer-events: none;
+}
+
+.scene > * {
+  will-change: transform;
+}
+
+.stars,
+.windows {
+  opacity: var(--night);
+}
+
+.city-shade {
+  opacity: 0.12;
+  transform: translate(calc(var(--sx) * 9px), 4px);
+}
+
+.facets-left {
+  fill: var(--ground);
+  fill-opacity: var(--facet-left);
+}
+
+.facets-right {
+  fill: var(--ground);
+  fill-opacity: var(--facet-right);
+}
+
+.sun {
+  position: absolute;
+  z-index: 0;
+  width: clamp(104px, 12.5vw, 184px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+
+.sun[data-placed] {
+  top: 0;
+  left: 0;
+}
+
+/* Close to sunrise until the script knows the size of the screen. */
+.sun:not([data-placed]) {
+  bottom: max(153px, 20.4vw);
+  left: 5vw;
+}
+
+.sun:active {
+  cursor: grabbing;
+}
+
+.sun:focus-visible {
+  outline-offset: 10px;
+}
+
+.sun i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.sun .sun-glow {
+  inset: -22%;
+  background: var(--paper);
+  opacity: calc(0.25 - var(--night) * 0.17);
+}
+
+.sun .sun-glow-wide {
+  inset: -46%;
+  opacity: calc(0.17 - var(--night) * 0.11);
+}
+
+.sun .sun-disc {
+  background: var(--paper);
+  box-shadow:
+    calc(var(--sx) * 10px) 10px 0 rgb(42 16 56 / 0.17),
+    inset 0 3px 0 rgb(255 255 255 / 0.6);
+}
+
+/* At night a piece of sky slides over the sun and leaves a moon. */
+.sun .sun-moon {
+  inset: -1px;
+  overflow: hidden;
+}
+
+.sun .sun-moon i {
+  background: color-mix(in srgb, var(--sky) 94%, #fff);
+  transform: translate(calc(-92% + var(--night) * 62%), calc(-50% + var(--night) * 36%)) scale(0.88);
+}
+
+.sun-hint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.sun-hint[data-ready]:not([data-used]) {
+  opacity: 1;
+}
+
+/* ---------- the sun slider in the corner ---------- */
+
+.sun-dock {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.875rem;
+  border: 2px solid var(--ground);
+  border-radius: 4px 6px 5px 7px;
+  background: var(--paper);
+  color: var(--ground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: calc(var(--sx) * 8px) 8px 0 rgb(0 0 0 / 0.26);
+}
+
+.sun-dock[hidden] {
+  display: none;
+}
+
+.sun-dock input {
+  width: 8.125rem;
+  height: 2.75rem;
+  appearance: none;
+  background: linear-gradient(var(--ground), var(--ground)) center / 100% 3px no-repeat;
+  cursor: pointer;
+}
+
+.sun-dock input::-webkit-slider-thumb {
+  width: 30px;
+  height: 30px;
+  appearance: none;
+  border: 3px solid var(--ground);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.sun-dock input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--ground);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- sections ---------- */
+
+.strut,
+.sync,
+.boots,
+.experience,
+.about,
+.site-footer {
+  position: relative;
+}
+
+.two-columns {
+  display: grid;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+}
+
+.two-columns > * {
+  min-width: 0;
+}
+
+.two-columns > div > p {
+  max-width: 36.25rem;
+  margin-top: 1.25rem;
+}
+
+.built-with {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  max-width: 36.25rem;
+  margin-top: 1.25rem;
+  font-size: 1rem;
+}
+
+.built-with > span {
+  font-weight: 700;
+}
+
+.built-with ul {
+  display: contents;
+}
+
+.built-with li:not(:last-child)::after {
+  content: "," / "";
+}
+
+.link-line {
+  margin-top: 1.75rem;
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem 1.125rem;
+  margin-top: 1.625rem;
+  font-size: 0.9375rem;
+}
+
+.strut {
+  padding-top: 3.5rem;
+  background: var(--ground);
+  color: var(--paper);
+}
+
+.timer {
+  position: relative;
+  width: min(340px, 86%);
+  margin-inline: auto;
+  perspective: 1100px;
+}
+
+.timer-under {
+  position: absolute;
+  inset: 0;
+  background: #e9d6b2;
+  box-shadow: calc(var(--sx) * 20px) 16px 0 rgb(0 0 0 / 0.33);
+  transform: rotate(-5deg);
+}
+
+.timer-face {
+  position: relative;
+  padding: 1.625rem 1.625rem 1.75rem;
+  background: var(--fast);
+  color: #fff;
+  font-family: var(--font-archivo), sans-serif;
+  box-shadow:
+    calc(var(--sx) * 16px) 14px 0 rgb(0 0 0 / 0.26),
+    inset 0 3px 0 rgb(255 255 255 / 0.3);
+  transform: rotate(2deg);
+  transform-origin: 50% 0;
+}
+
+.timer-slow {
+  background: var(--slow);
+}
+
+.timer-pace {
+  font-size: 1.875rem;
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.timer-clock {
+  margin-block: 0.875rem 1.125rem;
+  font-size: clamp(7.5rem, 14vw, 10rem);
+  font-stretch: 66%;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.timer-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 3.125rem;
+}
+
+.timer-bars i {
+  flex: 1;
+  height: 42%;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.timer-bars i:nth-child(odd) {
+  height: 100%;
+}
+
+.timer-bars i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(var(--done, 0));
+  transform-origin: 0 0;
+}
+
+.timer-turn-a {
+  animation: timer-turn-a 0.6s var(--ease);
+}
+
+.timer-turn-b {
+  animation: timer-turn-b 0.6s var(--ease);
+}
+
+@keyframes timer-turn-a {
+  45%,
+  55% {
+    transform: rotate(2deg) rotateX(-88deg);
+  }
+}
+
+@keyframes timer-turn-b {
+  45%,
+  55% {
+    transform: rotate(2deg) rotateX(-88deg);
+  }
+}
+
+.ridge {
+  position: relative;
+  height: clamp(200px, 22vw, 300px);
+  margin-block: 0.625rem -2px;
+  /* Cut at the sides, but let a palm reach above and a long shadow fall below. */
+  z-index: 1;
+  clip-path: inset(-10rem 0 -4rem 0);
+  pointer-events: none;
+}
+
+.sync {
+  padding-block: 2.125rem clamp(110px, 12vw, 180px);
+  background: var(--ridge-near);
+  color: var(--paper);
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 26px);
+  max-width: 35rem;
+  margin-inline: auto;
+}
+
+.phone {
+  padding: 9px 8px 14px;
+  border-radius: 14px 16px 15px 17px;
+  background: #17101c;
+  box-shadow: calc(var(--sx) * 14px) 13px 0 rgb(0 0 0 / 0.26);
+}
+
+.phone:nth-child(1) {
+  transform: rotate(-2deg);
+}
+
+.phone:nth-child(2) {
+  transform: translateY(-14px);
+}
+
+.phone:nth-child(3) {
+  transform: rotate(2deg);
+}
+
+.phone-screen {
+  padding: 1rem 0.625rem 1.25rem;
+  border-radius: 7px;
+  background: var(--fast);
+  color: #fff;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: clamp(0.75rem, 1.25vw, 1rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.phone-screen.timer-slow {
+  background: var(--slow);
+}
+
+.phone-screen b {
+  display: block;
+  font-size: clamp(2.375rem, 4.7vw, 4.125rem);
+  font-stretch: 62%;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.phone p {
+  margin-top: 0.75rem;
+  color: #f3ecd9;
+  font-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.two-columns .phones-result {
+  max-width: none;
+  margin-top: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+details {
+  max-width: 36.25rem;
+  margin-top: 1.5rem;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: transform 0.25s var(--ease);
+}
+
+details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+pre {
+  margin-block: 0.75rem 0.875rem;
+  padding: 1rem 1.125rem;
+  border-radius: 4px 6px 5px 7px;
+  background: #17101c;
+  color: var(--paper);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.boots {
+  padding-block: 4rem clamp(110px, 12vw, 180px);
+  background: var(--accent);
+}
+
+.hike-map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.18;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.hike-map:active {
+  cursor: grabbing;
+}
+
+.hike-map + .demo-controls {
+  margin-top: 0.25rem;
+}
+
+.two-columns .map-credit {
+  max-width: none;
+  margin-top: 1.125rem;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.experience {
+  padding-block: 4rem clamp(120px, 13vw, 190px);
+  overflow-x: clip;
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.experience .wrap > p {
+  margin-top: 1.125rem;
+}
+
+.role-sheets {
+  display: grid;
+  gap: 1.625rem;
+  margin-top: 2.875rem;
+}
+
+.role-sheet {
+  --tilt: -1deg;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 1.5rem 1.75rem;
+  border-radius: 3px 5px 4px 6px;
+  background: var(--paper);
+  color: var(--ground);
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.35),
+    calc(var(--sx) * 14px) 13px 0 rgb(0 0 0 / 0.2);
+  transform: rotate(var(--tilt));
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.role-sheet:nth-child(2) {
+  --tilt: 0.8deg;
+  background: var(--coral);
+}
+
+.role-sheet:nth-child(3) {
+  --tilt: 0.7deg;
+  background: var(--accent);
+}
+
+.role-sheet:nth-child(4) {
+  --tilt: -1.1deg;
+  background: var(--mint);
+}
+
+.role-sheet:nth-child(5) {
+  --tilt: 1deg;
+}
+
+.role-sheet h3 {
+  margin-block: 0.375rem 0.5rem;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.role-sheet p {
+  font-size: 1.0625rem;
+}
+
+/* The drawing sits on top of the sheet, but a screen reader and the Tab key get to the words first. */
+.role-art {
+  display: contents;
+}
+
+.role-art > :is(svg, div) {
+  order: -1;
+  width: 100%;
+}
+
+.role-art svg {
+  display: block;
+  width: 100%;
+  height: 130px;
+  overflow: visible;
+}
+
+.role-sheet .plane-button {
+  min-height: 2.75rem;
+  margin-top: 1rem;
+}
+
+.release-page {
+  transition: transform 0.5s var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .role-sheet:hover {
+    transform: rotate(0) translate(calc(var(--sx) * -5px), -8px);
+    box-shadow:
+      inset 0 3px 0 rgb(255 255 255 / 0.35),
+      calc(var(--sx) * 24px) 24px 0 rgb(0 0 0 / 0.13);
+  }
+
+  .role-sheet:hover .release-page {
+    transform: translate(-92px, 0);
+  }
+}
+
+.live-bars rect {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.9s var(--ease);
+}
+
+.plane {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.about {
+  padding-block: 4rem clamp(110px, 12vw, 180px);
+  background: var(--paper);
+}
+
+.about .about-words p {
+  max-width: 40rem;
+  margin: 0 0 1.25rem;
+}
+
+.about .about-words p:first-child {
+  font-size: clamp(1.3125rem, 2vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.42;
+}
+
+.site-footer {
+  padding-top: 3.25rem;
+  overflow-x: clip;
+  background: var(--brick);
+  color: var(--paper);
+}
+
+.talk {
+  font-size: clamp(3.125rem, 12.4vw, 11rem);
+  white-space: nowrap;
+}
+
+.talk span {
+  display: inline-block;
+  cursor: default;
+  text-shadow: calc(var(--sx) * 0.05em) 0.045em 0 var(--brick-dark);
+  transition: transform 0.35s var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .talk span:hover {
+    transform: translateY(-0.06em) rotate(-3deg);
+  }
+}
+
+.site-footer .wrap > p {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.375rem;
+  margin-top: 1.25rem;
+}
+
+.email a {
+  font-size: clamp(1.1875rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.footer-links {
+  margin-top: 0.875rem;
+}
+
+.footer-scene {
+  position: static;
+  height: clamp(170px, 20vw, 290px);
+  margin-top: 0.375rem;
+}
+
+/* ---------- the other pages ---------- */
+
+.page-header {
+  position: relative;
+  background: var(--page);
+}
+
+.page-hills {
+  position: relative;
+  height: clamp(130px, 14vw, 200px);
+  margin-bottom: -2px;
+  clip-path: inset(-10rem 0 0 0);
+}
+
+/* A picture lying on the page */
+.photo {
+  width: 100%;
+  height: auto;
+  box-shadow: calc(var(--sx) * 12px) 11px 0 color-mix(in srgb, var(--shadow) 24%, transparent);
+}
+
+/* ---------- wider screens and motion ---------- */
+
+@media (min-width: 30rem) {
+  .role-art svg {
+    height: 150px;
+  }
+}
+
+@media (max-width: 30rem) {
+  .site-nav {
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+
+  .sun-dock span {
+    display: none;
+  }
+
+  .sun-dock input {
+    width: 6rem;
+  }
+
+  .site-nav a {
+    font-size: 0.9375rem;
+  }
+
+  .hero-links {
+    gap: 0.25rem 1.25rem;
+  }
+}
+
+@media (min-width: 54rem) {
+  .two-columns {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .about .two-columns {
+    align-items: start;
+  }
+
+  /* The map comes first on a wide screen, and the words come first in the page. */
+  .boots-words {
+    order: 1;
+  }
+
+  .role-sheets {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.875rem;
+  }
+
+  .role-sheet {
+    grid-column: span 2;
+  }
+
+  .role-sheet:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
+/* Paper settles into place as it scrolls in. The browser runs this away from the script, and a browser
+   without it shows everything where it belongs. Nothing is ever hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    .sink {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 64px;
+  }
+}
+
+@keyframes sink {
+  to {
+    translate: 0 var(--sink, 0);
+  }
+}
