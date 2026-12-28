@@ -2,6 +2,7 @@ import Image from "next/image";
 import { LinkRow } from "@/components/link-row";
 import { PageArticle } from "@/components/page-article";
 import { PageShell } from "@/components/page-shell";
+import { SharedCountdown } from "@/components/shared-countdown";
 import { Badge } from "@/design-system";
 import { strutCaseStudy as study } from "@/content/strut-case-study";
 
@@ -78,6 +79,7 @@ export function StrutCaseStudy() {
                 ))}
               </ul>
             )}
+            {"how" in section && <SharedCountdown how={section.how} />}
             {"works" in section && <Bullets title="Working now" items={section.works} />}
             {"next" in section && <Bullets title="Still to do" items={section.next} />}
             {"links" in section && <LinkRow links={section.links} />}

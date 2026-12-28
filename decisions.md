@@ -54,12 +54,12 @@
 
 ## 2026-12-28 · Each project shows one working thing
 - Decided by: the designer
-- Why: a visitor should be impressed, not overwhelmed. Strut has its timer and the shared countdown, Early Boots has its map, and the code stays folded away until someone asks for it.
-- Rejected: showing the engineering details on the page from the start.
+- Why: a visitor should be impressed, not overwhelmed. Strut has its timer and Early Boots has its map. The shared countdown demo is in the Strut case study, with its code folded away.
+- Rejected: a second Strut section on the home page for the countdown, because one demo per project is enough there.
 
 ## 2026-12-28 · The countdown demo runs Strut's own function
 - Decided by: Claude Code, approved with the prototype
-- Why: the demo is only proof if it runs the real code. src/lib/server-clock.ts is copied from Strut, and a test checks that the code shown on the page is the code that runs.
+- Why: the demo is only proof if it runs the real code. src/lib/server-clock.ts is copied from Strut, and a test checks that the code shown in the case study is the code that runs.
 - Rejected: a drawing of the idea, because nobody can check it.
 
 ## 2026-12-28 · No phone menu and no back to top button

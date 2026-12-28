@@ -1,13 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { site } from "@/content/site";
+import { strutCaseStudy } from "@/content/strut-case-study";
 import { offsetFromSamples } from "@/lib/server-clock";
 import { clockText, intervalAt, WALK_SECONDS } from "@/lib/strut-walk";
 
 describe("the shared countdown demo", () => {
   it("shows the same code that it runs", () => {
-    const strut = site.projects[0];
-    expect(readFileSync("src/lib/server-clock.ts", "utf8")).toContain(strut.sharedCountdown.how.code);
+    const rooms = strutCaseStudy.sections.find((section) => section.id === "rooms");
+    const code = rooms && "how" in rooms ? rooms.how.code : "missing";
+    expect(readFileSync("src/lib/server-clock.ts", "utf8")).toContain(code);
   });
 
   it("trusts the quickest answer", () => {

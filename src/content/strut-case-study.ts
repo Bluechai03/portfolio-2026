@@ -56,6 +56,20 @@ export const strutCaseStudy = {
       title: "Walk with friends",
       status: "In progress",
       intro: "The hard part is the clock. Two phones rarely agree on the exact time, and everyone has to switch pace together. Each phone measures how far it is from the server's clock, and all the countdowns follow the server. I build this in small steps and test each one on my phone before the next. Four are done.",
+      how: {
+        label: "See how it works",
+        text: "Each phone asks the server for the time a few times and trusts the quickest answer. This is the function from Strut, and it runs the demo above too.",
+        // A test checks that this matches src/lib/server-clock.ts.
+        code: `export const offsetFromSamples = (samples: ClockSample[]): number | null => {
+  if (samples.length === 0) return null;
+  const best = samples.reduce((a, b) => (b.receivedAt - b.sentAt < a.receivedAt - a.sentAt ? b : a));
+  return best.server - (best.sentAt + best.receivedAt) / 2;
+};`,
+        links: [
+          { label: "The code in Strut", href: `${REPO}/blob/main/src/lib/server-clock.ts` },
+          { label: "The browser test with wrong clocks", href: `${REPO}/pull/40` },
+        ],
+      },
       works: [
         "Start a crew and share a four-letter code, a link or a QR code.",
         "A friend joins with just a name, and everyone sees who's here, live.",

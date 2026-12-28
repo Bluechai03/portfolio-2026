@@ -74,7 +74,7 @@ test.describe("things to try", () => {
   });
 
   test("syncing the phones makes the three countdowns agree", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/work/interval-walking-timer");
     const clocks = page.locator(".phone-screen b");
     const spread = async () => {
       const seconds = (await clocks.allTextContents()).map((text) => {

@@ -40,7 +40,7 @@ test.describe("press feedback", () => {
   });
 
   test("a fold-out sinks while pressed", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/work/interval-walking-timer");
     const target = page.locator("summary").first();
     await expect.poll(() => scaleOf(target)).toBe("none");
     await whilePressed(page, target, async () => {

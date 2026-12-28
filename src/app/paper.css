@@ -420,7 +420,6 @@
 /* ---------- sections ---------- */
 
 .strut,
-.sync,
 .boots,
 .experience,
 .about,
@@ -478,8 +477,10 @@
 }
 
 .strut {
-  padding-top: 3.5rem;
-  background: var(--ground);
+  /* The near ridge carries on below the drawing, so the next section can lie over it. */
+  --below-ridge: clamp(5rem, 8vw, 7.5rem);
+  padding-block: 3.5rem var(--below-ridge);
+  background: linear-gradient(to top, var(--ridge-near) calc(var(--below-ridge) + 1px), var(--ground) 0);
   color: var(--paper);
 }
 
@@ -592,12 +593,6 @@
   pointer-events: none;
 }
 
-.sync {
-  padding-block: 2.125rem clamp(110px, 12vw, 180px);
-  background: var(--ridge-near);
-  color: var(--paper);
-}
-
 .phones {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -658,8 +653,7 @@
   text-align: center;
 }
 
-.two-columns .phones-result {
-  max-width: none;
+.phones-result {
   margin-top: 1.125rem;
   font-weight: 600;
   text-align: center;

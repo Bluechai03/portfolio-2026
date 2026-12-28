@@ -58,7 +58,7 @@ export const site = {
     {
       title: "Strut",
       description:
-        "I wanted a walking routine that's easy to follow and easy to keep. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along.",
+        "I wanted a walking routine that's easy to follow and easy to keep. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. You can walk with friends too, and everyone's countdown stays in sync.",
       status: "Live",
       madeBy: { label: "Made with Claude Code", role: "I decide what goes in and test it on real walks." },
       builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],
@@ -66,24 +66,6 @@ export const site = {
         { label: "Open the app", href: "https://strutwalk.vercel.app" },
         { label: "Read the case study", href: "/work/interval-walking-timer" },
       ],
-      sharedCountdown: {
-        title: "Three phones, one countdown",
-        text: "Friends can walk together in Strut, but their phones don't agree on the time. Each phone checks the server's clock, and everyone switches pace together.",
-        how: {
-          label: "See how it works",
-          text: "Each phone asks the server for the time a few times and trusts the quickest answer. This is the function from Strut, and it runs the demo on this page too.",
-          // A test checks that this matches src/lib/server-clock.ts.
-          code: `export const offsetFromSamples = (samples: ClockSample[]): number | null => {
-  if (samples.length === 0) return null;
-  const best = samples.reduce((a, b) => (b.receivedAt - b.sentAt < a.receivedAt - a.sentAt ? b : a));
-  return best.server - (best.sentAt + best.receivedAt) / 2;
-};`,
-          links: [
-            { label: "The code in Strut", href: "https://github.com/Bluechai03/interval-walking-timer/blob/main/src/lib/server-clock.ts" },
-            { label: "The browser test with wrong clocks", href: "https://github.com/Bluechai03/interval-walking-timer/pull/40" },
-          ],
-        },
-      },
     },
     {
       title: "Early Boots",

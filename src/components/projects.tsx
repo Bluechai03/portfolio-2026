@@ -2,7 +2,6 @@ import { HikeMap } from "@/components/hike-map";
 import { LinkRow } from "@/components/link-row";
 import { Backdrop, CutEdge, Sheet, Standing } from "@/components/paper/cut-paper";
 import { Lit } from "@/components/paper/lit";
-import { PhoneSync } from "@/components/phone-sync";
 import { StrutTimer, StrutWalk, StrutWalker } from "@/components/strut-walk";
 import { site } from "@/content/site";
 import { Button } from "@/design-system";
@@ -64,27 +63,6 @@ function Strut() {
   );
 }
 
-function SharedCountdown() {
-  const { sharedCountdown } = strut;
-  return (
-    <Lit className="sync" aria-labelledby="sync-heading">
-      <div className="wrap two-columns">
-        <div>
-          <h2 id="sync-heading" className="paper-title paper-title-small">{sharedCountdown.title}</h2>
-          <p>{sharedCountdown.text}</p>
-          <details>
-            <summary>{sharedCountdown.how.label}</summary>
-            <p>{sharedCountdown.how.text}</p>
-            <pre><code>{sharedCountdown.how.code}</code></pre>
-            <LinkRow links={sharedCountdown.how.links} />
-          </details>
-        </div>
-        <PhoneSync />
-      </div>
-    </Lit>
-  );
-}
-
 function EarlyBoots() {
   return (
     <Lit className="boots" aria-labelledby="boots-heading">
@@ -104,7 +82,6 @@ export function Projects() {
   return (
     <div id="work">
       <Strut />
-      <SharedCountdown />
       <EarlyBoots />
     </div>
   );
