@@ -4,6 +4,7 @@ import { HIDDEN_OASIS } from "@/content/hidden-oasis";
 import { CITIES, sunAt } from "@/lib/paper/daylight";
 import { contours } from "@/lib/paper/contours";
 import { firstLight } from "@/lib/paper/first-light";
+import { createHikers, fallPath, HIKERS } from "@/lib/paper/hikers";
 import { hintPlace } from "@/lib/paper/hint";
 import { placeVars, shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
 
@@ -120,6 +121,55 @@ describe("the hint beside the sun", () => {
   it("goes below when words are on every other side", () => {
     const words = [{ left: 0, top: 0, right: 1000, bottom: 320 }];
     expect(hintPlace(sun, words, 1000).y).toBeGreaterThan(sun.y + sun.radius);
+  });
+});
+
+describe("the hikers on the map", () => {
+  const isOnRoute = ({ x, y }: { x: number; y: number }) => /[a-z]/.test(HIDDEN_OASIS[y][x]);
+  const wait = (hikers: ReturnType<typeof createHikers>) => {
+    while (hikers.move(0.05));
+  };
+  const falls = (hikers: ReturnType<typeof createHikers>) => HIKERS.map((_, i) => hikers.pose(i).fall);
+
+  it("stand on the route", () => {
+    for (const hiker of HIKERS) expect(isOnRoute(hiker), `${hiker.x}, ${hiker.y}`).toBe(true);
+  });
+
+  it("jump first, then all but the guide fall off, and they come back", () => {
+    const hikers = createHikers();
+    hikers.react(true);
+    hikers.move(0.2);
+    expect(hikers.pose(1)).toMatchObject({ fall: 0, isSurprised: true });
+    expect(hikers.pose(1).jump).toBeGreaterThan(1);
+    wait(hikers);
+    expect(falls(hikers)).toEqual([0, 1, 1, 1]);
+    expect(hikers.pose(0).isSurprised).toBe(true);
+    hikers.react(false);
+    wait(hikers);
+    expect(falls(hikers)).toEqual([0, 0, 0, 0]);
+    expect(hikers.pose(0)).toEqual({ fall: 0, jump: 0, isSurprised: false });
+  });
+
+  it("don't jump to another place when the button is pressed halfway", () => {
+    const hikers = createHikers();
+    hikers.react(true);
+    hikers.move(0.9);
+    const before = falls(hikers);
+    hikers.react(false);
+    hikers.move(0.01);
+    expect(falls(hikers)).toEqual(before);
+  });
+
+  it("are surprised but stay put with reduced motion", () => {
+    const hikers = createHikers();
+    hikers.reactStill(true);
+    expect(hikers.pose(2)).toMatchObject({ fall: 0, isSurprised: true });
+    expect(Math.abs(hikers.pose(2).jump)).toBeLessThan(0.001);
+  });
+
+  it("land on their feet", () => {
+    expect(fallPath(0)).toEqual({ across: 0, down: 0, turn: 0 });
+    expect(fallPath(1)).toEqual({ across: 1, down: 1, turn: 0 });
   });
 });
 

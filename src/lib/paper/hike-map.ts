@@ -1,10 +1,13 @@
 import { contours } from "@/lib/paper/contours";
+import { createHikers, drawHiker, fallPath, HIKERS } from "@/lib/paper/hikers";
 import { sideOf } from "@/lib/paper/light";
 import { addFrame, prefersReducedMotion, wake } from "@/lib/paper/loop";
 import { sun } from "@/lib/paper/sun";
 
 const SHEETS = 10;
 const STEP = 2.5;
+/** How tall a hiker is, in blocks. Much too tall for this mountain, or nobody would see them. */
+const HIKER_SIZE = 4.4;
 const CUT_EDGE = "#fff3da";
 // Early Boots colors, from low to high ground.
 const SCALE = [
@@ -42,6 +45,9 @@ export function createHikeMap(canvas: HTMLCanvasElement, blocks: readonly string
       letter === letter.toUpperCase() ? [] : [{ x, y, sheet: Math.min(SHEETS - 1, Math.floor(heights[y][x] / STEP)) }],
     ),
   );
+
+  const hikers = createHikers();
+  const sheetAt = ({ x, y }: { x: number; y: number }) => Math.min(SHEETS - 1, Math.floor(heights[y][x] / STEP));
 
   let width = 0;
   let height = 0;
@@ -114,6 +120,33 @@ export function createHikeMap(canvas: HTMLCanvasElement, blocks: readonly string
         context.fill();
       }
     }
+
+    // The hikers come last, so the mountain never hides them. The ones at the back are drawn first.
+    HIKERS.map((hiker, i) => {
+      const { fall, jump, isSurprised } = hikers.pose(i);
+      const { across, down, turn } = fallPath(fall);
+      const [spotX, spotY] = project(hiker.x, hiker.y, sheetAt(hiker));
+      const [landX, landY] = hiker.land ? [hiker.land[0] * width, hiker.land[1] * height] : [spotX, spotY];
+      return {
+        hiker,
+        x: spotX + (landX - spotX) * across,
+        y: spotY + (landY - spotY) * down,
+        jump,
+        turn: landX < spotX ? -turn : turn,
+        isStanding: fall === 0 || fall === 1,
+        isSurprised,
+      };
+    })
+      .sort((a, b) => a.y - b.y)
+      .forEach(({ hiker, x, y, jump, turn, isStanding, isSurprised }) => {
+        if (isStanding) {
+          context.fillStyle = "#2a103866";
+          context.beginPath();
+          context.ellipse(x + shadow * unit * 0.7, y, unit * 1.5, unit * 0.5, 0, 0, 7);
+          context.fill();
+        }
+        drawHiker(context, hiker, { x, y: y - jump * unit, size: HIKER_SIZE * unit, turn, isSurprised });
+      });
   }
 
   function move(seconds: number) {
@@ -142,6 +175,7 @@ export function createHikeMap(canvas: HTMLCanvasElement, blocks: readonly string
       if (progress.every((value) => value === 1)) lifting = null;
       moving = true;
     }
+    moving = hikers.move(seconds) || moving;
     if (moving) draw();
     return moving;
   }
@@ -199,10 +233,12 @@ export function createHikeMap(canvas: HTMLCanvasElement, blocks: readonly string
     lift(up: boolean) {
       if (prefersReducedMotion()) {
         lifts = Array(SHEETS).fill(Number(up));
+        hikers.reactStill(up);
         draw();
         return;
       }
       lifting = { from: [...lifts], up, elapsed: 0 };
+      hikers.react(up);
       wake();
     },
     destroy() {

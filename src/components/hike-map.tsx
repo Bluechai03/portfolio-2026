@@ -25,7 +25,7 @@ export function HikeMap() {
 
   return (
     <div>
-      <canvas ref={canvasRef} role="img" aria-label="Paper map of the Hidden Oasis loop, with the route in white dots" className="hike-map" />
+      <canvas ref={canvasRef} role="img" aria-label="Paper map of the Hidden Oasis loop, with the route in white dots and four hikers near the top" className="hike-map" />
       <div className="demo-controls">
         <Button variant="dark" onClick={() => mapRef.current?.turn()}>Turn the map</Button>
         <Button variant="dark" onClick={toggleLift}>

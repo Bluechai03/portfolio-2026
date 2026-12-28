@@ -78,3 +78,9 @@
 - Why: someone who opens the site at night sees the night, and it follows the seasons. The time zone is named after a city, and that is close enough for sunrise and sunset. Once a visitor drags the sun, it stays where they put it.
 - The light is set by a small script in the head before the first paint, because the page is built ahead of time and used to show a sunrise first. The sun or moon then rises into its place.
 - Rejected: asking for a location or looking it up from the network address, because this isn't worth anyone's location.
+
+## 2026-12-28 · The Early Boots hikers stand on the paper map
+- Decided by: the designer
+- Why: they're the people from Early Boots, and lifting the sheets now has a surprise in it. They jump, three of them fall off and the guide holds on. They all come back when the sheets go down.
+- With reduced motion on, they look surprised and stay where they are.
+- Rests on: the hiker tests in src/__tests__/paper.test.ts.
