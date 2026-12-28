@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { HIDDEN_OASIS } from "@/content/hidden-oasis";
+import { sunAt } from "@/lib/paper/daylight";
 import { contours } from "@/lib/paper/contours";
+import { hintPlace } from "@/lib/paper/hint";
 import { shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
 
 describe("the light", () => {
@@ -40,6 +42,63 @@ describe("the light", () => {
       expect(x + 52).toBeLessThanOrEqual(stage.width);
       expect(y - 52).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("the sun for each visitor", () => {
+  const SUNRISE = 0.02;
+  const SUNSET = 0.86;
+  const at = (time: string, zone: string, offset = 0) => sunAt(new Date(time), zone, offset);
+
+  it("rises and sets when it does in Dubai", () => {
+    // 28 December 2026: about 7:02 AM and 5:37 PM. A few minutes off is fine.
+    expect(at("2026-12-28T07:08:00+04:00", "Asia/Dubai")).toBeCloseTo(SUNRISE, 1);
+    expect(at("2026-12-28T17:32:00+04:00", "Asia/Dubai")).toBeCloseTo(SUNSET, 1);
+    expect(at("2026-12-28T18:00:00+04:00", "Asia/Dubai")).toBeGreaterThan(0.87);
+    expect(at("2026-12-28T06:30:00+04:00", "Asia/Dubai")).toBeGreaterThan(0.87);
+  });
+
+  it("knows about the seasons", () => {
+    // 8 PM in London is bright in June and dark in December. Sydney is the other way around.
+    expect(at("2026-06-21T20:00:00+01:00", "Europe/London")).toBeLessThan(SUNSET);
+    expect(at("2026-12-21T20:00:00Z", "Europe/London")).toBeGreaterThan(0.87);
+    expect(at("2026-12-21T19:30:00+11:00", "Australia/Sydney")).toBeLessThan(SUNSET);
+    expect(at("2026-06-21T19:30:00+10:00", "Australia/Sydney")).toBeGreaterThan(0.87);
+  });
+
+  it("guesses a 12 hour day for a time zone it doesn't know", () => {
+    expect(at("2026-03-21T12:00:00+05:45", "Asia/Kathmandu", 345)).toBeCloseTo(0.44, 1);
+    expect(at("2026-03-21T21:00:00+05:45", "Asia/Kathmandu", 345)).toBeGreaterThan(0.87);
+  });
+
+  it("always has somewhere to put the sun, all day and all year", () => {
+    for (let hour = 0; hour < 24 * 366; hour += 5) {
+      for (const zone of ["Europe/Helsinki", "Asia/Dubai", "Pacific/Auckland"]) {
+        const place = sunAt(new Date(Date.UTC(2026, 0, 1, hour)), zone, 0);
+        expect(place).toBeGreaterThanOrEqual(0);
+        expect(place).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+});
+
+describe("the hint beside the sun", () => {
+  const sun = { x: 500, y: 300, radius: 90, width: 100, height: 24 };
+
+  it("goes above the sun when there is room", () => {
+    const { x, y } = hintPlace(sun, [], 1000);
+    expect(x).toBe(450);
+    expect(y + sun.height).toBeLessThan(sun.y - sun.radius);
+  });
+
+  it("moves to the side when words are above", () => {
+    const words = [{ left: 100, top: 100, right: 700, bottom: 220 }];
+    expect(hintPlace(sun, words, 1000).x).toBeGreaterThan(sun.x + sun.radius);
+  });
+
+  it("goes below when words are on every other side", () => {
+    const words = [{ left: 0, top: 0, right: 1000, bottom: 320 }];
+    expect(hintPlace(sun, words, 1000).y).toBeGreaterThan(sun.y + sun.radius);
   });
 });
 

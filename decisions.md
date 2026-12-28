@@ -72,3 +72,8 @@
 - Why: a page that moves while someone reads it feels broken. System fonts stand in at the same size until ours arrive, a button keeps its width when its words change, and everything you can press is at least 44 pixels. On a phone the sun slider waits behind a small sun, because open it lay on the words.
 - Rejected: hiding the text until the fonts arrive.
 - Rests on: e2e/stability.spec.ts, which adds up the layout shift on every page with late fonts.
+
+## 2026-12-28 · The sun starts where it is for the visitor
+- Decided by: the designer
+- Why: someone who opens the site at night sees the night, and it follows the seasons. The time zone is named after a city, and that is close enough for sunrise and sunset. Once a visitor drags the sun, it stays where they put it.
+- Rejected: asking for a location or looking it up from the network address, because this isn't worth anyone's location.

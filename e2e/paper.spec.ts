@@ -1,6 +1,10 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
+test.use({ timezoneId: "Asia/Dubai" });
+
+const NOON = new Date("2026-12-28T12:20:00+04:00");
+
 const sunOnPage = (page: Page) => page.locator(".hero").getByRole("slider", { name: "Move the sun" });
 const skyNow = (page: Page) => page.locator(".hero").evaluate((hero) => getComputedStyle(hero).backgroundColor);
 
@@ -14,6 +18,7 @@ async function cornerSlider(page: Page) {
 
 /** Waits for the sun to stop rising. */
 async function openHome(page: Page) {
+  await page.clock.setFixedTime(NOON);
   await page.goto("/");
   await expect(page.locator(".sun-hint")).toHaveAttribute("data-ready", "");
 }
@@ -65,6 +70,21 @@ test.describe("the sun", () => {
     await expect(page).toHaveURL(/interval-walking-timer$/);
     await expect(await cornerSlider(page)).toHaveValue("0");
   });
+});
+
+test.describe("the time of day", () => {
+  for (const [time, name] of [
+    ["2026-12-28T07:30:00+04:00", "Sunrise"],
+    ["2026-12-28T12:20:00+04:00", "Daytime"],
+    ["2026-12-28T17:15:00+04:00", "Sunset"],
+    ["2026-12-28T21:00:00+04:00", "Night"],
+  ]) {
+    test(`is ${name.toLowerCase()} at ${time.slice(11, 16)} in Dubai in December`, async ({ page }) => {
+      await page.clock.setFixedTime(new Date(time));
+      await page.goto("/");
+      await expect(sunOnPage(page)).toHaveAttribute("aria-valuetext", name);
+    });
+  }
 });
 
 test.describe("things to try", () => {

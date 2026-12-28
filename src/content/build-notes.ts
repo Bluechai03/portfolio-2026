@@ -64,7 +64,7 @@ export const buildNotes = {
         },
         {
           title: "One sun lights every page",
-          text: "The place of the sun is one number. Every shadow, the sky and the time of day come from it, and the parts you can't see are left alone to keep it smooth.",
+          text: "The place of the sun is one number. It starts where the sun is for you right now, worked out from your time zone, and I never ask for your location. Every shadow, the sky and the time of day come from it, and you can still drag it.",
         },
         {
           title: "Buttons are cut from paper too",

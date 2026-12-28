@@ -15,7 +15,7 @@ export const strutCaseStudy = {
       id: "why",
       title: "Why I made it",
       paragraphs: [
-        "I wanted a walking routine that's easy to follow and easy to keep. Japanese interval walking is three minutes fast, three minutes slow, five rounds. It's easy to explain, but hard to do while watching a clock.",
+        "I wanted a walking routine that's easy to follow and easy to stick with. Japanese interval walking is three minutes fast, three minutes slow, five rounds. It's easy to explain, but hard to do while watching a clock.",
         "Strut beeps and tells you out loud when to switch. It keeps the screen on, shows a target heart rate, and installs on your Home Screen.",
       ],
     },

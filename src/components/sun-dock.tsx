@@ -15,6 +15,8 @@ export function SunDock() {
   const [isOpen, setIsOpen] = useState(false);
   const goal = useSunGoal();
 
+  useEffect(() => sun.followClock(), []);
+
   useEffect(() => {
     const update = () => writeVars(dockRef.current!, shadowVars(sun.now()));
     update();

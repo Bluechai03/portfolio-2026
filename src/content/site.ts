@@ -58,7 +58,7 @@ export const site = {
     {
       title: "Strut",
       description:
-        "I wanted a walking routine that's easy to follow and easy to keep. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. You can walk with friends too, and everyone's countdown stays in sync.",
+        "I wanted a walking routine that's easy to follow and easy to stick with. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. You can walk with friends too, and everyone's countdown stays in sync.",
       status: "Live",
       madeBy: { label: "Made with Claude Code", role: "I decide what goes in and test it on real walks." },
       builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],

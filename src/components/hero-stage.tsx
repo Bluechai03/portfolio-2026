@@ -5,11 +5,23 @@ import { sinkBy } from "@/components/paper/cut-paper";
 import { useSunlight, useWhileInView, writeVars } from "@/components/paper/lit";
 import { skyVars, sunMargin, sunPosition, timeOfDay, type Stage } from "@/lib/paper/light";
 import { addFrame, prefersReducedMotion, wake } from "@/lib/paper/loop";
+import { hintPlace, type Box } from "@/lib/paper/hint";
 import { SCENE_HEIGHT } from "@/lib/paper/scene";
 import { FIRST_GOAL, sun } from "@/lib/paper/sun";
 
 /** Where the sun is going, for the controls that show it. */
 export const useSunGoal = () => useSyncExternalStore(sun.subscribe, sun.goal, () => FIRST_GOAL);
+
+/** The boxes around each line of words in the hero, measured from its top left corner. */
+function textBoxes(hero: HTMLElement): Box[] {
+  const origin = hero.getBoundingClientRect();
+  const range = document.createRange();
+  range.selectNodeContents(hero.querySelector(".hero-words")!);
+  return [...range.getClientRects()]
+    // A block fills the width of the page, so only the lines and the links count.
+    .filter((box) => box.width > 0 && box.width < origin.width * 0.8)
+    .map((box) => ({ left: box.left - origin.left, top: box.top - origin.top, right: box.right - origin.left, bottom: box.bottom - origin.top }));
+}
 
 /** The first screen: the sky, the sun you can drag, and the paper scene that follows its light. */
 export function HeroStage({ children, scene }: { children: ReactNode; scene: ReactNode }) {
@@ -18,6 +30,7 @@ export function HeroStage({ children, scene }: { children: ReactNode; scene: Rea
   const sunRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<Stage | null>(null);
+  const wordsRef = useRef<Box[]>([]);
   const grabRef = useRef<number | null>(null);
   const goal = useSunGoal();
 
@@ -31,11 +44,9 @@ export function HeroStage({ children, scene }: { children: ReactNode; scene: Rea
       const { x, y } = sunPosition(sun.now(), sun.night(), stage);
       const radius = stage.sun / 2;
       sunRef.current!.style.transform = `translate3d(${x - radius}px, ${y - radius}px, 0)`;
-      // The hint sits beside the sun on a phone and above it on a wider screen.
       const hint = hintRef.current!;
-      const isNarrow = stage.width < 700;
-      const hintX = isNarrow ? x - radius - hint.offsetWidth - 14 : x - hint.offsetWidth / 2;
-      hint.style.transform = `translate3d(${Math.max(16, hintX)}px, ${isNarrow ? y - 12 : y - radius - 44}px, 0)`;
+      const place = hintPlace({ x, y, radius, width: hint.offsetWidth, height: hint.offsetHeight }, wordsRef.current, stage.width);
+      hint.style.transform = `translate3d(${place.x}px, ${place.y}px, 0)`;
       if (sun.now() === sun.goal()) hint.dataset.ready = "";
     };
     const resize = new ResizeObserver(() => {
@@ -46,6 +57,7 @@ export function HeroStage({ children, scene }: { children: ReactNode; scene: Rea
         scene: Math.max((clientWidth / 1440) * SCENE_HEIGHT, clientHeight),
         sun: sunRef.current!.offsetWidth,
       };
+      wordsRef.current = textBoxes(hero);
       update();
     });
     resize.observe(hero);
