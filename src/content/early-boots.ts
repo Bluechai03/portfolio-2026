@@ -78,7 +78,7 @@ export const earlyBoots = {
       id: "how",
       title: "How I made it",
       paragraphs: [
-        "I told Claude Code what I wanted, tried what it made, and asked for changes until I liked it. Claude Code drew the designs I chose from and wrote the code.",
+        "I chose the idea and the design, said no to the versions that felt too plain, and tested the result. Claude Code drew the designs I chose from and wrote the code.",
       ],
       links: [{ label: "The browser tests", href: `${REPO}/tree/main/e2e/tests` }],
     },

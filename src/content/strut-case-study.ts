@@ -23,7 +23,7 @@ export const strutCaseStudy = {
       id: "how",
       title: "How I built it",
       paragraphs: [
-        "I built Strut with Claude Code, an AI coding assistant. I decide what goes in, and I test it on my own iPhone and Apple Watch. Claude Code writes much of the code.",
+        "Strut is my idea. I decide what goes in, test it on my own iPhone and Apple Watch, and change what doesn't work on a real walk. I built it with Claude Code, an AI coding assistant that writes much of the code.",
       ],
     },
     {

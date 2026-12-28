@@ -9,7 +9,7 @@ export const buildNotes = {
       id: "how",
       title: "How I made it",
       paragraphs: [
-        "I made this site with Claude Code. I picked the design and the colors, looked at the previews, and kept asking for changes until I liked it. Claude Code wrote much of the code.",
+        "I picked the design and the colors, looked at the previews, and kept asking for changes until I liked it. I built it with Claude Code, which wrote much of the code.",
         "It runs on Next.js, React, TypeScript and Tailwind CSS, and it's hosted on Vercel.",
       ],
       links: [{ label: "The code on GitHub", href: REPO }],

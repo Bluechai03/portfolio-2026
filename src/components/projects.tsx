@@ -21,7 +21,7 @@ function ProjectWords({ project, variant }: { project: Project; variant: "primar
     <>
       <p>{project.description}</p>
       <p>
-        <strong>{project.madeBy.label}.</strong> {project.madeBy.role}
+        <strong>{project.myPart.lead}</strong> {project.myPart.rest}
       </p>
       <div className="built-with">
         <span aria-hidden="true">Built with</span>

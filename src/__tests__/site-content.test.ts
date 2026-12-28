@@ -19,10 +19,10 @@ describe("site content", () => {
     }
   });
 
-  it("says how every project was made", () => {
+  it("says what Anna did on every project, and how it was made", () => {
     for (const project of site.projects) {
-      expect(project.madeBy.label, project.title).toMatch(/^Made /);
-      expect(project.madeBy.role.length, project.title).toBeGreaterThan(0);
+      expect(project.myPart.lead, project.title).toMatch(/\b(I|my)\b/);
+      expect(project.myPart.rest, project.title).toMatch(/Made /);
     }
   });
 

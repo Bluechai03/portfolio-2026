@@ -62,7 +62,10 @@ export const site = {
       description:
         "I wanted a walking routine that's easy to follow and easy to stick with. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. You can walk with friends too, and everyone's countdown stays in sync.",
       status: "Live",
-      madeBy: { label: "Made with Claude Code", role: "I decide what goes in and test it on real walks." },
+      myPart: {
+        lead: "Strut is my idea, made for my own walks.",
+        rest: "I decide what goes in, test it on real walks and change what doesn't work. Made with Claude Code.",
+      },
       builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],
       links: [
         { label: "Open the app", href: "https://strutwalk.vercel.app" },
@@ -74,7 +77,10 @@ export const site = {
       description:
         "A demo website for a hiking company I made up. The hikes are real places in the UAE, and there are no fake reviews. Walk along a 3D route and see which hike you'd pick.",
       status: "Live",
-      madeBy: { label: "Made with Claude Code", role: "I chose the design and tested it." },
+      myPart: {
+        lead: "I chose the idea and the design.",
+        rest: "I said no to the versions that felt too plain, and tested it myself. Made with Claude Code.",
+      },
       builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
       links: [
         { label: "Open the demo", href: "https://early-boots.vercel.app" },
