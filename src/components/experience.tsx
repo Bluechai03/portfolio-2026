@@ -21,6 +21,10 @@ export function Experience() {
       <div className="wrap">
         <h2 id="experience-heading" className="paper-title paper-title-medium">{site.experience.headline}</h2>
         <p>{site.experience.intro}</p>
+        <p className="current-role">
+          <strong>{site.experience.role}</strong>
+          <span>{site.experience.dates}</span>
+        </p>
         <ul className="role-sheets">
           {site.experience.items.map((item) => {
             const Drawing = ART[item.art];

@@ -806,6 +806,16 @@ pre {
   margin-top: 1.125rem;
 }
 
+.current-role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+
+.current-role strong {
+  font-weight: 700;
+}
+
 .role-sheets {
   display: grid;
   gap: 1.625rem;

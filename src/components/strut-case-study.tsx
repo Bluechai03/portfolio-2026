@@ -83,13 +83,12 @@ export function StrutCaseStudy() {
             {"how" in section && <SharedCountdown how={section.how} />}
             {"works" in section && <Bullets title="Working now" items={section.works} />}
             {"next" in section && <Bullets title="Still to do" items={section.next} />}
-            {"links" in section && <LinkRow links={section.links} />}
           </div>
         </PageArticle>
       ))}
 
       <footer className="border-t-2 border-line pt-10">
-        <p className="text-muted">Numbers on this page were true on {study.asOf}.</p>
+        <p className="text-muted">Last updated {study.asOf}.</p>
       </footer>
     </PageShell>
   );

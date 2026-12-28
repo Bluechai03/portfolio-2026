@@ -18,9 +18,11 @@ export const site = {
     ],
   },
   experience: {
-    headline: "4+ years building for the web",
+    headline: "5 years building for the web",
     intro:
-      "I started in 2022. Here's what I do in my current role.",
+      "I started in 2021. Here's what I do in my current role.",
+    role: "Frontend Developer",
+    dates: "November 2022 to now",
     items: [
       {
         title: "Requirements to release",
