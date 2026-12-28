@@ -54,12 +54,39 @@ test.describe("the sun", () => {
     await openHome(page);
     await expect(page.locator(".sun-dock")).toBeHidden();
     await page.locator("#about").scrollIntoViewIfNeeded();
+    // On a phone it steps aside on the way down, and comes back on the way up.
+    await page.waitForTimeout(100);
+    await page.evaluate(() => window.scrollBy({ top: -60, behavior: "instant" }));
     const slider = await cornerSlider(page);
     await expect(slider).toBeVisible();
     const shadow = () => page.locator("#about").evaluate((el) => el.style.getPropertyValue("--sx"));
     const before = await shadow();
     await slider.fill("5");
     await expect.poll(shadow).not.toBe(before);
+  });
+
+  test("keeps the moon clear of the links at night", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-28T21:00:00+04:00"));
+    await page.goto("/");
+    await expect(page.locator(".sun-hint")).toHaveAttribute("data-ready", "");
+    const moon = (await page.locator(".sun-disc").boundingBox())!;
+    for (const link of await page.locator(".hero-links a").all()) {
+      const box = (await link.boundingBox())!;
+      const isApart = box.x + box.width <= moon.x || box.y + box.height <= moon.y;
+      expect(isApart, (await link.textContent())!).toBe(true);
+    }
+  });
+
+  test("moves its small button out of the way while you read down on a phone", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "A wide screen has room for the slider.");
+    await page.goto("/how-its-built");
+    const button = page.getByRole("button", { name: "Show the sun slider" });
+    const scrollBy = (top: number) => page.evaluate((y) => window.scrollBy({ top: y, behavior: "instant" }), top);
+    await expect(button).toBeVisible();
+    await scrollBy(600);
+    await expect(button).toBeHidden();
+    await scrollBy(-200);
+    await expect(button).toBeVisible();
   });
 
   test("is on the other pages too, and stays where you left it", async ({ page }) => {

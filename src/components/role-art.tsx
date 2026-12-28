@@ -61,7 +61,7 @@ const PAGES = [
 
 export function PagesArt() {
   return (
-    <svg viewBox="0 0 280 150" aria-hidden="true">
+    <svg viewBox="0 0 280 172" aria-hidden="true">
       {PAGES.map((page, i) => (
         <g key={page.color} transform={`translate(${50 + i * 46} ${18 + i * 12}) rotate(${i * 5 - 6})`}>
           <rect className="paper-shade" width="92" height="104" />

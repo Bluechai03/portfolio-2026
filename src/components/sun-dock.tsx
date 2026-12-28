@@ -15,6 +15,7 @@ export function SunDock() {
   const pathname = usePathname();
   const [isSunInView, setIsSunInView] = useState(pathname === "/");
   const [isOpen, setIsOpen] = useState(false);
+  const [isAside, setIsAside] = useState(false);
   const goal = useSunGoal();
   // The slider would show the wrong time until the script runs, so it waits.
   const isReady = useSyncExternalStore(never, () => true, () => false);
@@ -38,6 +39,21 @@ export function SunDock() {
     };
   }, [pathname]);
 
+  // On a phone it steps aside while you read down the page, so it never sits on the words.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const top = window.scrollY;
+      const isAtEnd = top + window.innerHeight >= document.documentElement.scrollHeight - 80;
+      if (isAtEnd || top <= 0) setIsAside(false);
+      else if (Math.abs(top - last) < 8) return;
+      else setIsAside(top > last);
+      last = top;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
     const dock = dockRef.current!;
@@ -59,7 +75,13 @@ export function SunDock() {
   }, [isOpen]);
 
   return (
-    <div ref={dockRef} className="sun-dock" hidden={isSunInView || !isReady} data-open={isOpen ? "" : undefined}>
+    <div
+      ref={dockRef}
+      className="sun-dock"
+      hidden={isSunInView || !isReady}
+      data-open={isOpen ? "" : undefined}
+      data-aside={isAside ? "" : undefined}
+    >
       <label>
         <span aria-hidden="true">Sun</span>
         <input

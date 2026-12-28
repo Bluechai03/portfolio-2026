@@ -53,7 +53,7 @@ function Strut() {
         </div>
         <div className="ridge" aria-hidden="true">
           <Backdrop height={RIDGE_HEIGHT}>
-            <Sheet edge={FAR_RIDGE} color="var(--ridge-far)" bottom={310} />
+            <Sheet edge={FAR_RIDGE} color="var(--ridge-far)" bottom={290} />
             <Standing shape="palm" x={180} y={148} scale={0.7} color="var(--leaf)" />
             <Standing shape="palm" x={1250} y={158} scale={0.8} color="var(--leaf)" />
             <Sheet edge={NEAR_RIDGE} color="var(--ridge-near)" bottom={310} />
