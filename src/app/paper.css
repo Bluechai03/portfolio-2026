@@ -93,11 +93,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cut:not(:disabled):hover {
-    translate: calc(var(--sx) * -3px) -3px;
-    box-shadow:
-      inset 0 2px 0 rgb(255 255 255 / 0.35),
-      calc(var(--sx) * 12px) 12px 0 rgb(0 0 0 / 0.2);
+  /* A touch screen keeps the hover after a tap, and the button would stay lifted. */
+  @media (hover: hover) {
+    .cut:not(:disabled):hover {
+      translate: calc(var(--sx) * -3px) -3px;
+      box-shadow:
+        inset 0 2px 0 rgb(255 255 255 / 0.35),
+        calc(var(--sx) * 12px) 12px 0 rgb(0 0 0 / 0.2);
+    }
   }
 
   .cut:not(:disabled):active {
@@ -333,7 +336,8 @@
   --scene: max(100cqw * 590 / 1440, var(--scene-height));
   --start: 62cqw;
   --reach: 0.5;
-  --up: calc((0.5 + var(--reach) * var(--height)) * (1 - var(--night)) + 0.96 * var(--night));
+  --moon: 0.96;
+  --up: calc((0.5 + var(--reach) * var(--height)) * (1 - var(--night)) + var(--moon) * var(--night));
   transform: translate(
     calc(var(--start) + var(--sun) * (100cqw - var(--margin) - var(--start)) - var(--size) / 2),
     calc(var(--size) / 2 - var(--scene) * var(--up))
@@ -352,6 +356,12 @@
   .sun-hint {
     --start: var(--margin);
     --reach: 0.34;
+    --moon: 0.78;
+  }
+
+  /* The words end where the scene starts, so no star may sit above it. */
+  .stars {
+    overflow: hidden;
   }
 }
 
@@ -432,6 +442,9 @@
   font-weight: 700;
   line-height: 1.05;
   text-align: center;
+  /* In the moon's curve, a bit of sky behind the words keeps the lit windows of the tower off the letters. */
+  --halo: color-mix(in srgb, var(--sky) calc(var(--in-curve) * 100%), transparent);
+  text-shadow: 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 4px var(--halo), 0 0 5px var(--halo), 0 0 6px var(--halo);
   translate: -50% -50%;
 }
 
@@ -956,7 +969,7 @@ pre {
 }
 
 .talk {
-  font-size: clamp(3.125rem, 12.4vw, 11rem);
+  font-size: clamp(min(3.125rem, 14.4vw), 12.4vw, 11rem);
   white-space: nowrap;
 }
 
@@ -1010,7 +1023,8 @@ pre {
 
 .page-header {
   position: relative;
-  background: var(--page);
+  /* The last few pixels match the page below, or a thin line shows where the two meet. */
+  background: linear-gradient(to top, var(--paper) 4px, var(--page) 0);
 }
 
 .page-hills {
@@ -1041,6 +1055,26 @@ pre {
     gap: 0 1rem;
   }
 
+  .site-nav a {
+    font-size: 0.9375rem;
+  }
+
+  /* In line with the words below */
+  .site-nav a:first-child {
+    justify-content: flex-start;
+  }
+
+  .demo-controls {
+    column-gap: 0.625rem;
+  }
+
+  .hero-links {
+    gap: 0.25rem 1.25rem;
+  }
+}
+
+/* A phone, upright or on its side */
+@media (max-width: 30rem), (max-height: 30rem) {
   /* On a phone the slider would lie on the words, so it waits behind a small sun. */
   .sun-dock-button {
     display: grid;
@@ -1073,12 +1107,22 @@ pre {
     display: none;
   }
 
-  .site-nav a {
-    font-size: 0.9375rem;
+  .sun-dock {
+    transition:
+      translate 0.3s var(--ease),
+      visibility 0.3s;
   }
 
-  .hero-links {
-    gap: 0.25rem 1.25rem;
+  .sun-dock[data-aside]:not([data-open], :focus-within) {
+    translate: 0 6rem;
+    visibility: hidden;
+  }
+}
+
+/* Two buttons that no longer fit side by side are the same width. */
+@media (max-width: 23rem) {
+  .demo-controls .cut {
+    min-width: 10.25rem;
   }
 }
 

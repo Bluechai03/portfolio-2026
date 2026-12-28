@@ -98,3 +98,9 @@ export const site = {
     { label: "Contact", href: "#contact" },
   ],
 } as const;
+
+export const notFound = {
+  title: "This page isn't here",
+  support: "The link may be old, or it has a typo.",
+  action: "Go to the home page",
+};

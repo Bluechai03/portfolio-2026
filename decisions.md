@@ -98,3 +98,10 @@
 ## 2026-12-28 · Each project says whose idea it was
 - Decided by: the designer
 - Why: "Made with Claude Code. I chose the design and tested it" didn't show who owns the idea and the product decisions. The new lines do, and still say it was built with Claude Code.
+
+## 2026-12-28 · The sun button steps aside on a phone
+- Decided by: the designer asked for the site to look right on a phone. Claude Code chose how.
+- Why: the small button sat on the words at the end of each line. It now goes away while you read down, and comes back when you scroll up or reach the end of the page. The same goes for a phone on its side.
+- The moon also hangs lower on a phone, because at night it covered the resume link.
+- Rejected: removing the button on phones, because it's the only way to move the light once the big sun is off the screen.
+- Rests on: the sun tests in e2e/paper.spec.ts.

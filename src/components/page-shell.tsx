@@ -59,7 +59,7 @@ export function PageShell({
           </div>
           <div className="page-hills" aria-hidden="true">
             <Backdrop height={200}>
-              <Sheet edge="M0 96C180 40 340 120 560 80S920 10 1120 66S1340 120 1440 84" color={hill} bottom={220} />
+              <Sheet edge="M0 96C180 40 340 120 560 80S920 10 1120 66S1340 120 1440 84" color={hill} bottom={190} />
               <Standing shape="palm" x={1128} y={72} scale={0.5} color={palm} />
               <Standing shape="palm" x={1178} y={84} scale={0.38} color={palm} />
               <Sheet edge="M0 150C200 120 420 178 640 142S1080 104 1440 156" color="var(--paper)" bottom={220} />

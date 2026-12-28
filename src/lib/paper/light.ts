@@ -104,12 +104,12 @@ export function sunTrack({ width, sun }: Stage) {
   return { start, length: width - margin - start };
 }
 
-/** Where the middle of the sun is, in pixels. At night the moon sits high. */
+/** Where the middle of the sun is, in pixels. At night the moon sits high, but on a phone it stays under the links. */
 export function sunPosition(sun: number, night: number, stage: Stage) {
   const { start, length } = sunTrack(stage);
-  const reach = stage.width < 700 ? 0.34 : 0.5;
+  const [reach, moon] = stage.width < 700 ? [0.34, 0.78] : [0.5, 0.96];
   return {
     x: start + sun * length,
-    y: stage.height - stage.scene * ((0.5 + reach * heightOf(sun)) * (1 - night) + 0.96 * night),
+    y: stage.height - stage.scene * ((0.5 + reach * heightOf(sun)) * (1 - night) + moon * night),
   };
 }
