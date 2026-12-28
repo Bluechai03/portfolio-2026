@@ -10,9 +10,9 @@
 }
 
 .paper-title {
-  font-family: var(--font-dela), Impact, sans-serif;
+  font-family: var(--font-dela);
   font-weight: 400;
-  font-size: clamp(2.625rem, 6.2vw, 5.5rem);
+  font-size: clamp(2.5rem, 6.2vw, 5.5rem);
   line-height: 1;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -46,6 +46,20 @@
   transition:
     translate 0.28s var(--ease),
     box-shadow 0.28s var(--ease);
+}
+
+/* A button whose words change keeps the width of its longest words, so nothing beside it moves. */
+.swap-label {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.swap-label > span {
+  grid-area: 1 / 1;
+}
+
+.swap-label > span[aria-hidden] {
+  visibility: hidden;
 }
 
 .cut-dark {
@@ -192,6 +206,8 @@
 .site-nav a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
   min-height: 2.75rem;
   font-size: 1rem;
   font-weight: 600;
@@ -287,7 +303,12 @@
 
 .sun {
   position: absolute;
+  top: 0;
+  left: 0;
   z-index: 0;
+  /* Close to sunrise until the script knows the size of the screen. It only ever moves by transform,
+     which never shifts the page around it. */
+  transform: translate(5vw, calc(max(760px, 100svh) - max(153px, 20.4vw) - 100%));
   width: clamp(104px, 12.5vw, 184px);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -297,16 +318,6 @@
   will-change: transform;
 }
 
-.sun[data-placed] {
-  top: 0;
-  left: 0;
-}
-
-/* Close to sunrise until the script knows the size of the screen. */
-.sun:not([data-placed]) {
-  bottom: max(153px, 20.4vw);
-  left: 5vw;
-}
 
 .sun:active {
   cursor: grabbing;
@@ -377,8 +388,6 @@
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding-inline: 0.875rem;
   border: 2px solid var(--ground);
   border-radius: 4px 6px 5px 7px;
   background: var(--paper);
@@ -388,8 +397,16 @@
   box-shadow: calc(var(--sx) * 8px) 8px 0 rgb(0 0 0 / 0.26);
 }
 
-.sun-dock[hidden] {
+.sun-dock[hidden],
+.sun-dock-button {
   display: none;
+}
+
+.sun-dock label {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.875rem;
 }
 
 .sun-dock input {
@@ -901,6 +918,9 @@ pre {
 }
 
 .email a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-size: clamp(1.1875rem, 2.2vw, 1.75rem);
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -951,12 +971,36 @@ pre {
     gap: 0 1rem;
   }
 
-  .sun-dock span {
-    display: none;
+  /* On a phone the slider would lie on the words, so it waits behind a small sun. */
+  .sun-dock-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
-  .sun-dock input {
-    width: 6rem;
+  .sun-dock-button::before {
+    content: "";
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid var(--ground);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .sun-dock[data-open] .sun-dock-button::before {
+    content: "\00d7";
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    font-size: 1.625rem;
+    line-height: 1;
+  }
+
+  .sun-dock label span,
+  .sun-dock:not([data-open]) label {
+    display: none;
   }
 
   .site-nav a {

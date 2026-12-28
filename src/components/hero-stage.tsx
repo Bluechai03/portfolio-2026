@@ -31,7 +31,6 @@ export function HeroStage({ children, scene }: { children: ReactNode; scene: Rea
       const { x, y } = sunPosition(sun.now(), sun.night(), stage);
       const radius = stage.sun / 2;
       sunRef.current!.style.transform = `translate3d(${x - radius}px, ${y - radius}px, 0)`;
-      sunRef.current!.dataset.placed = "";
       // The hint sits beside the sun on a phone and above it on a wider screen.
       const hint = hintRef.current!;
       const isNarrow = stage.width < 700;

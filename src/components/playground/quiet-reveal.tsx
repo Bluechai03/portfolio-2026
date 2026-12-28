@@ -30,7 +30,7 @@ export function QuietReveal() {
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         onClick={toggle}
-        className="font-semibold"
+        className="text-link"
       >
         <span className="link-underline">{open ? "Hide the lines" : "Show the lines"}</span>
       </button>

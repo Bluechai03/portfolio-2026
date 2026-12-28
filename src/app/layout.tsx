@@ -6,9 +6,13 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import "./globals.css";
 
+// The stand-ins are in globals.css. They take the same room as the real fonts, so nothing moves when
+// the fonts arrive.
 const instrument = Instrument_Sans({
   variable: "--font-instrument",
   subsets: ["latin"],
+  adjustFontFallback: false,
+  fallback: ["Instrument stand-in", "system-ui", "sans-serif"],
   display: "swap",
 });
 
@@ -16,6 +20,8 @@ const dela = Dela_Gothic_One({
   variable: "--font-dela",
   subsets: ["latin"],
   weight: "400",
+  adjustFontFallback: false,
+  fallback: ["Dela stand-in", "Impact", "sans-serif"],
   display: "swap",
 });
 

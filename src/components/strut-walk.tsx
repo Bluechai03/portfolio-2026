@@ -2,11 +2,13 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Walker } from "@/components/paper/walker";
+import { SwapLabel } from "@/components/swap-label";
 import { Button } from "@/design-system";
 import { addFrame, prefersReducedMotion } from "@/lib/paper/loop";
 import { clockText, INTERVALS, INTERVAL_SECONDS, intervalAt, WALK_SECONDS } from "@/lib/strut-walk";
 
 const DEMO_SPEED = 15;
+const LABELS = ["Start", "Pause", "Start again"] as const;
 /** The paper turns over halfway through, and the new side shows then. */
 const TURN_HALFWAY_MS = 290;
 
@@ -60,7 +62,7 @@ export function StrutTimer() {
 
   // Two names for the same turn, so it plays again at every switch.
   const turn = interval === 0 ? "" : interval % 2 ? "timer-turn-a" : "timer-turn-b";
-  const label = isWalking ? "Pause" : seconds >= WALK_SECONDS ? "Start again" : "Start";
+  const label: (typeof LABELS)[number] = isWalking ? "Pause" : seconds >= WALK_SECONDS ? "Start again" : "Start";
 
   return (
     <div>
@@ -78,7 +80,9 @@ export function StrutTimer() {
         </div>
       </div>
       <div className="demo-controls">
-        <Button onClick={toggle} className="min-w-31">{label}</Button>
+        <Button onClick={toggle}>
+          <SwapLabel labels={LABELS} current={label} />
+        </Button>
         <span>Sped up: 3 minutes take 12 seconds</span>
       </div>
     </div>

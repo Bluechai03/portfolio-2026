@@ -4,6 +4,14 @@ import { expect, test } from "./fixtures";
 const sunOnPage = (page: Page) => page.locator(".hero").getByRole("slider", { name: "Move the sun" });
 const skyNow = (page: Page) => page.locator(".hero").evaluate((hero) => getComputedStyle(hero).backgroundColor);
 
+/** The slider in the corner. On a phone it waits behind a small sun. */
+async function cornerSlider(page: Page) {
+  const open = page.getByRole("button", { name: "Show the sun slider" });
+  await expect(page.locator(".sun-dock")).toBeVisible();
+  if (await open.isVisible()) await open.click();
+  return page.locator(".sun-dock").getByRole("slider", { name: "Move the sun" });
+}
+
 /** Waits for the sun to stop rising. */
 async function openHome(page: Page) {
   await page.goto("/");
@@ -39,9 +47,9 @@ test.describe("the sun", () => {
 
   test("has a small slider once the big one is off the screen", async ({ page }) => {
     await openHome(page);
-    const slider = page.locator(".sun-dock").getByRole("slider", { name: "Move the sun" });
-    await expect(slider).toBeHidden();
+    await expect(page.locator(".sun-dock")).toBeHidden();
     await page.locator("#about").scrollIntoViewIfNeeded();
+    const slider = await cornerSlider(page);
     await expect(slider).toBeVisible();
     const shadow = () => page.locator("#about").evaluate((el) => el.style.getPropertyValue("--sx"));
     const before = await shadow();
@@ -54,7 +62,8 @@ test.describe("the sun", () => {
     await sunOnPage(page).focus();
     await page.keyboard.press("Home");
     await page.getByRole("link", { name: "Read the case study" }).click();
-    await expect(page.locator(".sun-dock").getByRole("slider")).toHaveValue("0");
+    await expect(page).toHaveURL(/interval-walking-timer$/);
+    await expect(await cornerSlider(page)).toHaveValue("0");
   });
 });
 

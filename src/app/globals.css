@@ -45,6 +45,25 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* System fonts resized to match ours, for the moment before ours arrive. */
+@font-face {
+  font-family: "Dela stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 124%;
+  ascent-override: 93.5%;
+  descent-override: 23.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Instrument stand-in";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 102.74%;
+  ascent-override: 94.42%;
+  descent-override: 24.33%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-ink: var(--ink);
@@ -68,7 +87,7 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-instrument);
     font-size: 1.0625rem;
     line-height: 1.55;
     overflow-x: clip;

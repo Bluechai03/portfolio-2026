@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useWhileInView } from "@/components/paper/lit";
+import { SwapLabel } from "@/components/swap-label";
 import { Button } from "@/design-system";
 import { clockText, INTERVAL_SECONDS } from "@/lib/strut-walk";
 import { offsetFromSamples } from "@/lib/server-clock";
@@ -72,7 +73,7 @@ export function PhoneSync() {
       </p>
       <div className="demo-controls">
         <Button onClick={() => setOffsets(isSynced ? NOT_SYNCED : PHONES.map(({ wrongBy }) => measureOffset(wrongBy)))}>
-          {isSynced ? "Break it again" : "Sync the phones"}
+          <SwapLabel labels={["Sync the phones", "Break it again"]} current={isSynced ? "Break it again" : "Sync the phones"} />
         </Button>
       </div>
     </div>

@@ -66,3 +66,9 @@
 - Decided by: Claude Code, approved with the prototype
 - Why: the four links fit across a phone, and the corner now holds the sun slider. Resume is on the first screen, and LinkedIn and GitHub are in the contact section on every page.
 - Rejected: keeping both, because the page is shorter to read with fewer controls.
+
+## 2026-12-28 · Nothing jumps, and everything is easy to press
+- Decided by: the designer
+- Why: a page that moves while someone reads it feels broken. System fonts stand in at the same size until ours arrive, a button keeps its width when its words change, and everything you can press is at least 44 pixels. On a phone the sun slider waits behind a small sun, because open it lay on the words.
+- Rejected: hiding the text until the fonts arrive.
+- Rests on: e2e/stability.spec.ts, which adds up the layout shift on every page with late fonts.
