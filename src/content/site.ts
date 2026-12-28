@@ -63,8 +63,8 @@ export const site = {
         "I wanted a walking routine that's easy to follow and easy to stick with. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. You can walk with friends too, and everyone's countdown stays in sync.",
       status: "Live",
       myPart: {
-        lead: "Strut is my idea, made for my own walks.",
-        rest: "I decide what goes in, test it on real walks and change what doesn't work. Made with Claude Code.",
+        lead: "Built with Claude Code, from my own idea.",
+        rest: "I decide every feature and test it on my own walks.",
       },
       builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],
       links: [
@@ -78,8 +78,8 @@ export const site = {
         "A demo website for a hiking company I made up. The hikes are real places in the UAE, and there are no fake reviews. Walk along a 3D route and see which hike you'd pick.",
       status: "Live",
       myPart: {
-        lead: "I chose the idea and the design.",
-        rest: "I said no to the versions that felt too plain, and tested it myself. Made with Claude Code.",
+        lead: "Built with Claude Code, from my own idea.",
+        rest: "I chose the design and made the product decisions.",
       },
       builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
       links: [

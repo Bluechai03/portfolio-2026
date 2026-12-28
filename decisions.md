@@ -95,6 +95,6 @@
 - Why: it's clearer than a line of text beside the sun, and it can't cover the headline. It goes away once you drag.
 - Rejected: a pointer icon. Words say what to do on a phone and a laptop.
 
-## 2026-12-28 · Each project starts with what the designer did
+## 2026-12-28 · Each project says whose idea it was
 - Decided by: the designer
-- Why: "Made with Claude Code. I chose the design and tested it" put the tool first. Each project now opens with the idea and the choices, and still says it was made with Claude Code.
+- Why: "Made with Claude Code. I chose the design and tested it" didn't show who owns the idea and the product decisions. The new lines do, and still say it was built with Claude Code.
