@@ -8,7 +8,7 @@ export const site = {
   resume: "/resume.pdf",
   heroRole: "Frontend-leaning full-stack engineer in Dubai",
   heroSupport:
-    "Hi, I'm Anna! For 4+ years I've been taking web products from Figma to release with React, Next.js and TypeScript. I also make things I use myself, like Strut.",
+    "Hi, I'm Anna! I've been building web products for 5 years. These days I'm taking them from Figma to release with React, Next.js and TypeScript. I also make things I use myself, like Strut.",
   about: {
     headline: "A bit about me",
     body: [
