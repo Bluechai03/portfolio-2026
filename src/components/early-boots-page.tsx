@@ -9,6 +9,7 @@ export function EarlyBootsPage() {
       color="accent"
       navLabel="Work"
       navHref="/#work"
+      logo="early-boots"
       eyebrow={earlyBoots.eyebrow}
       title={earlyBoots.title}
       support={earlyBoots.support}

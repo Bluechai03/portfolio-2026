@@ -27,6 +27,21 @@
   font-size: clamp(2.125rem, 4.6vw, 3.875rem);
 }
 
+/* A project's app icon, as a tile cut from paper. */
+.project-logo {
+  display: block;
+  width: clamp(3.5rem, 6vw, 4.75rem);
+  aspect-ratio: 1;
+  margin-bottom: 1.25rem;
+  border-radius: 22%;
+  box-shadow: calc(var(--sx) * 7px) 7px 0 rgb(0 0 0 / 0.26);
+}
+
+.project-logo svg {
+  display: block;
+  border-radius: inherit;
+}
+
 /* A button cut from paper. It lifts toward the light, and drops onto its shadow when pressed. */
 .cut {
   display: inline-flex;

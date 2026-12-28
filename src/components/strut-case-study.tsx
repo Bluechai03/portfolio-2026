@@ -27,6 +27,7 @@ export function StrutCaseStudy() {
       color="ground"
       navLabel="Work"
       navHref="/#work"
+      logo="strut"
       eyebrow={study.eyebrow}
       title={study.title}
       support={study.support}

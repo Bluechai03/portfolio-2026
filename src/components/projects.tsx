@@ -2,6 +2,7 @@ import { HikeMap } from "@/components/hike-map";
 import { LinkRow } from "@/components/link-row";
 import { Backdrop, CutEdge, Sheet, Standing } from "@/components/paper/cut-paper";
 import { Lit } from "@/components/paper/lit";
+import { ProjectLogo } from "@/components/project-logo";
 import { StrutTimer, StrutWalk, StrutWalker } from "@/components/strut-walk";
 import { site } from "@/content/site";
 import { Button } from "@/design-system";
@@ -44,6 +45,7 @@ function Strut() {
       <StrutWalk>
         <div className="wrap two-columns">
           <div>
+            <ProjectLogo name="strut" />
             <h2 id="work-heading" className="paper-title">{strut.title}</h2>
             <ProjectWords project={strut} variant="primary" />
           </div>
@@ -69,6 +71,7 @@ function EarlyBoots() {
       <CutEdge color="var(--accent)" />
       <div className="wrap two-columns">
         <div className="boots-words">
+          <ProjectLogo name="early-boots" />
           <h2 id="boots-heading" className="paper-title">{earlyBoots.title}</h2>
           <ProjectWords project={earlyBoots} variant="dark" />
         </div>

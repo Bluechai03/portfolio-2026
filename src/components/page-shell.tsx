@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { LinkRow } from "@/components/link-row";
 import { Backdrop, Sheet, Standing } from "@/components/paper/cut-paper";
 import { Lit } from "@/components/paper/lit";
+import { ProjectLogo, type LogoName } from "@/components/project-logo";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/content/site";
 
@@ -17,6 +18,7 @@ type PageShellProps = {
   color: keyof typeof PAGE_COLORS;
   navLabel: string;
   navHref: string;
+  logo?: LogoName;
   eyebrow?: string;
   title: string;
   support: string;
@@ -29,6 +31,7 @@ export function PageShell({
   color,
   navLabel,
   navHref,
+  logo,
   eyebrow,
   title,
   support,
@@ -48,6 +51,7 @@ export function PageShell({
             <Link href="/">Back home</Link>
           </nav>
           <div className="wrap pt-10 pb-6 md:pt-16">
+            {logo && <ProjectLogo name={logo} />}
             {eyebrow && <p className="mb-3 font-bold">{eyebrow}</p>}
             <h1 className="paper-title">{title}</h1>
             <p className="mt-7 max-w-xl text-xl leading-normal font-medium">{support}</p>
