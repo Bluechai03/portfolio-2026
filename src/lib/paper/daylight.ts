@@ -3,7 +3,7 @@
 
 type Place = readonly [latitude: number, longitude: number];
 
-const CITIES: Record<string, Place> = {
+export const CITIES: Record<string, Place> = {
   "Africa/Cairo": [30, 31],
   "Africa/Casablanca": [34, -8],
   "Africa/Johannesburg": [-26, 28],
@@ -74,11 +74,16 @@ const CITIES: Record<string, Place> = {
   "Pacific/Auckland": [-37, 175],
 };
 
-const DAY_MS = 86_400_000;
-const radians = (degrees: number) => (degrees * Math.PI) / 180;
+/**
+ * Where to put the sun, from 0 to 1. Daylight runs from sunrise (0.02) to sunset (0.86), and the rest is night.
+ * `offset` is the time zone's distance from UTC in minutes, for zones that aren't on the list.
+ * Like makeLight, its code also runs in the page before the first paint, so it uses nothing from outside itself.
+ */
+export function sunAt(date: Date, city: Place | undefined, offset: number) {
+  const DAY_MS = 86_400_000;
+  const radians = (degrees: number) => (degrees * Math.PI) / 180;
+  const [latitude, longitude] = city ?? [0, offset / 4];
 
-/** Solar noon and half the length of the day, both in hours UTC. */
-function solarDay(date: Date, [latitude, longitude]: Place) {
   const day = Math.floor((date.getTime() - Date.UTC(date.getUTCFullYear(), 0, 0)) / DAY_MS);
   const tilt = radians(-23.44 * Math.cos((2 * Math.PI * (day + 10)) / 365));
   // The sun runs up to 16 minutes ahead of or behind the clock through the year.
@@ -87,16 +92,10 @@ function solarDay(date: Date, [latitude, longitude]: Place) {
   const lat = radians(latitude);
   // -0.833 degrees: the top edge of the sun touches the horizon, bent a little by the air.
   const cos = (Math.sin(radians(-0.833)) - Math.sin(lat) * Math.sin(tilt)) / (Math.cos(lat) * Math.cos(tilt));
+  // Half the length of the day, and the middle of it in UTC, both in hours.
   const half = Math.acos(Math.min(1, Math.max(-1, cos))) * (12 / Math.PI);
-  return { noon: 12 - longitude / 15 - ahead, half };
-}
+  const noon = 12 - longitude / 15 - ahead;
 
-/**
- * Where to put the sun, from 0 to 1. Daylight runs from sunrise (0.02) to sunset (0.86), and the rest is night.
- * `offset` is the time zone's distance from UTC in minutes, for zones that aren't on the list.
- */
-export function sunAt(date: Date, zone: string, offset: number) {
-  const { noon, half } = solarDay(date, CITIES[zone] ?? [0, offset / 4]);
   const hour = (date.getTime() % DAY_MS) / 3_600_000;
   const fromNoon = ((((hour - noon + 12) % 24) + 24) % 24) - 12;
   if (Math.abs(fromNoon) <= half) return 0.02 + (half ? (fromNoon + half) / (2 * half) : 0.5) * 0.84;
@@ -107,5 +106,5 @@ export function sunAt(date: Date, zone: string, offset: number) {
 /** Where the sun is for this visitor right now. */
 export function sunNow() {
   const date = new Date();
-  return sunAt(date, Intl.DateTimeFormat().resolvedOptions().timeZone, -date.getTimezoneOffset());
+  return sunAt(date, CITIES[Intl.DateTimeFormat().resolvedOptions().timeZone], -date.getTimezoneOffset());
 }

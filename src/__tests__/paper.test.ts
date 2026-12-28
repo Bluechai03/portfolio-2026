@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { HIDDEN_OASIS } from "@/content/hidden-oasis";
-import { sunAt } from "@/lib/paper/daylight";
+import { CITIES, sunAt } from "@/lib/paper/daylight";
 import { contours } from "@/lib/paper/contours";
+import { firstLight } from "@/lib/paper/first-light";
 import { hintPlace } from "@/lib/paper/hint";
-import { shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
+import { placeVars, shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
 
 describe("the light", () => {
   it("throws shadows away from the sun", () => {
@@ -24,9 +25,9 @@ describe("the light", () => {
     expect([0, 0.5, 0.8, 1].map(timeOfDay)).toEqual(["Sunrise", "Daytime", "Sunset", "Night"]);
   });
 
-  it("starts the page at the sunrise the stylesheet draws before the script runs", () => {
+  it("draws a sunrise when scripts are off", () => {
     const css = readFileSync("src/app/globals.css", "utf8");
-    for (const [name, value] of Object.entries({ ...skyVars(0.02, 0), ...shadowVars(0.02) })) {
+    for (const [name, value] of Object.entries({ ...skyVars(0.02, 0), ...shadowVars(0.02), ...placeVars(0.02) })) {
       if (name === "--ink-now") continue; // The stylesheet names the ground color here.
       const written = css.match(new RegExp(`${name}: ([^;]+);`))?.[1];
       const numbers = (text = "") => (text.match(/[\d.]+/g) ?? []).map(Number);
@@ -48,7 +49,7 @@ describe("the light", () => {
 describe("the sun for each visitor", () => {
   const SUNRISE = 0.02;
   const SUNSET = 0.86;
-  const at = (time: string, zone: string, offset = 0) => sunAt(new Date(time), zone, offset);
+  const at = (time: string, zone: string, offset = 0) => sunAt(new Date(time), CITIES[zone], offset);
 
   it("rises and sets when it does in Dubai", () => {
     // 28 December 2026: about 7:02 AM and 5:37 PM. A few minutes off is fine.
@@ -74,11 +75,24 @@ describe("the sun for each visitor", () => {
   it("always has somewhere to put the sun, all day and all year", () => {
     for (let hour = 0; hour < 24 * 366; hour += 5) {
       for (const zone of ["Europe/Helsinki", "Asia/Dubai", "Pacific/Auckland"]) {
-        const place = sunAt(new Date(Date.UTC(2026, 0, 1, hour)), zone, 0);
+        const place = sunAt(new Date(Date.UTC(2026, 0, 1, hour)), CITIES[zone], 0);
         expect(place).toBeGreaterThanOrEqual(0);
         expect(place).toBeLessThanOrEqual(1);
       }
     }
+  });
+});
+
+describe("the script at the top of the page", () => {
+  it("sets the same light as the rest of the page, with nothing but what is inside it", () => {
+    const date = new Date("2026-12-28T17:15:00+04:00");
+    const sun = sunAt(date, CITIES["Asia/Dubai"], 240);
+    const vars: Record<string, string> = {};
+    const style = { setProperty: (name: string, value: string) => (vars[name] = value) };
+    const FixedDate = Object.assign(function () { return date; }, { UTC: Date.UTC });
+    const FixedIntl = { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: "Asia/Dubai" }) }) };
+    new Function("document", "Date", "Intl", firstLight)({ documentElement: { style } }, FixedDate, FixedIntl);
+    expect(vars).toEqual({ ...shadowVars(sun), ...skyVars(sun, 0), ...placeVars(sun) });
   });
 });
 

@@ -85,6 +85,29 @@ test.describe("the time of day", () => {
       await expect(sunOnPage(page)).toHaveAttribute("aria-valuetext", name);
     });
   }
+
+  for (const time of ["2026-12-28T12:20:00+04:00", "2026-12-28T21:00:00+04:00"]) {
+    test(`is right from the first paint at ${time.slice(11, 16)}, before the site's script runs`, async ({ page }) => {
+      await page.clock.setFixedTime(new Date(time));
+      let letScriptsGo = () => {};
+      const scriptsMayGo = new Promise<void>((resolve) => (letScriptsGo = resolve));
+      await page.route(/\/_next\/.*\.js/, async (route) => {
+        await scriptsMayGo;
+        await route.continue();
+      });
+      await page.goto("/", { waitUntil: "commit" });
+      const sun = sunOnPage(page);
+      await expect(sun).toBeVisible();
+      const sky = await skyNow(page);
+      const box = (await sun.boundingBox())!;
+      letScriptsGo();
+      await expect(page.locator(".sun-hint")).toHaveAttribute("data-ready", "");
+      expect(await skyNow(page)).toBe(sky);
+      const after = (await sun.boundingBox())!;
+      expect(Math.abs(after.x - box.x)).toBeLessThan(1);
+      expect(Math.abs(after.y - box.y)).toBeLessThan(1);
+    });
+  }
 });
 
 test.describe("things to try", () => {

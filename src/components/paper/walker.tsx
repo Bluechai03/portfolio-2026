@@ -67,6 +67,7 @@ export function Walker({ road, height, start, scale, coat, pace }: WalkerProps) 
       heightAt ??= readRoad(roadPath);
       const { left, top, unit } = box;
       figure.style.transform = `translate3d(${left + x * unit}px, ${top + (heightAt(x) + 4) * unit}px, 0) scale(${scale * unit})`;
+      figure.style.opacity = "1";
     };
     const makeSteps = () =>
       [...figure.querySelectorAll<SVGGElement>("[data-swing]")].map((limb) => {

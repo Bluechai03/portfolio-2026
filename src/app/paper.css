@@ -164,6 +164,9 @@
   max-width: none;
   overflow: visible;
   transform-origin: 0 0;
+  /* Out of sight until the script finds the ground. */
+  opacity: 0;
+  transition: opacity 0.3s;
   will-change: transform;
 }
 
@@ -185,9 +188,10 @@
   min-height: max(760px, 100svh);
   overflow: hidden;
   background: var(--sky);
+  /* Dark by day, light at night. */
   color: var(--ink-now);
-  /* The color of the words: dark by day, light at night. */
-  --ink-now: var(--ground);
+  container-type: inline-size;
+  --scene-height: clamp(340px, 23vw, 520px);
 }
 
 .site-header {
@@ -272,7 +276,7 @@
   position: relative;
   z-index: 1;
   flex: none;
-  height: clamp(340px, 23vw, 520px);
+  height: var(--scene-height);
   margin-top: auto;
   pointer-events: none;
 }
@@ -303,13 +307,21 @@
 
 .sun {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
   z-index: 0;
-  /* Close to sunrise until the script knows the size of the screen. It only ever moves by transform,
-     which never shifts the page around it. */
-  transform: translate(5vw, calc(max(760px, 100svh) - max(153px, 20.4vw) - 100%));
-  width: clamp(104px, 12.5vw, 184px);
+  /* The same sums as sunPosition in light.ts, for the time before the script runs. It only ever moves by
+     transform and translate, which never shift the page around it. */
+  --size: clamp(104px, 12.5vw, 184px);
+  --margin: max(10cqw, var(--size) / 2 + 10px);
+  --scene: max(100cqw * 590 / 1440, var(--scene-height));
+  --reach: 0.5;
+  --up: calc((0.5 + var(--reach) * var(--height)) * (1 - var(--night)) + 0.96 * var(--night));
+  transform: translate(
+    calc(var(--margin) + var(--sun) * (100cqw - 2 * var(--margin)) - var(--size) / 2),
+    calc(var(--size) / 2 - var(--scene) * var(--up))
+  );
+  width: var(--size);
   aspect-ratio: 1;
   border-radius: 50%;
   cursor: grab;
@@ -318,6 +330,25 @@
   will-change: transform;
 }
 
+@container (width < 700px) {
+  .sun {
+    --reach: 0.34;
+  }
+}
+
+/* It comes up from behind the mountains to its place for the time of day. The paper moves and not .sun
+   itself, which already moves as the page scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  .sun > i {
+    animation: sun-rise 1.8s cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
+  }
+}
+
+@keyframes sun-rise {
+  from {
+    translate: 0 var(--scene-height);
+  }
+}
 
 .sun:active {
   cursor: grabbing;

@@ -9,9 +9,10 @@ export const FIRST_GOAL = 0.66;
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
-let now = 0.02;
-let night = 0;
-let goal = FIRST_GOAL;
+// The first paint already has the light for this moment (first-light.ts), so the sun starts there too.
+let now = typeof window === "undefined" ? FIRST_GOAL : sunNow();
+let night = now > NIGHTFALL ? 1 : 0;
+let goal = now;
 let glide = 2.2;
 /** Once someone moves the sun it is theirs, and the clock leaves it alone. */
 let isMoved = false;

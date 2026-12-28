@@ -28,7 +28,11 @@
   --muted: color-mix(in srgb, var(--ground) 78%, var(--paper));
   --line: color-mix(in srgb, var(--ground) 22%, transparent);
 
-  /* The light before the script runs: sunrise. The page moves these with the sun (src/lib/paper/light.ts). */
+  /* The light: sunrise, if scripts are off. A script in the head sets the visitor's own time before the first
+     paint (src/lib/paper/first-light.ts), and the page moves these with the sun (src/lib/paper/light.ts). */
+  --sun: 0.02;
+  --height: 0.2994;
+  --ink-now: var(--ground);
   --sx: 1.104;
   --skew: 59.5deg;
   --long: 0.83;

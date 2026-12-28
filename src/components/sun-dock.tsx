@@ -1,11 +1,13 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useSunGoal } from "@/components/hero-stage";
 import { shadowVars, timeOfDay } from "@/lib/paper/light";
 import { sun } from "@/lib/paper/sun";
 import { writeVars } from "@/components/paper/lit";
+
+const never = () => () => {};
 
 /** A small sun slider in the corner, for when the big sun is off the screen. */
 export function SunDock() {
@@ -14,6 +16,8 @@ export function SunDock() {
   const [isSunInView, setIsSunInView] = useState(pathname === "/");
   const [isOpen, setIsOpen] = useState(false);
   const goal = useSunGoal();
+  // The slider would show the wrong time until the script runs, so it waits.
+  const isReady = useSyncExternalStore(never, () => true, () => false);
 
   useEffect(() => sun.followClock(), []);
 
@@ -55,7 +59,7 @@ export function SunDock() {
   }, [isOpen]);
 
   return (
-    <div ref={dockRef} className="sun-dock" hidden={isSunInView} data-open={isOpen ? "" : undefined}>
+    <div ref={dockRef} className="sun-dock" hidden={isSunInView || !isReady} data-open={isOpen ? "" : undefined}>
       <label>
         <span aria-hidden="true">Sun</span>
         <input

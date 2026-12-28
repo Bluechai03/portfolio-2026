@@ -76,4 +76,5 @@
 ## 2026-12-28 · The sun starts where it is for the visitor
 - Decided by: the designer
 - Why: someone who opens the site at night sees the night, and it follows the seasons. The time zone is named after a city, and that is close enough for sunrise and sunset. Once a visitor drags the sun, it stays where they put it.
+- The light is set by a small script in the head before the first paint, because the page is built ahead of time and used to show a sunrise first. The sun or moon then rises into its place.
 - Rejected: asking for a location or looking it up from the network address, because this isn't worth anyone's location.

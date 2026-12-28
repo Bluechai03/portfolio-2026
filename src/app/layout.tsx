@@ -4,6 +4,7 @@ import { Archivo, Dela_Gothic_One, Instrument_Sans } from "next/font/google";
 import { SunDock } from "@/components/sun-dock";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
+import { firstLight } from "@/lib/paper/first-light";
 import "./globals.css";
 
 // The stand-ins are in globals.css. They take the same room as the real fonts, so nothing moves when
@@ -49,7 +50,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${instrument.variable} ${dela.variable} ${archivo.variable} h-full antialiased`}>
+    // The script in the head adds the light to this tag before React starts, so React shouldn't mind it.
+    <html
+      lang="en"
+      className={`${instrument.variable} ${dela.variable} ${archivo.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: firstLight }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a href="#main" className="skip-link">
           Skip to content

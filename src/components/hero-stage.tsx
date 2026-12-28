@@ -43,11 +43,10 @@ export function HeroStage({ children, scene }: { children: ReactNode; scene: Rea
       if (!stage) return;
       const { x, y } = sunPosition(sun.now(), sun.night(), stage);
       const radius = stage.sun / 2;
-      sunRef.current!.style.transform = `translate3d(${x - radius}px, ${y - radius}px, 0)`;
+      sunRef.current!.style.transform = `translate3d(${x - radius}px, ${y + radius - stage.height}px, 0)`;
       const hint = hintRef.current!;
       const place = hintPlace({ x, y, radius, width: hint.offsetWidth, height: hint.offsetHeight }, wordsRef.current, stage.width);
       hint.style.transform = `translate3d(${place.x}px, ${place.y}px, 0)`;
-      if (sun.now() === sun.goal()) hint.dataset.ready = "";
     };
     const resize = new ResizeObserver(() => {
       const { clientWidth, clientHeight } = sceneRef.current!;
@@ -61,6 +60,9 @@ export function HeroStage({ children, scene }: { children: ReactNode; scene: Rea
       update();
     });
     resize.observe(hero);
+    // The hint waits until the sun has risen.
+    const rising = sunRef.current!.querySelector(".sun-disc")!.getAnimations().map((animation) => animation.finished);
+    Promise.allSettled(rising).then(() => hintRef.current?.setAttribute("data-ready", ""));
     const unsubscribe = sun.subscribe(update);
     return () => {
       resize.disconnect();
