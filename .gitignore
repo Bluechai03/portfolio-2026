@@ -53,3 +53,6 @@ yarn.lock
 # Playwright output
 /test-results/
 /playwright-report/
+
+# Evidence from the verify-portfolio skill
+/.verify/
