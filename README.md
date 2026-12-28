@@ -1,6 +1,6 @@
-# Anna Montero — Portfolio 2026
+# Anna Montero, portfolio 2026
 
-Portfolio of a frontend-leaning full-stack engineer. North star: **build proof, not just knowledge.**
+The code for [annamontero.dev](https://annamontero.dev/), the portfolio of a frontend-leaning full-stack engineer.
 
 ## Stack
 

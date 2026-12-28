@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${earlyBoots.title} — ${site.name}`,
+  title: `${earlyBoots.title} | ${site.name}`,
   description: earlyBoots.support,
   path: earlyBoots.path,
 });

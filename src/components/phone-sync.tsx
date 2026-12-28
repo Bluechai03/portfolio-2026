@@ -69,7 +69,7 @@ export function PhoneSync() {
         })}
       </ul>
       <p className="phones-result" role="status">
-        {isSynced ? `Fixed. They agree to within ${spread} milliseconds.` : "Each phone trusts its own clock."}
+        {isSynced ? `Fixed. They agree to within ${spread} milliseconds.` : "Each phone uses its own clock."}
       </p>
       <div className="demo-controls">
         <Button onClick={() => setOffsets(isSynced ? NOT_SYNCED : PHONES.map(({ wrongBy }) => measureOffset(wrongBy)))}>

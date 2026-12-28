@@ -3,9 +3,9 @@
 import { useId, useState, type CSSProperties } from "react";
 
 const items = [
-  "Clear hierarchy before decoration",
-  "Motion that explains state, not noise",
-  "Focus rings that survive real keyboards",
+  "This line comes in first",
+  "This one is just behind it",
+  "And this one is last",
 ] as const;
 
 export function QuietReveal() {

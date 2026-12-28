@@ -1,5 +1,5 @@
 export const playground = {
-  title: "UI Playground",
+  title: "UI playground",
   support:
     "A place to try little interaction ideas before I put them in a real project. I keep the ones I like.",
   demos: [
@@ -20,7 +20,7 @@ export const playground = {
     },
     {
       id: "confirm-toast",
-      title: "Confirm → toast",
+      title: "Confirm, then a message",
       note: "Confirm first, then a small message tells you it worked.",
     },
   ],
