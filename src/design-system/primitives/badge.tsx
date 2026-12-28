@@ -1,28 +1,9 @@
 import type { ReactNode } from "react";
 
-type BadgeTone = "neutral" | "accent" | "success";
-
-type BadgeProps = {
-  tone?: BadgeTone;
-  className?: string;
-  children: ReactNode;
-};
-
-const toneClass: Record<BadgeTone, string> = {
-  neutral: "border-line bg-bone/70 text-ink-soft",
-  accent: "border-accent/25 bg-accent/10 text-accent-deep",
-  success: "border-success/25 bg-success/10 text-success",
-};
-
-export function Badge({ tone = "neutral", className = "", children }: BadgeProps) {
+/** A small paper label, for the status of something. */
+export function Badge({ children }: { children: ReactNode }) {
   return (
-    <span
-      className={[
-        "font-display inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold tracking-[0.01em]",
-        toneClass[tone],
-        className,
-      ].join(" ")}
-    >
+    <span className="inline-flex -rotate-1 items-center rounded-sm bg-mint px-2.5 py-1 text-sm font-bold text-ground">
       {children}
     </span>
   );

@@ -40,3 +40,41 @@
 - Decided by: the designer
 - Why: a bold label on each project ("Made with Claude Code") and what Anna did is more exact than one line for the whole list, and a later project can say something different.
 - Rejected: color alone, because a visitor can't tell what the color means.
+
+## 2026-12-28 · The site is made of cut paper, lit by one sun
+- Decided by: the designer
+- Why: one material, one light and one thing to play with make the site easy to remember. Dragging the sun moves every shadow and takes the page from sunrise to night. The scene is from the UAE, where Anna lives.
+- Rejected: a glass direction (slide a pane from outline to finished product) and a music player direction (turn a dial). Three were drawn before any code was written.
+- Rests on: a working prototype that Anna reviewed, 28 December 2026.
+
+## 2026-12-28 · Desert is the only set of colors
+- Decided by: the designer
+- Why: six sets were tried on the prototype and Desert was picked. A color menu would be one more thing to work out on a short visit.
+- Rejected: rose, wadi, tangerine, lilac and newsprint, and keeping the menu.
+
+## 2026-12-28 · Each project shows one working thing
+- Decided by: the designer
+- Why: a visitor should be impressed, not overwhelmed. Strut has its timer and Early Boots has its map. The shared countdown demo is in the Strut case study, with its code folded away.
+- Rejected: a second Strut section on the home page for the countdown, because one demo per project is enough there.
+
+## 2026-12-28 · The countdown demo runs Strut's own function
+- Decided by: Claude Code, approved with the prototype
+- Why: the demo is only proof if it runs the real code. src/lib/server-clock.ts is copied from Strut, and a test checks that the code shown in the case study is the code that runs.
+- Rejected: a drawing of the idea, because nobody can check it.
+
+## 2026-12-28 · No phone menu and no back to top button
+- Decided by: Claude Code, approved with the prototype
+- Why: the four links fit across a phone, and the corner now holds the sun slider. Resume is on the first screen, and LinkedIn and GitHub are in the contact section on every page.
+- Rejected: keeping both, because the page is shorter to read with fewer controls.
+
+## 2026-12-28 · Nothing jumps, and everything is easy to press
+- Decided by: the designer
+- Why: a page that moves while someone reads it feels broken. System fonts stand in at the same size until ours arrive, a button keeps its width when its words change, and everything you can press is at least 44 pixels. On a phone the sun slider waits behind a small sun, because open it lay on the words.
+- Rejected: hiding the text until the fonts arrive.
+- Rests on: e2e/stability.spec.ts, which adds up the layout shift on every page with late fonts.
+
+## 2026-12-28 · The sun starts where it is for the visitor
+- Decided by: the designer
+- Why: someone who opens the site at night sees the night, and it follows the seasons. The time zone is named after a city, and that is close enough for sunrise and sunset. Once a visitor drags the sun, it stays where they put it.
+- The light is set by a small script in the head before the first paint, because the page is built ahead of time and used to show a sunrise first. The sun or moon then rises into its place.
+- Rejected: asking for a location or looking it up from the network address, because this isn't worth anyone's location.

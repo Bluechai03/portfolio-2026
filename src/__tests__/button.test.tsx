@@ -8,9 +8,11 @@ describe("Button", () => {
     expect(screen.getByRole("link", { name: "See the work" })).toHaveAttribute("href", "#work");
   });
 
-  it("gives a link the shared press class, so it answers a press like a button", () => {
+  it("cuts links and buttons from the same paper, so they answer a press the same way", () => {
     render(<Button href="#about">Read about me</Button>);
-    expect(screen.getByRole("link", { name: "Read about me" })).toHaveClass("press");
+    render(<Button>Start</Button>);
+    expect(screen.getByRole("link", { name: "Read about me" })).toHaveClass("cut");
+    expect(screen.getByRole("button", { name: "Start" })).toHaveClass("cut");
   });
 
   it("renders a button otherwise, and respects disabled", () => {

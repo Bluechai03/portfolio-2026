@@ -1,59 +1,91 @@
+import { HikeMap } from "@/components/hike-map";
 import { LinkRow } from "@/components/link-row";
-import { ProjectPreview } from "@/components/project-previews";
+import { Backdrop, CutEdge, Sheet, Standing } from "@/components/paper/cut-paper";
+import { Lit } from "@/components/paper/lit";
+import { ProjectLogo } from "@/components/project-logo";
+import { StrutTimer, StrutWalk, StrutWalker } from "@/components/strut-walk";
 import { site } from "@/content/site";
-import { Badge } from "@/design-system";
+import { Button } from "@/design-system";
+
+const [strut, earlyBoots] = site.projects;
+
+const RIDGE_HEIGHT = 300;
+const FAR_RIDGE = "M0 170C180 110 340 190 560 150S920 70 1120 130S1340 190 1440 150";
+const NEAR_RIDGE = "M0 222C200 190 420 250 640 212S1080 170 1440 226";
+
+type Project = (typeof site.projects)[number];
+
+function ProjectWords({ project, variant }: { project: Project; variant: "primary" | "dark" }) {
+  const [open, ...more] = project.links;
+  return (
+    <>
+      <p>{project.description}</p>
+      <p>
+        <strong>{project.madeBy.label}.</strong> {project.madeBy.role}
+      </p>
+      <div className="built-with">
+        <span aria-hidden="true">Built with</span>
+        <ul aria-label={`${project.title} is built with`}>
+          {project.builtWith.map((technology) => (
+            <li key={technology}>{technology}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="link-line">
+        <Button href={open.href} variant={variant}>{open.label}</Button>
+        <LinkRow links={more} about={project.title} />
+      </div>
+    </>
+  );
+}
+
+function Strut() {
+  return (
+    <Lit className="strut" aria-labelledby="work-heading">
+      <StrutWalk>
+        <div className="wrap two-columns">
+          <div>
+            <ProjectLogo name="strut" />
+            <h2 id="work-heading" className="paper-title">{strut.title}</h2>
+            <ProjectWords project={strut} variant="primary" />
+          </div>
+          <StrutTimer />
+        </div>
+        <div className="ridge" aria-hidden="true">
+          <Backdrop height={RIDGE_HEIGHT}>
+            <Sheet edge={FAR_RIDGE} color="var(--ridge-far)" bottom={310} />
+            <Standing shape="palm" x={180} y={148} scale={0.7} color="var(--leaf)" />
+            <Standing shape="palm" x={1250} y={158} scale={0.8} color="var(--leaf)" />
+            <Sheet edge={NEAR_RIDGE} color="var(--ridge-near)" bottom={310} />
+          </Backdrop>
+          <StrutWalker road={NEAR_RIDGE} height={RIDGE_HEIGHT} />
+        </div>
+      </StrutWalk>
+    </Lit>
+  );
+}
+
+function EarlyBoots() {
+  return (
+    <Lit className="boots" aria-labelledby="boots-heading">
+      <CutEdge color="var(--accent)" />
+      <div className="wrap two-columns">
+        <div className="boots-words">
+          <ProjectLogo name="early-boots" />
+          <h2 id="boots-heading" className="paper-title">{earlyBoots.title}</h2>
+          <ProjectWords project={earlyBoots} variant="dark" />
+        </div>
+        <HikeMap />
+      </div>
+    </Lit>
+  );
+}
 
 export function Projects() {
   return (
-    <section id="work" className="border-t border-line" aria-labelledby="work-heading">
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 md:px-10 md:py-28">
-        <div className="scroll-reveal mb-12 max-w-2xl md:mb-16">
-          <h2
-            id="work-heading"
-            className="font-display text-3xl leading-tight font-semibold tracking-tight text-ink md:text-4xl"
-          >
-            What I&apos;m working on
-          </h2>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">
-            {site.projectsIntro}
-          </p>
-        </div>
-
-        <ul className="divide-y divide-line border-t border-line">
-          {site.projects.map((project) => {
-            return (
-              <li key={project.title} className="scroll-reveal group">
-                <div className="grid gap-8 py-10 md:grid-cols-[minmax(0,1fr)_18rem] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16 md:py-14">
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted">{project.status}</p>
-                    <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
-                      {project.description}
-                    </p>
-                    <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft">
-                      <strong className="font-semibold text-muted">{project.madeBy.label}.</strong> {project.madeBy.role}
-                    </p>
-                    <ul aria-label={`${project.title} is built with`} className="mt-5 flex flex-wrap gap-2">
-                      {project.builtWith.map((technology) => (
-                        <li key={technology} className="flex">
-                          <Badge>{technology}</Badge>
-                        </li>
-                      ))}
-                    </ul>
-                    <LinkRow links={project.links} about={project.title} className="mt-5 text-base" />
-                  </div>
-                  <figure className="project-preview h-56 overflow-hidden rounded-lg border border-line bg-bg-deep">
-                    <figcaption className="sr-only">Live preview of {project.title}</figcaption>
-                    <ProjectPreview name={project.preview} />
-                  </figure>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
+    <div id="work">
+      <Strut />
+      <EarlyBoots />
+    </div>
   );
 }

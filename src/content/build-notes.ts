@@ -38,6 +38,11 @@ export const buildNotes = {
           turnedDown: "Page analytics with cookies. Nothing here depends on them.",
         },
         {
+          title: "The whole site is cut paper",
+          text: "I wanted one material and one light, and something you can play with. I picked paper, then a sun you can drag. The hills, the skyline and the palms are from here in the UAE.",
+          turnedDown: "Two other directions: glass panes, and a page that looks like a music player. Also five other sets of colors.",
+        },
+        {
           title: "I say that I use Claude Code",
           text: "I decide what to build and I test it. Claude Code writes much of the code, and I'd rather you hear that from me.",
           turnedDown: "Leaving it out and having you find out later.",
@@ -58,13 +63,18 @@ export const buildNotes = {
           text: "A project is Idea, Planned, In progress or Live. If I use any other word, a test fails.",
         },
         {
-          title: "One rule for pressing buttons",
-          text: "Every button sinks a little when you press it, then springs back. It's one rule in the stylesheet, and new buttons get it too. With reduced motion on, nothing sinks. I made it for Strut first.",
+          title: "One sun lights every page",
+          text: "The place of the sun is one number. It starts where the sun is for you right now, worked out from your time zone, and I never ask for your location. Every shadow, the sky and the time of day come from it, and you can still drag it.",
+        },
+        {
+          title: "Buttons are cut from paper too",
+          text: "A button drops onto its shadow when you press it, then springs back. With reduced motion on, it stays still.",
         },
       ],
       links: [
         { label: "The glossary", href: `${REPO}/blob/main/GLOSSARY.md` },
-        { label: "The stylesheet", href: `${REPO}/blob/main/src/app/globals.css` },
+        { label: "The stylesheet", href: `${REPO}/blob/main/src/app/paper.css` },
+        { label: "The code for the light", href: `${REPO}/blob/main/src/lib/paper/light.ts` },
       ],
     },
     {

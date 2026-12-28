@@ -15,12 +15,12 @@ function isInternal(href: string) {
 }
 
 /** The site's one style for links that stand on their own. An arrow marks the ones that leave this site. */
-export function LinkRow({ links, about, className = "text-base" }: LinkRowProps) {
+export function LinkRow({ links, about, className = "" }: LinkRowProps) {
   if (links.length === 0) return null;
-  const linkClass = "inline-flex items-center gap-1.5 font-semibold text-accent hover:text-accent-deep";
+  const linkClass = "text-link gap-1.5";
 
   return (
-    <ul className={`flex flex-wrap gap-x-6 gap-y-3 ${className}`}>
+    <ul className={`flex flex-wrap gap-x-6 gap-y-1 ${className}`}>
       {links.map(({ label, href }) => {
         const text = (
           <>

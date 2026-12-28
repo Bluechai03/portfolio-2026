@@ -6,54 +6,54 @@ import type { ReactNode } from "react";
 /** Playground MUI theme — brand primary, full semantic palette. */
 export const playgroundMuiTheme = createTheme({
   palette: {
-    mode: "dark",
+    mode: "light",
     primary: {
-      main: "#6EA8DD",
-      dark: "#4F8BC2",
-      light: "#9FC7EE",
-      contrastText: "#211712",
+      main: "#3B1C4C",
+      dark: "#2A1038",
+      light: "#7D3B72",
+      contrastText: "#FFF3DA",
     },
     secondary: {
-      main: "#DFA878",
-      dark: "#B8895F",
-      light: "#ECC39E",
-      contrastText: "#211712",
+      main: "#1C5A66",
+      dark: "#123A48",
+      light: "#2F8A80",
+      contrastText: "#FFF3DA",
     },
     error: {
-      main: "#F08A7C",
+      main: "#B83F3B",
     },
     warning: {
-      main: "#F2B36B",
+      main: "#A8560F",
     },
     info: {
-      main: "#6EA8DD",
+      main: "#1C5A66",
     },
     success: {
-      main: "#7FC98C",
-      light: "#1C2A1E",
-      dark: "#B6E3BD",
-      contrastText: "#120B08",
+      main: "#1C5A66",
+      light: "#9ED3CF",
+      dark: "#3B1C4C",
+      contrastText: "#FFF3DA",
     },
     background: {
-      default: "#120B08",
-      paper: "#211712",
+      default: "#FFF3DA",
+      paper: "#FFF3DA",
     },
     text: {
-      primary: "#FAF3EA",
-      secondary: "#EFE2D4",
-      disabled: "#E8BF96",
+      primary: "#3B1C4C",
+      secondary: "#4F3259",
+      disabled: "#675066",
     },
-    divider: "rgba(250, 243, 234, 0.16)",
+    divider: "rgba(59, 28, 76, 0.45)",
   },
   typography: {
-    fontFamily: "var(--font-figtree), ui-sans-serif, sans-serif",
+    fontFamily: "var(--font-instrument), ui-sans-serif, sans-serif",
     h6: {
-      fontFamily: "var(--font-syne), ui-sans-serif, sans-serif",
+      fontFamily: "var(--font-instrument), ui-sans-serif, sans-serif",
       fontWeight: 600,
       letterSpacing: "-0.02em",
     },
     button: {
-      fontFamily: "var(--font-syne), ui-sans-serif, sans-serif",
+      fontFamily: "var(--font-instrument), ui-sans-serif, sans-serif",
       fontWeight: 600,
       letterSpacing: "0.01em",
       textTransform: "none",
@@ -66,7 +66,7 @@ export const playgroundMuiTheme = createTheme({
     },
   },
   shape: {
-    borderRadius: 8,
+    borderRadius: 4,
   },
   components: {
     MuiButton: {
@@ -75,7 +75,7 @@ export const playgroundMuiTheme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 8,
+          borderRadius: 4,
           paddingInline: 18,
           paddingBlock: 9,
           transition:
@@ -84,16 +84,16 @@ export const playgroundMuiTheme = createTheme({
             transform: "scale(0.98)",
           },
           "&.Mui-focusVisible": {
-            outline: "2px solid #6EA8DD",
+            outline: "3px solid #3B1C4C",
             outlineOffset: 3,
           },
         },
         outlined: {
-          borderColor: "rgba(250, 243, 234, 0.16)",
-          backgroundColor: "rgba(33, 23, 18, 0.7)",
+          borderColor: "rgba(59, 28, 76, 0.45)",
+          backgroundColor: "transparent",
           "&:hover": {
-            borderColor: "rgba(110, 168, 221, 0.4)",
-            backgroundColor: "#211712",
+            borderColor: "#3B1C4C",
+            backgroundColor: "#9ED3CF",
           },
         },
       },
@@ -105,17 +105,17 @@ export const playgroundMuiTheme = createTheme({
       },
       styleOverrides: {
         paper: {
-          borderRadius: 12,
-          border: "1px solid rgba(250, 243, 234, 0.10)",
+          borderRadius: 4,
+          border: "2px solid #3B1C4C",
           backgroundImage: "none",
-          boxShadow: "0 18px 48px rgba(0, 0, 0, 0.5)",
+          boxShadow: "0 18px 48px rgba(42, 16, 56, 0.35)",
         },
       },
     },
     MuiDialogTitle: {
       styleOverrides: {
         root: {
-          fontFamily: "var(--font-syne), ui-sans-serif, sans-serif",
+          fontFamily: "var(--font-instrument), ui-sans-serif, sans-serif",
           fontWeight: 600,
           fontSize: "1.25rem",
           letterSpacing: "-0.02em",
@@ -136,7 +136,7 @@ export const playgroundMuiTheme = createTheme({
     MuiDialogContentText: {
       styleOverrides: {
         root: {
-          color: "#EFE2D4",
+          color: "#3B1C4C",
           fontSize: "0.975rem",
         },
       },
@@ -152,9 +152,9 @@ export const playgroundMuiTheme = createTheme({
     MuiAlert: {
       styleOverrides: {
         root: {
-          borderRadius: 10,
+          borderRadius: 4,
           alignItems: "center",
-          fontFamily: "var(--font-figtree), ui-sans-serif, sans-serif",
+          fontFamily: "var(--font-instrument), ui-sans-serif, sans-serif",
           fontWeight: 500,
         },
       },

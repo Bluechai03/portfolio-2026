@@ -17,52 +17,53 @@ async function whilePressed(page: Page, target: Locator, check: () => Promise<vo
   }
 }
 
+// Paper buttons drop toward their shadow. Everything else that is pressed gets a little smaller.
+const dropOf = (target: Locator) =>
+  target.evaluate((element) => parseFloat(getComputedStyle(element).translate.split(" ")[1] ?? "0"));
 const scaleOf = (target: Locator) => target.evaluate((element) => getComputedStyle(element).scale);
 const opacityOf = (target: Locator) => target.evaluate((element) => getComputedStyle(element).opacity);
 
 test.describe("press feedback", () => {
-  test("buttons and button-looking links sink while pressed", async ({ page }) => {
+  test("paper buttons and links drop while pressed, then come back", async ({ page }) => {
     await page.goto("/");
     const targets = [
-      page.getByRole("link", { name: "See the work" }),
-      page.getByRole("button", { name: "Switch phase" }),
+      page.getByRole("link", { name: "See my work" }),
+      page.getByRole("button", { name: "Turn the map" }),
     ];
     for (const target of targets) {
-      await expect.poll(() => scaleOf(target)).toBe("none");
+      await expect.poll(() => dropOf(target)).toBe(0);
       await whilePressed(page, target, async () => {
-        await expect.poll(() => scaleOf(target)).toBe("0.97");
+        await expect.poll(() => dropOf(target)).toBe(5);
       });
-      await expect.poll(() => scaleOf(target)).toBe("none");
+      await expect.poll(() => dropOf(target)).toBe(0);
     }
+  });
+
+  test("a fold-out sinks while pressed", async ({ page }) => {
+    await page.goto("/work/interval-walking-timer");
+    const target = page.locator("summary").first();
+    await expect.poll(() => scaleOf(target)).toBe("none");
+    await whilePressed(page, target, async () => {
+      await expect.poll(() => scaleOf(target)).toBe("0.97");
+    });
+    await expect.poll(() => scaleOf(target)).toBe("none");
   });
 
   test("nothing around a pressed button moves", async ({ page }) => {
     await page.goto("/");
-    const pressed = page.getByRole("link", { name: "See the work" });
-    const neighbour = page.getByRole("link", { name: "Get in touch" });
-    // Wait for the hero's rise-in animation to finish and scroll, so the measurement
-    // compares layout and not an element still sliding in.
-    await expect
-      .poll(() =>
-        page.evaluate(
-          () =>
-            document
-              .getAnimations()
-              .filter((a) => (a as CSSAnimation).animationName === "rise" && a.playState !== "finished").length,
-        ),
-      )
-      .toBe(0);
+    const pressed = page.getByRole("link", { name: "See my work" });
+    const neighbour = page.getByRole("link", { name: "Read my resume" });
     await pressed.scrollIntoViewIfNeeded();
     const before = await neighbour.boundingBox();
     await whilePressed(page, pressed, async () => {
-      await expect.poll(() => scaleOf(pressed)).toBe("0.97");
+      await expect.poll(() => dropOf(pressed)).toBe(5);
       expect(await neighbour.boundingBox()).toEqual(before);
     });
   });
 
   test("quiet text links fade instead of sinking", async ({ page }) => {
     await page.goto("/");
-    const link = page.getByRole("link", { name: "Get in touch" }).locator(".link-underline");
+    const link = page.getByRole("link", { name: "Read my resume" }).locator(".link-underline");
     await expect.poll(() => opacityOf(link)).toBe("1");
     await whilePressed(page, link, async () => {
       await expect.poll(() => opacityOf(link)).toBe("0.7");
@@ -92,13 +93,14 @@ test.describe("press feedback", () => {
     test("nothing sinks", async ({ page }) => {
       await page.goto("/");
       const targets = [
-        page.getByRole("link", { name: "See the work" }),
-        page.getByRole("button", { name: "Switch phase" }),
+        page.getByRole("link", { name: "See my work" }),
+        page.getByRole("button", { name: "Turn the map" }),
       ];
       for (const target of targets) {
         await whilePressed(page, target, async () => {
           await page.waitForTimeout(300);
           expect(await scaleOf(target)).toBe("none");
+          expect(await dropOf(target)).toBe(0);
         });
       }
     });
