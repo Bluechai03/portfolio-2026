@@ -7,7 +7,7 @@ import { clockText, intervalAt, WALK_SECONDS } from "@/lib/strut-walk";
 describe("the shared countdown demo", () => {
   it("shows the same code that it runs", () => {
     const strut = site.projects[0];
-    expect(readFileSync("src/lib/server-clock.ts", "utf8")).toContain(strut.hardPart.how.code);
+    expect(readFileSync("src/lib/server-clock.ts", "utf8")).toContain(strut.sharedCountdown.how.code);
   });
 
   it("trusts the quickest answer", () => {

@@ -65,18 +65,18 @@ function Strut() {
 }
 
 function SharedCountdown() {
-  const { hardPart } = strut;
+  const { sharedCountdown } = strut;
   return (
     <Lit className="sync" aria-labelledby="sync-heading">
       <div className="wrap two-columns">
         <div>
-          <h2 id="sync-heading" className="paper-title paper-title-small">{hardPart.title}</h2>
-          <p>{hardPart.text}</p>
+          <h2 id="sync-heading" className="paper-title paper-title-small">{sharedCountdown.title}</h2>
+          <p>{sharedCountdown.text}</p>
           <details>
-            <summary>{hardPart.how.label}</summary>
-            <p>{hardPart.how.text}</p>
-            <pre><code>{hardPart.how.code}</code></pre>
-            <LinkRow links={hardPart.how.links} />
+            <summary>{sharedCountdown.how.label}</summary>
+            <p>{sharedCountdown.how.text}</p>
+            <pre><code>{sharedCountdown.how.code}</code></pre>
+            <LinkRow links={sharedCountdown.how.links} />
           </details>
         </div>
         <PhoneSync />

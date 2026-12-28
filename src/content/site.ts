@@ -66,9 +66,9 @@ export const site = {
         { label: "Open the app", href: "https://strutwalk.vercel.app" },
         { label: "Read the case study", href: "/work/interval-walking-timer" },
       ],
-      hardPart: {
-        title: "The hard part: three phones, one countdown",
-        text: "You can walk with friends in Strut, and everyone has to switch pace together. But phones don't agree on the time. Each phone works out how far its clock is from the server's, then follows the server.",
+      sharedCountdown: {
+        title: "Three phones, one countdown",
+        text: "Friends can walk together in Strut, but their phones don't agree on the time. Each phone checks the server's clock, and everyone switches pace together.",
         how: {
           label: "See how it works",
           text: "Each phone asks the server for the time a few times and trusts the quickest answer. This is the function from Strut, and it runs the demo on this page too.",
