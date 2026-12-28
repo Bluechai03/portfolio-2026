@@ -28,7 +28,7 @@ export function makeLight() {
     return k * k * (3 - 2 * k);
   };
 
-  const SKY = { sunrise: hex("#ffbe9c"), day: hex("#aadbec"), sunset: hex("#f4a0ac"), night: hex("#241842") };
+  const SKY = { sunrise: hex("#ffbe9c"), morning: hex("#fde8c4"), day: hex("#aadbec"), sunset: hex("#f4a0ac"), night: hex("#241842") };
   const GROUND = hex("#3b1c4c");
   const PAPER = hex("#fff3da");
 
@@ -58,9 +58,11 @@ export function makeLight() {
   /** The colors of the sky and the scene. `night` goes from 0 to 1. */
   function skyVars(sun: number, night: number): LightVars {
     const side = sideOf(sun);
-    const dawn = 1 - ramp(0.06, 0.36, sun);
+    const dawn = 1 - ramp(0.05, 0.24, sun);
     const dusk = ramp(0.66, 0.86, sun);
-    const sky = mix(mix(mix(SKY.day, SKY.sunrise, dawn), SKY.sunset, dusk), SKY.night, night);
+    // Peach and blue make gray halfway, so the sky passes through a pale morning yellow instead.
+    const morning = mix(mix(SKY.day, SKY.sunrise, dawn), SKY.morning, 2.8 * dawn * (1 - dawn));
+    const sky = mix(mix(morning, SKY.sunset, dusk), SKY.night, night);
     const vars: LightVars = {
       "--sky": css(sky),
       "--ink-now": css(mix(GROUND, PAPER, night)),
@@ -95,15 +97,19 @@ export type Stage = {
   sun: number;
 };
 
-/** The furthest left the middle of the sun goes. The right side is the same. */
-export const sunMargin = ({ width, sun }: Stage) => Math.max(width * 0.1, sun / 2 + 10);
+/** Where the middle of the sun starts, and how far it goes to the right. On a wide screen it stays beside the words. */
+export function sunTrack({ width, sun }: Stage) {
+  const margin = Math.max(width * 0.1, sun / 2 + 10);
+  const start = width < 700 ? margin : width * 0.62;
+  return { start, length: width - margin - start };
+}
 
 /** Where the middle of the sun is, in pixels. At night the moon sits high. */
 export function sunPosition(sun: number, night: number, stage: Stage) {
-  const margin = sunMargin(stage);
+  const { start, length } = sunTrack(stage);
   const reach = stage.width < 700 ? 0.34 : 0.5;
   return {
-    x: margin + sun * (stage.width - 2 * margin),
+    x: start + sun * length,
     y: stage.height - stage.scene * ((0.5 + reach * heightOf(sun)) * (1 - night) + 0.96 * night),
   };
 }

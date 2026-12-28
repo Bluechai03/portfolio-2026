@@ -330,10 +330,11 @@
   --size: clamp(104px, 12.5vw, 184px);
   --margin: max(10cqw, var(--size) / 2 + 10px);
   --scene: max(100cqw * 590 / 1440, var(--scene-height));
+  --start: 62cqw;
   --reach: 0.5;
   --up: calc((0.5 + var(--reach) * var(--height)) * (1 - var(--night)) + 0.96 * var(--night));
   transform: translate(
-    calc(var(--margin) + var(--sun) * (100cqw - 2 * var(--margin)) - var(--size) / 2),
+    calc(var(--start) + var(--sun) * (100cqw - var(--margin) - var(--start)) - var(--size) / 2),
     calc(var(--size) / 2 - var(--scene) * var(--up))
   );
   width: var(--size);
@@ -347,6 +348,7 @@
 
 @container (width < 700px) {
   .sun {
+    --start: var(--margin);
     --reach: 0.34;
   }
 }

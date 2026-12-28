@@ -46,6 +46,13 @@ describe("the light", () => {
   });
 });
 
+describe("the path of the sun", () => {
+  it("stays beside the words on a laptop, all day", () => {
+    const stage = { width: 1366, height: 768, scene: 560, sun: 171 };
+    for (const place of [0, 0.25, 0.5, 1]) expect(sunPosition(place, 0, stage).x - 85).toBeGreaterThan(1366 * 0.55);
+  });
+});
+
 describe("the sun for each visitor", () => {
   const SUNRISE = 0.02;
   const SUNSET = 0.86;

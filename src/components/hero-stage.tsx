@@ -3,7 +3,7 @@
 import { useEffect, useRef, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { sinkBy } from "@/components/paper/cut-paper";
 import { useSunlight, useWhileInView, writeVars } from "@/components/paper/lit";
-import { skyVars, sunMargin, sunPosition, timeOfDay, type Stage } from "@/lib/paper/light";
+import { skyVars, sunPosition, sunTrack, timeOfDay, type Stage } from "@/lib/paper/light";
 import { addFrame, prefersReducedMotion, wake } from "@/lib/paper/loop";
 import { hintPlace, type Box } from "@/lib/paper/hint";
 import { SCENE_HEIGHT } from "@/lib/paper/scene";
@@ -100,19 +100,15 @@ export function HeroStage({ children, scene }: { children: ReactNode; scene: Rea
   const hideHint = () => {
     hintRef.current!.dataset.used = "";
   };
-  const track = () => {
-    const stage = stageRef.current!;
-    return { start: sunMargin(stage), length: stage.width - 2 * sunMargin(stage) };
-  };
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     hideHint();
     event.currentTarget.setPointerCapture(event.pointerId);
-    const { start, length } = track();
+    const { start, length } = sunTrack(stageRef.current!);
     grabRef.current = event.clientX - start - sun.now() * length;
   };
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (grabRef.current === null) return;
-    const { start, length } = track();
+    const { start, length } = sunTrack(stageRef.current!);
     sun.aim((event.clientX - grabRef.current - start) / length, 16);
   };
   const letGo = () => {
