@@ -3,6 +3,9 @@ import { STANDING } from "@/lib/paper/scene";
 
 // The pieces every paper scene is cut from. The stylesheet moves their shadows with the sun.
 
+/** An edge that starts past the left side and ends past the right, or a moved sheet would show a gap. */
+const pastTheSides = (edge: string) => `${edge.replace(/^M0 ([\d.]+)/, "M-90 $1L0 $1")}H1530`;
+
 type SheetProps = {
   /** The top edge, starting at x = 0. */
   edge: string;
@@ -13,8 +16,7 @@ type SheetProps = {
 
 /** One sheet that fills the width: two shadows, the paper, and the light on its cut edge. */
 export function Sheet({ edge, color, bottom }: SheetProps) {
-  // The sheet starts past the left side and ends past the right, or a moved shadow would show a gap.
-  const top = `${edge.replace(/^M0 ([\d.]+)/, "M-90 $1L0 $1")}H1530`;
+  const top = pastTheSides(edge);
   const shape = `${top}V${bottom}H-90Z`;
   return (
     <>
@@ -23,6 +25,19 @@ export function Sheet({ edge, color, bottom }: SheetProps) {
       <path d={shape} fill={color} />
       <path className="lit-edge" d={top} />
     </>
+  );
+}
+
+/** A strip of road lying on a sheet, with a dashed line down the middle. */
+export function Road({ path, y, width }: { path: string; y: number; width: number }) {
+  const line = pastTheSides(path);
+  return (
+    <g className="road" transform={`translate(0 ${y})`}>
+      <path className="road-shade" d={line} strokeWidth={width} />
+      <path className="road-edge" d={line} strokeWidth={width + 3} />
+      <path className="road-top" d={line} strokeWidth={width} />
+      <path className="road-dashes" d={line} />
+    </g>
   );
 }
 

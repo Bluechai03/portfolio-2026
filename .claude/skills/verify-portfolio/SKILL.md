@@ -67,7 +67,7 @@ The sun follows the visitor's clock, so pass `--at` whenever you compare picture
 | `link "<name>"` | Prints where a link goes. For a link inside the site it also asks for the page and prints the status |
 | `drag-sun <percent>` | Drags the sun across the sky, or the corner slider when that is on the screen. Prints the state before and after |
 | `drag-map <pixels>` | Drags the paper map sideways. Prints the picture before and after |
-| `sun`, `timer`, `phones`, `map`, `plane` | Prints what that part shows, or `null` when the page doesn't have it. `sun` and `map` wait until they stop moving |
+| `sun`, `timer`, `phones`, `map`, `plane`, `traffic` | Prints what that part shows, or `null` when the page doesn't have it. `sun` and `map` wait until they stop moving |
 | `clipboard` | Prints what was copied |
 | `walk-through` | Scrolls the whole page like a reader, then prints broken images, sideways scroll, layout shift, errors and requests to other sites |
 | `shot <feature>/<name>` | Saves evidence |

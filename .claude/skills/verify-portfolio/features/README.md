@@ -29,6 +29,7 @@ Each file has a title, one paragraph on what the visitor gets, and four sections
 
 - [Find your way around](./find-your-way.md): the header, every page, the old address, and pages that load without jumping.
 - [The sun](./sun.md): it follows the visitor's clock, and can be moved by hand, by keyboard or from the corner.
+- [Hero traffic](./hero-traffic.md): the cars, the scooters and the café in the first screen.
 - [Strut timer](./strut-timer.md): the sped-up walk on the home page.
 - [Paper map](./paper-map.md): turning, dragging and lifting the hike map.
 - [Paper plane](./paper-plane.md): the plane in the experience section.

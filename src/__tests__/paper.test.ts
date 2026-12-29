@@ -5,7 +5,22 @@ import { CITIES, sunAt } from "@/lib/paper/daylight";
 import { contours } from "@/lib/paper/contours";
 import { firstLight } from "@/lib/paper/first-light";
 import { createHikers, fallPath, HIKERS } from "@/lib/paper/hikers";
+import { placeInLane } from "@/lib/paper/road";
 import { placeVars, shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
+
+describe("the roads", () => {
+  it("brings a vehicle back around, whichever way it drives", () => {
+    expect(placeInLane(0.9, 0.2)).toBeCloseTo(0.1);
+    expect(placeInLane(0.1, -0.2)).toBeCloseTo(0.9);
+  });
+
+  it("keeps the gap between two vehicles in a lane", () => {
+    for (const gone of [-0.95, -0.3, 0, 0.4, 0.99]) {
+      const gap = placeInLane(0.7, gone) - placeInLane(0.2, gone);
+      expect(Math.abs(gap)).toBeCloseTo(0.5);
+    }
+  });
+});
 
 describe("the light", () => {
   it("throws shadows away from the sun", () => {

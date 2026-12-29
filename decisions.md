@@ -105,3 +105,9 @@
 - The moon also hangs lower on a phone, because at night it covered the resume link.
 - Rejected: removing the button on phones, because it's the only way to move the light once the big sun is off the screen.
 - Rests on: the sun tests in e2e/paper.spec.ts.
+
+## 2026-12-29 · Roads with cars and scooters in the hero, and a café with the designer working inside
+- Decided by: the designer asked for both. Claude Code chose how they fit.
+- Why: the traffic makes the scene feel like Dubai, and the café shows who the site is about. Few vehicles and a slow pace, so the words stay first.
+- Rejected: a desk out on the dune, because a café makes more sense there. Also the walking person in the hero, because the one in the Strut section already walks.
+- Rests on: the traffic and reduced motion tests in e2e/paper.spec.ts.

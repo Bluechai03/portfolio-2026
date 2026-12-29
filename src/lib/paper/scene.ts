@@ -15,9 +15,15 @@ export const RIGHT_FACETS = [
   "214,292 290,344 270,520 220,520",
   "548,286 610,322 620,520 556,520",
 ];
-export const DUNES = "M0 452C150 408 262 398 420 432S700 498 868 420S1180 340 1440 424";
+export const DUNES = "M0 452C150 408 262 398 420 432S700 488 868 420S1180 340 1440 424";
 export const OASIS = "M0 520C150 540 300 468 500 498S860 560 1040 508S1300 470 1440 506";
 export const FRONT = "M0 562C240 590 430 552 640 566S1100 596 1440 552";
+
+/** Two roads that follow the ground: `y` is how far the middle of the road lies below the edge of its sheet. */
+export const ROADS = {
+  dunes: { path: DUNES, y: 34, width: 27 },
+  oasis: { path: OASIS, y: 27, width: 34 },
+} as const;
 
 const TOWERS = [
   [560, 264, 34], [600, 240, 26], [632, 274, 40], [760, 244, 30], [796, 212, 24], [826, 250, 36], [930, 228, 30],
