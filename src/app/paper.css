@@ -202,6 +202,32 @@
   fill: none;
 }
 
+.road .bridge-column {
+  fill: color-mix(in srgb, var(--concrete) 86%, var(--ground));
+}
+
+.bridge-side {
+  stroke: var(--concrete);
+}
+
+.bridge-shade {
+  opacity: 0.2;
+  transform: translate(calc(var(--sx) * 14px), 5px);
+}
+
+.road .bridge-shade .bridge-column {
+  fill: var(--shadow);
+}
+
+.bridge-shade .bridge-side {
+  stroke: var(--shadow);
+}
+
+.road-barrier {
+  stroke: var(--concrete);
+  stroke-width: 4;
+}
+
 .road-shade {
   stroke: var(--shadow);
   opacity: 0.2;
@@ -304,6 +330,14 @@
   container-type: inline-size;
   --scene-height: clamp(340px, 23vw, 520px);
   --road: color-mix(in srgb, var(--ground) 84%, var(--sky));
+  --concrete: color-mix(in srgb, var(--paper) 78%, var(--ground));
+}
+
+/* On a short laptop the scene moves up, so the café and the road beside it are on the first screen. */
+@media (min-width: 64rem) and (max-height: 53rem) {
+  .hero {
+    --scene-height: clamp(268px, 20.5vw, 320px);
+  }
 }
 
 .site-header {

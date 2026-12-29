@@ -166,6 +166,25 @@ test("the cars and scooters drive both ways, and the café is on the screen", as
   expect(cafe.x + cafe.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
+test("the scooters, the cars and the café are drawn to one scale", async ({ page }) => {
+  await openHome(page);
+  const near = page.locator(".hero .traffic").last().locator(".vehicle");
+  const sizes = await near.evaluateAll((all) =>
+    all.map((vehicle) => {
+      const { width, height } = vehicle.querySelector(".vehicle-body")!.getBoundingClientRect();
+      return { width, height };
+    }),
+  );
+  const cars = sizes.filter(({ width, height }) => width > height * 1.5);
+  const scooters = sizes.filter(({ width, height }) => width <= height * 1.5);
+  expect([cars.length, scooters.length]).toEqual([3, 2]);
+  const walls = (await page.locator(".cafe-walls").boundingBox())!;
+  for (const car of cars) {
+    for (const scooter of scooters) expect(scooter.width).toBeLessThan(car.width / 2);
+    expect(walls.width).toBeLessThan(car.width * 1.5);
+  }
+});
+
 test.describe("things to try", () => {
   test("the Strut timer starts, pauses and switches pace", async ({ page }) => {
     await page.goto("/");

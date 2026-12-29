@@ -1,16 +1,17 @@
 # Hero traffic
 
-Paper cars and scooters drive on two roads through the first screen, and Anna works on a laptop in a café beside the road.
+Paper cars and scooters drive on a flat road and three bridges above it, like a Dubai interchange, and Anna works on a laptop in a café beside the road.
 
 ## Sub-features
 
 - `traffic-drives` moves the lanes both ways, and brings each vehicle back around.
+- `traffic-scale` keeps a scooter under half as long as a car, and the café about as wide as a car.
 - `traffic-night` turns on the headlights and the glow of the café at night.
 - `traffic-less-motion` keeps everything still for a visitor who asked for less motion.
 
 ## How to get to it (user POV)
 
-- Open the home page. On a short laptop screen, scroll down a little to see the near road.
+- Open the home page. On a short laptop screen the lower half of the road can be cut off; scroll down a little to see it.
 
 ## Driving it with control.mjs
 

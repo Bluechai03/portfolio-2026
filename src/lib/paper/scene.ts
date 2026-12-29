@@ -2,7 +2,7 @@
 
 export const SCENE_HEIGHT = 590;
 export const MOUNTAINS =
-  "M0 372L70 330L128 352L214 292L290 344L352 318L450 372L548 286L610 322L700 226L764 284L812 252L910 330L1002 238L1062 286L1150 188L1236 270L1296 232L1384 296L1440 262";
+  "M0 344L70 322L128 352L214 292L290 344L352 318L450 334L548 286L610 322L700 226L764 284L812 252L910 330L1002 238L1062 286L1150 188L1236 270L1296 232L1384 296L1440 262";
 export const LEFT_FACETS = [
   "700,226 610,322 548,286 588,520 690,520",
   "1150,188 1062,286 1002,238 1040,520 1130,520",
@@ -15,15 +15,63 @@ export const RIGHT_FACETS = [
   "214,292 290,344 270,520 220,520",
   "548,286 610,322 620,520 556,520",
 ];
-export const DUNES = "M0 452C150 408 262 398 420 432S700 488 868 420S1180 340 1440 424";
-export const OASIS = "M0 520C150 540 300 468 500 498S860 560 1040 508S1300 470 1440 506";
-export const FRONT = "M0 562C240 590 430 552 640 566S1100 596 1440 552";
+// Dubai is flat, so the ground hardly moves. The bridges do the climbing.
+export const DUNES = "M0 446C180 434 330 436 520 447S880 454 1060 442S1320 436 1440 446";
+export const OASIS = "M0 489C260 485 520 492 760 488S1220 485 1440 489";
+export const FRONT = "M0 579C240 583 430 576 640 579S1100 584 1440 577";
 
-/** Two roads that follow the ground: `y` is how far the middle of the road lies below the edge of its sheet. */
-export const ROADS = {
-  dunes: { path: DUNES, y: 34, width: 27 },
-  oasis: { path: OASIS, y: 27, width: 34 },
-} as const;
+/** The road on the ground, as wide as the scene. */
+export const HIGHWAY = { path: "M0 540H1440", width: 60 };
+
+export type Bridge = {
+  /** Where the deck is level, from left to right. It climbs or drops smoothly between two points. */
+  points: readonly (readonly [x: number, y: number])[];
+  width: number;
+  /** Where the columns stand, and the ground they stand on. */
+  columns: readonly number[];
+  ground: number;
+};
+
+/** Three levels over the road, like the interchanges on Sheikh Zayed Road. From far to near. The ramp climbs from the edge of the road. */
+export const BRIDGES = {
+  top: {
+    points: [[-90, 334], [760, 334], [1160, 398], [1530, 398]],
+    width: 17,
+    columns: [30, 145, 260, 375, 490, 605, 720, 835, 950, 1065, 1180, 1295, 1410],
+    ground: 470,
+  },
+  middle: {
+    points: [[-90, 404], [560, 404], [1060, 346], [1530, 346]],
+    width: 20,
+    columns: [88, 228, 368, 508, 648, 788, 1068, 1208, 1348],
+    ground: 500,
+  },
+  ramp: {
+    points: [[-90, 366], [60, 366], [680, 515], [1530, 515]],
+    width: 20,
+    columns: [0, 140, 280, 400],
+    ground: 506,
+  },
+} as const satisfies Record<string, Bridge>;
+
+/** How high a bridge is at any x. */
+export function bridgeHeight(points: Bridge["points"], x: number) {
+  const next = Math.min(points.length - 1, Math.max(1, points.findIndex((point) => point[0] >= x)));
+  const [[fromX, fromY], [toX, toY]] = [points[next - 1], points[next]];
+  const t = Math.min(1, Math.max(0, (x - fromX) / (toX - fromX)));
+  return fromY + (toY - fromY) * t * t * (3 - 2 * t);
+}
+
+/** The same line as a path. With the handles at one and two thirds, the curve matches `bridgeHeight`. */
+export const bridgePath = (points: Bridge["points"]) =>
+  points
+    .map(([x, y], i) => {
+      if (i === 0) return `M${x} ${y}`;
+      const [fromX, fromY] = points[i - 1];
+      const third = (x - fromX) / 3;
+      return `C${fromX + third} ${fromY} ${x - third} ${y} ${x} ${y}`;
+    })
+    .join("");
 
 const TOWERS = [
   [560, 264, 34], [600, 240, 26], [632, 274, 40], [760, 244, 30], [796, 212, 24], [826, 250, 36], [930, 228, 30],

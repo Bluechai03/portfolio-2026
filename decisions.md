@@ -111,3 +111,11 @@
 - Why: the traffic makes the scene feel like Dubai, and the café shows who the site is about. Few vehicles and a slow pace, so the words stay first.
 - Rejected: a desk out on the dune, because a café makes more sense there. Also the walking person in the hero, because the one in the Strut section already walks.
 - Rests on: the traffic and reduced motion tests in e2e/paper.spec.ts.
+
+## 2026-12-30 · The hero's ground is flat, with bridges stacked over the road
+- Decided by: the designer, who knows the roads: "Realistically roads in dubai are flat but full of complex bridges". Claude Code studied the interchanges on Sheikh Zayed Road and drew them.
+- Why: hills made it look like another country. Now there is a wide road on the ground with a barrier, a ramp that leaves it, and two bridges that cross above it on single columns.
+- The scooters, the cars, the café and the person inside are drawn to one scale. Before, a rider was taller than a car, and the café was more than twice as wide as the cars beside it.
+- On a short laptop screen the scene moves up, so the café stays on the first screen.
+- Rejected: ramps that loop back, because a car seen from the side can't drive around one.
+- Rests on: the bridge tests in src/__tests__/paper.test.ts, and the traffic and scale tests in e2e/paper.spec.ts.

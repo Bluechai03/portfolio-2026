@@ -1,5 +1,5 @@
 import type { CSSProperties, SVGProps } from "react";
-import { STANDING } from "@/lib/paper/scene";
+import { type Bridge as BridgeShape, bridgeHeight, bridgePath, STANDING } from "@/lib/paper/scene";
 
 // The pieces every paper scene is cut from. The stylesheet moves their shadows with the sun.
 
@@ -28,15 +28,44 @@ export function Sheet({ edge, color, bottom }: SheetProps) {
   );
 }
 
-/** A strip of road lying on a sheet, with a dashed line down the middle. */
-export function Road({ path, y, width }: { path: string; y: number; width: number }) {
+/** A flat road on the ground, with a barrier between the two directions. */
+export function Highway({ path, width }: { path: string; width: number }) {
   const line = pastTheSides(path);
   return (
-    <g className="road" transform={`translate(0 ${y})`}>
+    <g className="road">
       <path className="road-shade" d={line} strokeWidth={width} />
       <path className="road-edge" d={line} strokeWidth={width + 3} />
       <path className="road-top" d={line} strokeWidth={width} />
-      <path className="road-dashes" d={line} />
+      <path className="road-dashes" d={line} transform={`translate(0 ${-width / 4})`} />
+      <path className="road-dashes" d={line} transform={`translate(0 ${width / 4})`} />
+      <path className="road-barrier" d={line} />
+    </g>
+  );
+}
+
+/** A road on columns. The columns go into the ground, so draw the sheet in front after it. */
+export function Bridge({ points, width, columns, ground, isOneWay = false }: BridgeShape & { isOneWay?: boolean }) {
+  const line = bridgePath(points);
+  const thick = width * 0.62;
+  const under = width / 2 + thick;
+  const shape = (
+    <>
+      {columns.map((x) => {
+        const top = bridgeHeight(points, x) + under - 3;
+        const [head, foot] = [width * 0.95, width * 0.24];
+        // One column that opens out under the deck.
+        return <path key={x} className="bridge-column" d={`M${x - head} ${top}H${x + head}C${x + foot * 2} ${top + 5} ${x + foot} ${top + 9} ${x + foot} ${top + 17}V${ground}H${x - foot}V${top + 17}C${x - foot} ${top + 9} ${x - foot * 2} ${top + 5} ${x - head} ${top}Z`} />;
+      })}
+      <path className="bridge-side" d={line} strokeWidth={thick} transform={`translate(0 ${(width + thick) / 2})`} />
+    </>
+  );
+  return (
+    <g className="road">
+      <g className="bridge-shade">{shape}</g>
+      {shape}
+      <path className="road-edge" d={line} strokeWidth={width + 3} />
+      <path className="road-top" d={line} strokeWidth={width} />
+      {!isOneWay && <path className="road-dashes" d={line} />}
     </g>
   );
 }

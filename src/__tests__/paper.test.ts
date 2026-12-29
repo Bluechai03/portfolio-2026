@@ -6,6 +6,7 @@ import { contours } from "@/lib/paper/contours";
 import { firstLight } from "@/lib/paper/first-light";
 import { createHikers, fallPath, HIKERS } from "@/lib/paper/hikers";
 import { placeInLane } from "@/lib/paper/road";
+import { BRIDGES, bridgeHeight, bridgePath } from "@/lib/paper/scene";
 import { placeVars, shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
 
 describe("the roads", () => {
@@ -18,6 +19,28 @@ describe("the roads", () => {
     for (const gone of [-0.95, -0.3, 0, 0.4, 0.99]) {
       const gap = placeInLane(0.7, gone) - placeInLane(0.2, gone);
       expect(Math.abs(gap)).toBeCloseTo(0.5);
+    }
+  });
+});
+
+describe("the bridges", () => {
+  it("are level at their points and never climb past them", () => {
+    const points = [[0, 100], [100, 40], [200, 40]] as const;
+    expect([0, 50, 100, 150].map((x) => bridgeHeight(points, x))).toEqual([100, 70, 40, 40]);
+    expect(bridgeHeight(points, -50)).toBe(100);
+    expect(bridgeHeight(points, 250)).toBe(40);
+    expect(bridgePath(points)).toMatch(/^M0 100C33.3\d* 100 66.6\d* 40 100 40C/);
+  });
+
+  it("cross over each other", () => {
+    const isTopAbove = (x: number) => bridgeHeight(BRIDGES.top.points, x) < bridgeHeight(BRIDGES.middle.points, x);
+    expect(isTopAbove(300)).toBe(true);
+    expect(isTopAbove(1300)).toBe(false);
+  });
+
+  it("have columns that reach down from the deck to the ground", () => {
+    for (const { points, columns, ground } of Object.values(BRIDGES)) {
+      for (const x of columns) expect(ground - bridgeHeight(points, x)).toBeGreaterThan(40);
     }
   });
 });

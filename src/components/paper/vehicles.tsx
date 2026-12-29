@@ -1,5 +1,5 @@
 // Cars and scooters, cut from paper. They stand at 0,0, face right and grow upward, like the walker.
-// Without colors they are one flat shape, for the shadow.
+// Without colors they are one flat shape, for the shadow. A car is 96 long, about 4.6 meters, and the rest is drawn to that.
 
 const INK = "#1f0f2b";
 const GLASS = "#cfe9f1";
@@ -53,17 +53,21 @@ function Scooter({ color, box, flat }: VehicleLook & { flat: boolean }) {
       <Wheel x={-19} r={8} flat={flat} />
       <Wheel x={21} r={8} flat={flat} />
       <path d="M-30 -14C-30 -27 -20 -29 -3 -28L1 -13H11L14 -38L10 -41L12 -44L20 -42L23 -20L26 -14L18 -13L14 -7H-12C-12 -17 -26 -17 -26 -10Z" fill={flat ? undefined : color} />
-      {box && <path d="M-37 -52H-14V-30H-37Z" fill={flat ? undefined : box} />}
-      <path d="M-10 -33L4 -34L8 -14L14 -13V-9H3L-1 -25L-12 -26Z" fill={ink} />
-      <path d="M-13 -29C-14 -46 -10 -57 -3 -58C3 -58 5 -53 4 -48L1 -29Z" fill={flat ? undefined : box ? "var(--teal)" : "var(--ground)"} />
-      <path d="M-3 -55L3 -55L7 -44L16 -44V-40L4 -39Z" fill={ink} />
-      <circle cx="1" cy="-67" r="9.5" fill={flat ? undefined : color} />
-      {!flat && <path d="M3 -70H10.5V-64H3Z" fill={INK} />}
+      {box && <path d="M-36 -48H-16V-29H-36Z" fill={flat ? undefined : box} />}
+      <path d="M-10 -32L4 -33L8 -14L14 -13V-9H3L-1 -25L-12 -26Z" fill={ink} />
+      <path d="M-12 -28C-13 -41 -9 -49 -3 -50C2 -50 4 -46 3 -42L1 -28Z" fill={flat ? undefined : box ? "var(--teal)" : "var(--ground)"} />
+      <path d="M-4 -47L1 -48L6 -40L15 -42V-38L4 -35Z" fill={ink} />
+      <circle cx="0" cy="-56" r="7.4" fill={flat ? undefined : color} />
+      {!flat && <path d="M1.5 -58.5H7.5V-53.5H1.5Z" fill={INK} />}
     </>
   );
 }
 
-const Shape = (props: VehicleLook & { flat: boolean }) => (props.kind === "scooter" ? <Scooter {...props} /> : <Car {...props} />);
+/** A scooter is less than half as long as a car, and its rider's helmet is about as high as the car's roof. */
+const SCOOTER_SCALE = 0.68;
+
+const Shape = (props: VehicleLook & { flat: boolean }) =>
+  props.kind === "scooter" ? <g transform={`scale(${SCOOTER_SCALE})`}><Scooter {...props} /></g> : <Car {...props} />;
 
 /** One vehicle and its shadow. The shadow falls away from the sun, whichever way the vehicle faces. */
 export function Vehicle({ toLeft, ...look }: VehicleLook & { toLeft: boolean }) {
@@ -72,8 +76,8 @@ export function Vehicle({ toLeft, ...look }: VehicleLook & { toLeft: boolean }) 
     <>
       <g className="cast"><g transform={facing}><Shape {...look} flat /></g></g>
       <g transform={facing}>
-        <path className="headlight" d={look.kind === "scooter" ? "M22 -36L92 -14V2H60Z" : "M47 -20L130 -12V2H84Z"} fill="#ffd36b" />
-        <Shape {...look} flat={false} />
+        <path className="headlight" d={look.kind === "scooter" ? "M15 -24L78 -10V2H52Z" : "M47 -20L130 -12V2H84Z"} fill="#ffd36b" />
+        <g className="vehicle-body"><Shape {...look} flat={false} /></g>
       </g>
     </>
   );

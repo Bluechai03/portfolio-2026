@@ -1,57 +1,65 @@
-import { Backdrop, Road, Sheet, sinkBy, Standing } from "@/components/paper/cut-paper";
+import { Backdrop, Bridge, Highway, Sheet, sinkBy, Standing } from "@/components/paper/cut-paper";
 import { Cafe } from "@/components/paper/cafe";
 import { Traffic, type Lane } from "@/components/paper/traffic";
 import {
+  BRIDGES,
+  bridgePath,
   CITY,
   DUNES,
   FRONT,
+  HIGHWAY,
   LEFT_FACETS,
   MOUNTAINS,
   OASIS,
   RIGHT_FACETS,
-  ROADS,
   SCENE_HEIGHT,
   STARS,
   WINDOWS,
 } from "@/lib/paper/scene";
 
-// The UAE in cut paper: Dubai, the mountains, the dunes and an oasis. Each sheet is its own layer, so the
-// browser can move it without drawing it again. `data-depth` is how far it follows the mouse.
+// The UAE in cut paper: Dubai, the mountains, and a flat city with bridges stacked over the road. Each sheet
+// is its own layer, so the browser can move it without drawing it again. `data-depth` is how far it follows the mouse.
 
 // People drive on the right in the UAE, so the lane closest to you goes to the right.
-const DUNES_TRAFFIC: Lane[] = [
+const TOP_TRAFFIC: Lane[] = [
+  { y: -1, pace: -26, vehicles: [{ kind: "car", color: "var(--accent)", start: 0.36 }] },
+  { y: 6, pace: 30, vehicles: [{ kind: "jeep", color: "var(--fast)", start: 0.64 }] },
+];
+const MIDDLE_TRAFFIC: Lane[] = [
+  { y: -1, pace: -34, vehicles: [{ kind: "scooter", color: "var(--fast)", start: 0.8 }] },
   {
-    y: 28,
-    pace: -34,
+    y: 7,
+    pace: 40,
     vehicles: [
-      { kind: "jeep", color: "var(--teal)", start: 0.2 },
-      { kind: "scooter", color: "var(--fast)", start: 0.72 },
-    ],
-  },
-  {
-    y: 43,
-    pace: 42,
-    vehicles: [
-      { kind: "taxi", color: "#f3dfae", start: 0.42 },
-      { kind: "car", color: "var(--mint)", start: 0.92 },
+      { kind: "taxi", color: "#f3dfae", start: 0.2 },
+      { kind: "car", color: "var(--teal)", start: 0.72 },
     ],
   },
 ];
-const OASIS_TRAFFIC: Lane[] = [
+// One way: off the road and up.
+const RAMP_TRAFFIC: Lane[] = [{ y: 4, pace: -46, vehicles: [{ kind: "car", color: "var(--mint)", start: 0.22 }] }];
+const HIGHWAY_TRAFFIC: Lane[] = [
   {
-    y: 20,
-    pace: -52,
-    vehicles: [{ kind: "scooter", color: "var(--mint)", start: 0.6 }],
+    y: -12,
+    pace: -56,
+    vehicles: [
+      { kind: "jeep", color: "var(--teal)", start: 0.24 },
+      { kind: "scooter", color: "var(--mint)", start: 0.62 },
+    ],
   },
   {
-    y: 38,
-    pace: 62,
+    y: 22,
+    pace: 64,
     vehicles: [
-      { kind: "scooter", color: "var(--fast)", start: 0.14, box: "var(--paper)" },
-      { kind: "jeep", color: "var(--coral)", start: 0.62 },
+      { kind: "scooter", color: "var(--fast)", start: 0.4, box: "var(--paper)" },
+      { kind: "taxi", color: "#f3dfae", start: 0.56 },
+      { kind: "jeep", color: "var(--coral)", start: 0.94 },
     ],
   },
 ];
+
+/** Planted in a row beside the road, like the real ones. */
+const PALMS = [70, 210, 350, 490, 630, 770, 1130, 1270, 1410];
 
 const facet = (points: string) => <polygon key={points} points={points} />;
 
@@ -73,26 +81,31 @@ export function HeroScene() {
         <g className="facets-left">{LEFT_FACETS.map(facet)}</g>
         <g className="facets-right">{RIGHT_FACETS.map(facet)}</g>
       </Backdrop>
-      <Backdrop height={SCENE_HEIGHT} className="sink" data-depth={15} style={sinkBy(34)}>
-        <Cafe x={964} y={398} scale={1.1} />
-        <Sheet edge={DUNES} color="var(--dunes)" bottom={600} />
-        <Road {...ROADS.dunes} />
-        <Standing shape="palm" x={1096} y={388} scale={0.72} color="var(--palms)" />
-        <Standing shape="palm" x={1146} y={387} scale={0.52} color="var(--palms)" />
-        <Standing shape="tent" x={1236} y={394} scale={0.8} color="var(--paper)" />
-        <Standing shape="palm" x={300} y={418} scale={0.6} color="var(--palms)" />
+      <Backdrop height={SCENE_HEIGHT} className="sink" data-depth={13} style={sinkBy(42)}>
+        <Bridge {...BRIDGES.top} />
       </Backdrop>
-      <div className="backdrop sink" data-depth={15} style={sinkBy(34)}>
-        <Traffic road={DUNES} height={SCENE_HEIGHT} scale={0.62} lanes={DUNES_TRAFFIC} />
+      <div className="backdrop sink" data-depth={13} style={sinkBy(42)}>
+        <Traffic road={bridgePath(BRIDGES.top.points)} height={SCENE_HEIGHT} scale={0.46} lanes={TOP_TRAFFIC} />
+      </div>
+      <Backdrop height={SCENE_HEIGHT} className="sink" data-depth={17} style={sinkBy(28)}>
+        <Sheet edge={DUNES} color="var(--dunes)" bottom={600} />
+        <Bridge {...BRIDGES.middle} />
+      </Backdrop>
+      <div className="backdrop sink" data-depth={17} style={sinkBy(28)}>
+        <Traffic road={bridgePath(BRIDGES.middle.points)} height={SCENE_HEIGHT} scale={0.56} lanes={MIDDLE_TRAFFIC} />
       </div>
       <Backdrop height={SCENE_HEIGHT} className="sink" data-depth={23} style={sinkBy(14)}>
         <Sheet edge={OASIS} color="var(--oasis)" bottom={600} />
-        <Road {...ROADS.oasis} />
-        <Standing shape="palm" x={520} y={508} scale={0.9} color="var(--palms)" />
-        <Standing shape="palm" x={1360} y={494} scale={1} color="var(--palms)" />
+        {PALMS.map((x) => (
+          <Standing key={x} shape="palm" x={x} y={500} scale={0.52} color="var(--palms)" />
+        ))}
+        <Bridge {...BRIDGES.ramp} isOneWay />
+        <Highway {...HIGHWAY} />
+        <Cafe x={968} y={502} scale={0.82} />
       </Backdrop>
       <div className="backdrop sink" data-depth={23} style={sinkBy(14)}>
-        <Traffic road={OASIS} height={SCENE_HEIGHT} scale={0.82} lanes={OASIS_TRAFFIC} />
+        <Traffic road={bridgePath(BRIDGES.ramp.points)} height={SCENE_HEIGHT} scale={0.8} lanes={RAMP_TRAFFIC} />
+        <Traffic road={HIGHWAY.path} height={SCENE_HEIGHT} scale={1} lanes={HIGHWAY_TRAFFIC} />
       </div>
       <Backdrop height={SCENE_HEIGHT} className="sink" data-depth={32} style={sinkBy(0)}>
         <Sheet edge={FRONT} color="var(--ground)" bottom={600} />
