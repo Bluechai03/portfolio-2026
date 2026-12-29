@@ -1,11 +1,11 @@
 # Hero traffic
 
-Paper cars and scooters drive on two roads through the first screen, and someone codes at a desk on the dune.
+Paper cars and scooters drive on two roads through the first screen, and Anna works on a laptop in a café beside the road.
 
 ## Sub-features
 
 - `traffic-drives` moves the lanes both ways, and brings each vehicle back around.
-- `traffic-night` turns on the headlights and the glow of the desk's screen at night.
+- `traffic-night` turns on the headlights and the glow of the café at night.
 - `traffic-less-motion` keeps everything still for a visitor who asked for less motion.
 
 ## How to get to it (user POV)
@@ -16,7 +16,7 @@ Paper cars and scooters drive on two roads through the first screen, and someone
 
 - **Driving.** Run `$C open / --at 2026-12-28T12:20:00+04:00`, `$C traffic`, `sleep 2` and `$C traffic`. Some numbers in `vehiclesX` go up and some go down. `isTyping` is `true`.
 - **Night.** Run `$C open / --at 2026-12-28T21:00:00+04:00` and `$C shot hero-traffic/night`. The picture shows the headlights.
-- **On a phone.** Run `$C open / --screen phone --at 2026-12-28T12:20:00+04:00` and `$C shot hero-traffic/phone`. The whole desk is on the screen.
+- **On a phone.** Run `$C open / --screen phone --at 2026-12-28T12:20:00+04:00` and `$C shot hero-traffic/phone`. The whole café is on the screen.
 - **Less motion.** Run `$C open / --reduced-motion`, `$C traffic`, `sleep 1` and `$C traffic`. `vehiclesX` stays the same and `isTyping` is `false`.
 
 ## Gotchas

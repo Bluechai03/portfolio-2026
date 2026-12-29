@@ -153,7 +153,7 @@ test.describe("the time of day", () => {
   }
 });
 
-test("the cars and scooters drive both ways, and the desk is on the screen", async ({ page }) => {
+test("the cars and scooters drive both ways, and the café is on the screen", async ({ page }) => {
   await openHome(page);
   const places = () => page.locator(".hero .vehicle").evaluateAll((all) => all.map((vehicle) => new DOMMatrix(getComputedStyle(vehicle).transform).e));
   const before = await places();
@@ -161,9 +161,9 @@ test("the cars and scooters drive both ways, and the desk is on the screen", asy
   const moved = (await places()).map((x, i) => x - before[i]);
   expect(moved.some((by) => by > 2)).toBe(true);
   expect(moved.some((by) => by < -2)).toBe(true);
-  const desk = (await page.locator(".coder").boundingBox())!;
-  expect(desk.x).toBeGreaterThan(0);
-  expect(desk.x + desk.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  const cafe = (await page.locator(".cafe-walls").boundingBox())!;
+  expect(cafe.x).toBeGreaterThan(0);
+  expect(cafe.x + cafe.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
 test.describe("things to try", () => {
@@ -256,7 +256,7 @@ test.describe("with reduced motion", () => {
     const before = await places();
     await page.waitForTimeout(400);
     expect(await places()).toEqual(before);
-    const typing = await page.locator(".coder").evaluate((coder) => coder.getAnimations({ subtree: true }).length);
+    const typing = await page.locator(".cafe").evaluate((cafe) => cafe.getAnimations({ subtree: true }).length);
     expect(typing).toBe(0);
     await sunOnPage(page).focus();
     await page.keyboard.press("End");

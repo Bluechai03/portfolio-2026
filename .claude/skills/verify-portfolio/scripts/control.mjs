@@ -406,7 +406,7 @@ async function keepRunning(run) {
     if (!(await page.locator(".hero .vehicle").count())) return null;
     return page.evaluate(() => ({
       vehiclesX: [...document.querySelectorAll(".hero .vehicle")].map((el) => Math.round(new DOMMatrix(getComputedStyle(el).transform).e)),
-      isTyping: document.querySelector(".coder").getAnimations({ subtree: true }).some((animation) => animation.playState === "running"),
+      isTyping: document.querySelector(".cafe").getAnimations({ subtree: true }).some((animation) => animation.playState === "running"),
     }));
   };
   const readPage = () =>

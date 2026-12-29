@@ -1,5 +1,5 @@
 import { Backdrop, Road, Sheet, sinkBy, Standing } from "@/components/paper/cut-paper";
-import { Coder } from "@/components/paper/coder";
+import { Cafe } from "@/components/paper/cafe";
 import { Traffic, type Lane } from "@/components/paper/traffic";
 import {
   CITY,
@@ -74,15 +74,13 @@ export function HeroScene() {
         <g className="facets-right">{RIGHT_FACETS.map(facet)}</g>
       </Backdrop>
       <Backdrop height={SCENE_HEIGHT} className="sink" data-depth={15} style={sinkBy(34)}>
+        <Cafe x={964} y={411} scale={1.1} />
         <Sheet edge={DUNES} color="var(--dunes)" bottom={600} />
         <Road {...ROADS.dunes} />
         <Standing shape="palm" x={1096} y={388} scale={0.72} color="var(--palms)" />
         <Standing shape="palm" x={1146} y={387} scale={0.52} color="var(--palms)" />
         <Standing shape="tent" x={1236} y={394} scale={0.8} color="var(--paper)" />
         <Standing shape="palm" x={300} y={418} scale={0.6} color="var(--palms)" />
-      </Backdrop>
-      <Backdrop height={SCENE_HEIGHT} className="sink" data-depth={15} style={sinkBy(34)}>
-        <Coder x={990} y={403} scale={0.8} />
       </Backdrop>
       <div className="backdrop sink" data-depth={15} style={sinkBy(34)}>
         <Traffic road={DUNES} height={SCENE_HEIGHT} scale={0.62} lanes={DUNES_TRAFFIC} />
