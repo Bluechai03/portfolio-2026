@@ -2,7 +2,12 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
-import { CITY, DUNES, FRONT, MOUNTAINS, OASIS, STANDING } from "@/lib/paper/scene";
+import { CITY, MOUNTAINS, STANDING } from "@/lib/paper/scene";
+
+// The preview has no roads, so its ground can roll.
+const DUNES = "M0 452C150 408 262 398 420 432S700 488 868 420S1180 340 1440 424";
+const OASIS = "M0 520C150 540 300 468 500 498S860 560 1040 508S1300 470 1440 506";
+const FRONT = "M0 562C240 590 430 552 640 566S1100 596 1440 552";
 
 export const alt = `${site.name} | ${site.role}`;
 export const size = { width: 1200, height: 630 };

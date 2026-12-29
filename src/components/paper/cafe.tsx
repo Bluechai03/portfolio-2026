@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 const INK = "#1f0f2b";
-const WALLS = "M-70 30V-92H70V30Z";
+const WALLS = "M-70 4V-92H70V4Z";
 const BLUE = "#2f6db5";
 const SKIN = "#e2ab84";
 /** Long, down the back, with bangs swept to the side. */
@@ -23,7 +23,7 @@ const stripe = (i: number) => {
   return `M${left * 0.92} -98H${right * 0.92}L${right} -82A7.8 6 0 0 1 ${left} -82Z`;
 };
 
-/** A café with Anna working inside. Draw it before the ground in front of it, which hides the foot of its walls. */
+/** A café with Anna working inside. It stands at 0,0 and grows upward. */
 export function Cafe({ x, y, scale }: { x: number; y: number; scale: number }) {
   return (
     <g className="cafe" transform={`translate(${x} ${y}) scale(${scale})`}>
@@ -40,7 +40,7 @@ export function Cafe({ x, y, scale }: { x: number; y: number; scale: number }) {
       </g>
 
       <path className="cafe-walls" d={WALLS} fill="var(--teal)" />
-      <path d="M-64 30V-73H-40V30Z" fill={INK} />
+      <path d="M-64 4V-73H-40V4Z" fill={INK} />
       <path d="M-61 -70H-43V-34H-61Z" fill="#ffdf9a" />
       <circle cx="-44" cy="-28" r="1.8" fill="var(--accent)" />
 
