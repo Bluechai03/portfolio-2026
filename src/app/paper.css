@@ -223,6 +223,15 @@
   stroke: var(--shadow);
 }
 
+.road .butterfly-wing {
+  fill: var(--oasis);
+}
+
+/* The bridge goes over the cars on the road below, and under the ones on top of it. */
+.butterfly-traffic > .backdrop {
+  z-index: 2;
+}
+
 .road-barrier {
   stroke: var(--concrete);
   stroke-width: 4;

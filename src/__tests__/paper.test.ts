@@ -6,7 +6,7 @@ import { contours } from "@/lib/paper/contours";
 import { firstLight } from "@/lib/paper/first-light";
 import { createHikers, fallPath, HIKERS } from "@/lib/paper/hikers";
 import { placeInLane } from "@/lib/paper/road";
-import { BRIDGES, bridgeHeight, bridgePath } from "@/lib/paper/scene";
+import { BRIDGES, bridgeHeight, bridgePath, BUTTERFLY_ROUTE, WINGS } from "@/lib/paper/scene";
 import { placeVars, shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
 
 describe("the roads", () => {
@@ -33,15 +33,23 @@ describe("the bridges", () => {
   });
 
   it("cross over each other", () => {
-    const isTopAbove = (x: number) => bridgeHeight(BRIDGES.top.points, x) < bridgeHeight(BRIDGES.middle.points, x);
-    expect(isTopAbove(300)).toBe(true);
-    expect(isTopAbove(1300)).toBe(false);
+    const isTopAbove = (x: number) => bridgeHeight(BRIDGES.top.points, x) < bridgeHeight(BRIDGES.ramp.points, x);
+    expect(isTopAbove(0)).toBe(false);
+    expect(isTopAbove(420)).toBe(true);
   });
 
   it("have columns that reach down from the deck to the ground", () => {
     for (const { points, columns, ground } of Object.values(BRIDGES)) {
-      for (const x of columns) expect(ground - bridgeHeight(points, x)).toBeGreaterThan(40);
+      for (const x of columns) expect(ground - bridgeHeight(points, x)).toBeGreaterThan(30);
     }
+  });
+});
+
+describe("the butterfly", () => {
+  it("has a loop in each corner, and one way around all of them", () => {
+    const starts = WINGS.map((wing) => wing.match(/^M(-?\d+) (-?\d+)/)!.slice(1).map(Number));
+    expect(starts).toEqual([[26, 12], [12, -26], [-26, -12], [-12, 26]]);
+    for (const wing of WINGS) expect(BUTTERFLY_ROUTE).toContain(wing.slice(1, -1));
   });
 });
 

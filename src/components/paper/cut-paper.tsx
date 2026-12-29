@@ -1,5 +1,5 @@
 import type { CSSProperties, SVGProps } from "react";
-import { type Bridge as BridgeShape, bridgeHeight, bridgePath, STANDING } from "@/lib/paper/scene";
+import { type Bridge as BridgeShape, bridgeHeight, bridgePath, BUTTERFLY, BUTTERFLY_ROUTE, STANDING, WINGS } from "@/lib/paper/scene";
 
 // The pieces every paper scene is cut from. The stylesheet moves their shadows with the sun.
 
@@ -66,6 +66,51 @@ export function Bridge({ points, width, columns, ground, isOneWay = false }: Bri
       <path className="road-edge" d={line} strokeWidth={width + 3} />
       <path className="road-top" d={line} strokeWidth={width} />
       {!isOneWay && <path className="road-dashes" d={line} />}
+    </g>
+  );
+}
+
+/** The loops of the butterfly and the road under its bridge, lying on the ground. `bottom` is where that road ends. */
+export function ButterflyLoops({ top, bottom }: { top: number; bottom: number }) {
+  const { x, y, flat, gap } = BUTTERFLY;
+  const under = `M0 ${(top - y) / flat}V${(bottom - y) / flat}`;
+  return (
+    <g className="road butterfly" transform={`translate(${x} ${y}) scale(1 ${flat})`}>
+      {WINGS.map((wing) => (
+        <path key={wing} className="butterfly-wing" d={wing} />
+      ))}
+      <path className="road-edge" d={under} strokeWidth={gap * 4 + 4} />
+      <path className="road-edge" d={BUTTERFLY_ROUTE} strokeWidth={gap * 2} />
+      <path className="road-top" d={under} strokeWidth={gap * 4} />
+      <path className="road-top" d={BUTTERFLY_ROUTE} strokeWidth={gap * 2 - 5} />
+      <path className="road-dashes" d={under} />
+    </g>
+  );
+}
+
+/** The last bit of the road under the bridge, across the grass and onto the highway. */
+export function ButterflyRoadEnd({ top, bottom }: { top: number; bottom: number }) {
+  const line = `M${BUTTERFLY.x} ${top}V${bottom}`;
+  return (
+    <g className="road">
+      <path className="road-edge" d={line} strokeWidth={BUTTERFLY.gap * 4 + 4} />
+      <path className="road-top" d={line} strokeWidth={BUTTERFLY.gap * 4} />
+    </g>
+  );
+}
+
+/** The road over the middle of the butterfly. */
+export function ButterflyBridge() {
+  const { y, flat, gap } = BUTTERFLY;
+  const line = `M-90 ${y}H1530`;
+  const width = gap * 4 * flat;
+  return (
+    <g className="road">
+      <path className="bridge-shade bridge-side" d={line} strokeWidth="9" transform={`translate(0 ${width / 2 + 5})`} />
+      <path className="bridge-side" d={line} strokeWidth="6" transform={`translate(0 ${width / 2 + 3})`} />
+      <path className="road-edge" d={line} strokeWidth={width + 3} />
+      <path className="road-top" d={line} strokeWidth={width} />
+      <path className="road-dashes" d={line} />
     </g>
   );
 }
