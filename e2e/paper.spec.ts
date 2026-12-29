@@ -153,6 +153,19 @@ test.describe("the time of day", () => {
   }
 });
 
+test("the cars and scooters drive both ways, and the desk is on the screen", async ({ page }) => {
+  await openHome(page);
+  const places = () => page.locator(".hero .vehicle").evaluateAll((all) => all.map((vehicle) => new DOMMatrix(getComputedStyle(vehicle).transform).e));
+  const before = await places();
+  await page.waitForTimeout(500);
+  const moved = (await places()).map((x, i) => x - before[i]);
+  expect(moved.some((by) => by > 2)).toBe(true);
+  expect(moved.some((by) => by < -2)).toBe(true);
+  const desk = (await page.locator(".coder").boundingBox())!;
+  expect(desk.x).toBeGreaterThan(0);
+  expect(desk.x + desk.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
 test.describe("things to try", () => {
   test("the Strut timer starts, pauses and switches pace", async ({ page }) => {
     await page.goto("/");
@@ -238,10 +251,13 @@ test.describe("with reduced motion", () => {
 
   test("nothing moves by itself, and the sun still works", async ({ page }) => {
     await openHome(page);
-    const walker = page.locator(".hero .walker");
-    const before = await walker.getAttribute("style");
+    const places = () => page.locator(".hero .vehicle").evaluateAll((all) => all.map((vehicle) => vehicle.getAttribute("style")));
+    await expect(page.locator(".hero .vehicle").first()).toHaveCSS("opacity", "1");
+    const before = await places();
     await page.waitForTimeout(400);
-    expect(await walker.getAttribute("style")).toBe(before);
+    expect(await places()).toEqual(before);
+    const typing = await page.locator(".coder").evaluate((coder) => coder.getAnimations({ subtree: true }).length);
+    expect(typing).toBe(0);
     await sunOnPage(page).focus();
     await page.keyboard.press("End");
     await expect(sunOnPage(page)).toHaveAttribute("aria-valuetext", "Night");

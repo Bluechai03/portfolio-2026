@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { addFrame, prefersReducedMotion, wake } from "@/lib/paper/loop";
+import { coverBox, readRoad } from "@/lib/paper/road";
 
 const LEG = "M-5 -36L4 -36L3 -17L6 0L-3 0L-5 -17Z";
 
@@ -15,18 +16,6 @@ function Figure({ coat }: { coat?: string }) {
       <g data-swing={-26} className="arm"><path d="M-3 -65L4 -65L5 -48L13 -40L9 -36L-1 -45Z" /></g>
     </>
   );
-}
-
-/** Reads the height of a path at any x, from points measured once. Past the ends, the last slope goes on. */
-function readRoad(path: SVGPathElement) {
-  const length = path.getTotalLength();
-  const points = Array.from({ length: 201 }, (_, i) => path.getPointAtLength((length * i) / 200));
-  return (x: number) => {
-    const next = points.findIndex((point) => point.x >= x);
-    const i = next === -1 ? points.length - 1 : Math.max(1, next);
-    const [from, to] = [points[i - 1], points[i]];
-    return from.y + ((to.y - from.y) * (x - from.x)) / (to.x - from.x);
-  };
 }
 
 type WalkerProps = {
@@ -82,15 +71,14 @@ export function Walker({ road, height, start, scale, coat, pace }: WalkerProps) 
       });
 
     const resize = new ResizeObserver(() => {
-      const unit = Math.max(holder.clientWidth / 1440, holder.clientHeight / height);
-      const left = (holder.clientWidth - 1440 * unit) / 2;
+      const { unit, left, top } = coverBox(holder, height);
       // A narrow screen cuts off the sides of the drawing. The walk goes from just off one side of what you
       // can see to just off the other, so the walker is never away for long.
       const outside = 60 * scale;
       box = {
         unit,
         left,
-        top: holder.clientHeight - height * unit,
+        top,
         from: -left / unit - outside,
         to: (holder.clientWidth - left) / unit + outside,
       };

@@ -37,7 +37,7 @@ const usage = `control.mjs <command>
   link <name>                  print where a link goes, and what this site answers there
   drag-sun <percent>           drag the sun, or the corner slider when that is shown
   drag-map <pixels>            drag the paper map sideways
-  sun, timer, phones, map, plane
+  sun, timer, phones, map, plane, traffic
                                print what that part of the page shows now
   clipboard                    print what was copied
   walk-through                 scroll the whole page and print what is broken or moved
@@ -402,6 +402,13 @@ async function keepRunning(run) {
       x: Math.round(el.getBoundingClientRect().x),
     }));
   };
+  const readTraffic = async () => {
+    if (!(await page.locator(".hero .vehicle").count())) return null;
+    return page.evaluate(() => ({
+      vehiclesX: [...document.querySelectorAll(".hero .vehicle")].map((el) => Math.round(new DOMMatrix(getComputedStyle(el).transform).e)),
+      isTyping: document.querySelector(".coder").getAnimations({ subtree: true }).some((animation) => animation.playState === "running"),
+    }));
+  };
   const readPage = () =>
     page.evaluate(() => ({
       url: location.href,
@@ -477,6 +484,7 @@ async function keepRunning(run) {
     timer: readTimer,
     phones: readPhones,
     plane: readPlane,
+    traffic: readTraffic,
     map: async () => {
       await theMap().scrollIntoViewIfNeeded();
       return settled(readMap);
@@ -518,6 +526,7 @@ async function keepRunning(run) {
         phones: await readPhones(),
         map: await readMap(),
         plane: await readPlane(),
+        traffic: await readTraffic(),
         errors,
         outside,
       };
