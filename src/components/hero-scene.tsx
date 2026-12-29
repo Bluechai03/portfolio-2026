@@ -1,8 +1,9 @@
 import type { ComponentProps } from "react";
 import { ButterflyTraffic } from "@/components/paper/butterfly";
-import { Backdrop, Bridge, ButterflyBridge, ButterflyLoops, ButterflyRoadEnd, Highway, Sheet, sinkBy, Standing } from "@/components/paper/cut-paper";
+import { Backdrop, Bridge, ButterflyGround, ButterflyLoops, ButterflyRoadEnd, Highway, Sheet, sinkBy, Standing } from "@/components/paper/cut-paper";
 import { Cafe } from "@/components/paper/cafe";
 import { Traffic, type Lane } from "@/components/paper/traffic";
+import { LOOPS } from "@/lib/paper/butterfly";
 import {
   BRIDGES,
   bridgePath,
@@ -62,6 +63,9 @@ const HIGHWAY_TRAFFIC: Lane[] = [
   },
 ];
 
+const BACK_LOOPS = LOOPS.slice(1, 3);
+const FRONT_LOOPS = [LOOPS[0], LOOPS[3]];
+
 /** Planted in a row beside the road, like the real ones. */
 const PALMS = [70, 210, 350, 1130, 1270, 1410];
 
@@ -93,12 +97,14 @@ export function HeroScene() {
         <Traffic road={bridgePath(BRIDGES.top.points)} height={SCENE_HEIGHT} scale={0.46} lanes={TOP_TRAFFIC} />
       </div>
       <Backdrop height={SCENE_HEIGHT} className="sink" data-depth={18} style={sinkBy(24)}>
-        <ButterflyLoops top={357} bottom={500} />
+        <ButterflyGround loops={LOOPS} top={357} bottom={500} />
+        <ButterflyLoops loops={BACK_LOOPS} />
       </Backdrop>
       <div className="backdrop sink" data-depth={18} style={sinkBy(24)}>
         <ButterflyTraffic height={SCENE_HEIGHT} scale={0.38} pace={34} vehicles={BUTTERFLY_VEHICLES}>
           <Backdrop height={SCENE_HEIGHT}>
-            <ButterflyBridge />
+            <Bridge {...BRIDGES.butterfly} />
+            <ButterflyLoops loops={FRONT_LOOPS} />
           </Backdrop>
         </ButterflyTraffic>
       </div>

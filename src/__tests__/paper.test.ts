@@ -6,7 +6,8 @@ import { contours } from "@/lib/paper/contours";
 import { firstLight } from "@/lib/paper/first-light";
 import { createHikers, fallPath, HIKERS } from "@/lib/paper/hikers";
 import { placeInLane } from "@/lib/paper/road";
-import { BRIDGES, bridgeHeight, bridgePath, BUTTERFLY_ROUTE, WINGS } from "@/lib/paper/scene";
+import { BUTTERFLY, LOOPS, placeOnRoute, ROUTE_LENGTH } from "@/lib/paper/butterfly";
+import { BRIDGES, bridgeHeight, bridgePath } from "@/lib/paper/scene";
 import { placeVars, shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
 
 describe("the roads", () => {
@@ -46,10 +47,22 @@ describe("the bridges", () => {
 });
 
 describe("the butterfly", () => {
-  it("has a loop in each corner, and one way around all of them", () => {
-    const starts = WINGS.map((wing) => wing.match(/^M(-?\d+) (-?\d+)/)!.slice(1).map(Number));
-    expect(starts).toEqual([[26, 12], [12, -26], [-26, -12], [-12, 26]]);
-    for (const wing of WINGS) expect(BUTTERFLY_ROUTE).toContain(wing.slice(1, -1));
+  it("has a loop in each corner that joins the road on the ground to the bridge", () => {
+    const corners = LOOPS.map((loop) => loop[Math.floor(loop.length / 2)]).map(({ x, y }) => [Math.sign(x), Math.sign(y)]);
+    expect(corners).toEqual([[1, 1], [1, -1], [-1, -1], [-1, 1]]);
+    const ends = LOOPS.map((loop) => [loop[0].z, loop[loop.length - 1].z]);
+    const { height } = BUTTERFLY;
+    expect(ends).toEqual([[height, 0], [0, height], [height, 0], [0, height]]);
+  });
+
+  it("is one way around, with no jumps", () => {
+    let last = placeOnRoute(ROUTE_LENGTH);
+    for (let distance = 0; distance <= ROUTE_LENGTH; distance += 5) {
+      const here = placeOnRoute(distance);
+      expect(Math.hypot(here.x - last.x, here.y - last.y)).toBeLessThan(5.1);
+      expect(Math.abs(here.z - last.z)).toBeLessThan(2);
+      last = here;
+    }
   });
 });
 

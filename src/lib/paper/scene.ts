@@ -40,6 +40,12 @@ export const BRIDGES = {
     columns: [240, 350, 460, 570, 680, 790, 900, 1010, 1120, 1230, 1340],
     ground: 392,
   },
+  butterfly: {
+    points: [[-90, 384], [1530, 384]],
+    width: 18,
+    columns: [30, 150, 270, 390, 510, 610, 838, 938, 1058, 1178, 1298, 1418],
+    ground: 428,
+  },
   ramp: {
     points: [[-90, 366], [60, 366], [680, 515], [1530, 515]],
     width: 20,
@@ -47,36 +53,6 @@ export const BRIDGES = {
     ground: 506,
   },
 } as const satisfies Record<string, Bridge>;
-
-/**
- * The interchange people in Dubai call a butterfly: two roads that cross, and a loop in each corner. It lies on the
- * ground, so it is drawn from above around its middle, and `flat` presses it down to how it looks from the side.
- */
-export const BUTTERFLY = { x: 724, y: 425, flat: 0.36, gap: 12 } as const;
-
-/** The four loops, each a quarter turn from the last. They leave one road, turn right all the way around and join the other. */
-const LOOP_POINTS = (() => {
-  const [start, middle, radius] = [26, 112, 70];
-  const { gap } = BUTTERFLY;
-  const near = middle - radius;
-  const first = [[start, gap], [start + 40, gap], [middle - 40, near], [middle, near], [near, middle], [near, middle - 40], [gap, start + 40], [gap, start]];
-  const turned = (turns: number) =>
-    first.map((point) => {
-      let [x, y] = point;
-      for (let i = 0; i < turns; i++) [x, y] = [y, -x];
-      return `${x} ${y}`;
-    });
-  return [0, 1, 2, 3].map((turns) => ({ points: turned(turns), radius }));
-})();
-
-const loopPath = ({ points: [a, b, c, d, e, f, g, h], radius }: (typeof LOOP_POINTS)[number]) =>
-  `${a}C${b} ${c} ${d}A${radius} ${radius} 0 1 1 ${e}C${f} ${g} ${h}`;
-
-/** Each loop by itself, for the grass inside it. */
-export const WINGS = LOOP_POINTS.map((loop) => `M${loopPath(loop)}Z`);
-
-/** One way around all four loops, on the right side of both roads. The last loop joins the first. */
-export const BUTTERFLY_ROUTE = `M${LOOP_POINTS.map(loopPath).join("L")}Z`;
 
 /** How high a bridge is at any x. */
 export function bridgeHeight(points: Bridge["points"], x: number) {

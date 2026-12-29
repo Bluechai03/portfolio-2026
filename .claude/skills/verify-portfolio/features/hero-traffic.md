@@ -5,7 +5,7 @@ Paper cars and scooters drive on a flat road, a bridge, a ramp and a butterfly i
 ## Sub-features
 
 - `traffic-drives` moves the lanes both ways, and brings each vehicle back around.
-- `traffic-butterfly` sends cars around the four loops. They go over the bridge in the middle on one road and under it on the other.
+- `traffic-butterfly` sends cars around the four loops, which climb from the road on the ground to a bridge. They go over the bridge in the middle on one road and under it on the other.
 - `traffic-scale` keeps a scooter under half as long as a car, and the café about as wide as a car.
 - `traffic-night` turns on the headlights and the glow of the café at night.
 - `traffic-less-motion` keeps everything still for a visitor who asked for less motion.
