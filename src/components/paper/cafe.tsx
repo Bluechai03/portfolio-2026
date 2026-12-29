@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 const INK = "#1f0f2b";
-const WALLS = "M-70 10V-92H70V10Z";
+const WALLS = "M-70 30V-92H70V30Z";
 const BLUE = "#2f6db5";
 const SKIN = "#e2ab84";
 /** Long, down the back, with bangs swept to the side. */
@@ -40,7 +40,7 @@ export function Cafe({ x, y, scale }: { x: number; y: number; scale: number }) {
       </g>
 
       <path className="cafe-walls" d={WALLS} fill="var(--teal)" />
-      <path d="M-64 10V-73H-40V10Z" fill={INK} />
+      <path d="M-64 30V-73H-40V30Z" fill={INK} />
       <path d="M-61 -70H-43V-34H-61Z" fill="#ffdf9a" />
       <circle cx="-44" cy="-28" r="1.8" fill="var(--accent)" />
 

@@ -74,7 +74,7 @@ export function HeroScene() {
         <g className="facets-right">{RIGHT_FACETS.map(facet)}</g>
       </Backdrop>
       <Backdrop height={SCENE_HEIGHT} className="sink" data-depth={15} style={sinkBy(34)}>
-        <Cafe x={964} y={411} scale={1.1} />
+        <Cafe x={964} y={398} scale={1.1} />
         <Sheet edge={DUNES} color="var(--dunes)" bottom={600} />
         <Road {...ROADS.dunes} />
         <Standing shape="palm" x={1096} y={388} scale={0.72} color="var(--palms)" />
