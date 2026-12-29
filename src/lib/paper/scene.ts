@@ -16,7 +16,7 @@ export const RIGHT_FACETS = [
   "548,286 610,322 620,520 556,520",
 ];
 // Dubai is flat, so the ground hardly moves. The bridges do the climbing.
-export const DUNES = "M0 446C180 434 330 436 520 447S880 454 1060 442S1320 436 1440 446";
+export const DUNES = "M0 356C180 348 330 350 520 357S880 361 1060 353S1320 349 1440 356";
 export const OASIS = "M0 489C260 485 520 492 760 488S1220 485 1440 489";
 export const FRONT = "M0 579C240 583 430 576 640 579S1100 584 1440 577";
 
@@ -32,19 +32,19 @@ export type Bridge = {
   ground: number;
 };
 
-/** Three levels over the road, like the interchanges on Sheikh Zayed Road. From far to near. The ramp climbs from the edge of the road. */
+/** From far to near. The ramp climbs from the edge of the road. */
 export const BRIDGES = {
   top: {
-    points: [[-90, 334], [760, 334], [1160, 398], [1530, 398]],
+    points: [[-90, 396], [40, 396], [420, 318], [1530, 318]],
     width: 17,
-    columns: [30, 145, 260, 375, 490, 605, 720, 835, 950, 1065, 1180, 1295, 1410],
-    ground: 470,
+    columns: [240, 350, 460, 570, 680, 790, 900, 1010, 1120, 1230, 1340],
+    ground: 392,
   },
-  middle: {
-    points: [[-90, 404], [560, 404], [1060, 346], [1530, 346]],
-    width: 20,
-    columns: [88, 228, 368, 508, 648, 788, 1068, 1208, 1348],
-    ground: 500,
+  butterfly: {
+    points: [[-90, 384], [1530, 384]],
+    width: 18,
+    columns: [30, 150, 270, 390, 510, 610, 838, 938, 1058, 1178, 1298, 1418],
+    ground: 428,
   },
   ramp: {
     points: [[-90, 366], [60, 366], [680, 515], [1530, 515]],

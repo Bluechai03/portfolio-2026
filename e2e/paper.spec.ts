@@ -166,6 +166,22 @@ test("the cars and scooters drive both ways, and the café is on the screen", as
   expect(cafe.x + cafe.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
+test("cars drive around the butterfly, over its bridge and under it", async ({ page }) => {
+  await openHome(page);
+  const seen = new Set<string>();
+  const look = async () => {
+    const cars = await page.locator(".butterfly-traffic .vehicle").evaluateAll((all) =>
+      all.map((car) => ({ width: new DOMMatrix((car as SVGSVGElement).style.transform).a, level: Number((car as SVGSVGElement).style.zIndex) })),
+    );
+    for (const { width, level } of cars) {
+      seen.add(width < 0 ? "to the left" : "to the right");
+      seen.add(level > 2 ? "over" : "under");
+    }
+    return [...seen].sort();
+  };
+  await expect.poll(look, { timeout: 15_000, intervals: [100] }).toEqual(["over", "to the left", "to the right", "under"]);
+});
+
 test("the scooters, the cars and the café are drawn to one scale", async ({ page }) => {
   await openHome(page);
   const near = page.locator(".hero .traffic").last().locator(".vehicle");

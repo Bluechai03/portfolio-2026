@@ -6,6 +6,7 @@ import { contours } from "@/lib/paper/contours";
 import { firstLight } from "@/lib/paper/first-light";
 import { createHikers, fallPath, HIKERS } from "@/lib/paper/hikers";
 import { placeInLane } from "@/lib/paper/road";
+import { BUTTERFLY, LOOPS, placeOnRoute, ROUTE_LENGTH } from "@/lib/paper/butterfly";
 import { BRIDGES, bridgeHeight, bridgePath } from "@/lib/paper/scene";
 import { placeVars, shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
 
@@ -33,14 +34,34 @@ describe("the bridges", () => {
   });
 
   it("cross over each other", () => {
-    const isTopAbove = (x: number) => bridgeHeight(BRIDGES.top.points, x) < bridgeHeight(BRIDGES.middle.points, x);
-    expect(isTopAbove(300)).toBe(true);
-    expect(isTopAbove(1300)).toBe(false);
+    const isTopAbove = (x: number) => bridgeHeight(BRIDGES.top.points, x) < bridgeHeight(BRIDGES.ramp.points, x);
+    expect(isTopAbove(0)).toBe(false);
+    expect(isTopAbove(420)).toBe(true);
   });
 
   it("have columns that reach down from the deck to the ground", () => {
     for (const { points, columns, ground } of Object.values(BRIDGES)) {
-      for (const x of columns) expect(ground - bridgeHeight(points, x)).toBeGreaterThan(40);
+      for (const x of columns) expect(ground - bridgeHeight(points, x)).toBeGreaterThan(30);
+    }
+  });
+});
+
+describe("the butterfly", () => {
+  it("has a loop in each corner that joins the road on the ground to the bridge", () => {
+    const corners = LOOPS.map((loop) => loop[Math.floor(loop.length / 2)]).map(({ x, y }) => [Math.sign(x), Math.sign(y)]);
+    expect(corners).toEqual([[1, 1], [1, -1], [-1, -1], [-1, 1]]);
+    const ends = LOOPS.map((loop) => [loop[0].z, loop[loop.length - 1].z]);
+    const { height } = BUTTERFLY;
+    expect(ends).toEqual([[height, 0], [0, height], [height, 0], [0, height]]);
+  });
+
+  it("is one way around, with no jumps", () => {
+    let last = placeOnRoute(ROUTE_LENGTH);
+    for (let distance = 0; distance <= ROUTE_LENGTH; distance += 5) {
+      const here = placeOnRoute(distance);
+      expect(Math.hypot(here.x - last.x, here.y - last.y)).toBeLessThan(5.1);
+      expect(Math.abs(here.z - last.z)).toBeLessThan(2);
+      last = here;
     }
   });
 });

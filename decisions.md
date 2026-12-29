@@ -119,3 +119,9 @@
 - On a short laptop screen the scene moves up, so the café stays on the first screen.
 - Rejected: ramps that loop back, because a car seen from the side can't drive around one.
 - Rests on: the bridge tests in src/__tests__/paper.test.ts, and the traffic and scale tests in e2e/paper.spec.ts.
+
+## 2026-12-30 · A butterfly interchange in the hero
+- Decided by: the designer: "add a butterfly roundabout thats infamous here in dubai". Claude Code drew it.
+- Why: people who live in Dubai know the shape, and four green loops read as a butterfly at once. The first version lay flat on the ground. The designer: they "usually are situated higher up, from the ground to the air like a bridge". So the middle road is a bridge now, and the loops climb to it on columns.
+- The cars drive all four loops in one go. A car gets narrower as it turns, like a paper cutout, which replaces the earlier rule against loops.
+- Rests on: the butterfly tests in src/__tests__/paper.test.ts and e2e/paper.spec.ts.

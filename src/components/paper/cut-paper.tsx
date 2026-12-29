@@ -1,4 +1,5 @@
 import type { CSSProperties, SVGProps } from "react";
+import { betweenRoads, BUTTERFLY, columnPlaces, grassPath, type Place, seen, surfacePath } from "@/lib/paper/butterfly";
 import { type Bridge as BridgeShape, bridgeHeight, bridgePath, STANDING } from "@/lib/paper/scene";
 
 // The pieces every paper scene is cut from. The stylesheet moves their shadows with the sun.
@@ -66,6 +67,55 @@ export function Bridge({ points, width, columns, ground, isOneWay = false }: Bri
       <path className="road-edge" d={line} strokeWidth={width + 3} />
       <path className="road-top" d={line} strokeWidth={width} />
       {!isOneWay && <path className="road-dashes" d={line} />}
+    </g>
+  );
+}
+
+/** What lies on the ground under the butterfly: grass, the shadows of the loops, and the road under the bridge. */
+export function ButterflyGround({ loops, top, bottom }: { loops: Place[][]; top: number; bottom: number }) {
+  const line = `M${BUTTERFLY.x} ${top}V${bottom}`;
+  return (
+    <g className="road">
+      {loops.map((loop, i) => (
+        <path key={i} className="butterfly-grass" d={grassPath(loop)} />
+      ))}
+      {loops.map((loop, i) => (
+        <path key={i} className="butterfly-shade" d={surfacePath(loop, 9, true)} />
+      ))}
+      <path className="road-edge" d={line} strokeWidth={BUTTERFLY.gap * 4 + 4} />
+      <path className="road-top" d={line} strokeWidth={BUTTERFLY.gap * 4} />
+      <path className="road-dashes" d={line} />
+    </g>
+  );
+}
+
+/** Loops that climb from the road on the ground to the bridge, on columns of their own. */
+export function ButterflyLoops({ loops }: { loops: Place[][] }) {
+  return (
+    <g className="road">
+      {loops.map((loop, i) => (
+        <g key={i}>
+          {columnPlaces(loop).map((place) => {
+            const [deck, ground] = [seen(place), seen({ ...place, z: 0 })];
+            return <path key={place.x} className="bridge-column" d={`M${deck.x - 7} ${deck.y + 6}H${deck.x + 7}L${deck.x + 2.5} ${deck.y + 13}V${ground.y}H${deck.x - 2.5}V${deck.y + 13}Z`} />;
+          })}
+          <path className="loop-side" d={surfacePath(betweenRoads(loop), 10)} transform="translate(0 6)" />
+          <path className="loop-side" d={surfacePath(betweenRoads(loop), 10)} transform="translate(0 3)" />
+          <path className="loop-edge" d={surfacePath(betweenRoads(loop), 10)} />
+          <path className="loop-top" d={surfacePath(loop, 8)} />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** The last bit of the road under the bridge, across the grass and onto the highway. */
+export function ButterflyRoadEnd({ top, bottom }: { top: number; bottom: number }) {
+  const line = `M${BUTTERFLY.x} ${top}V${bottom}`;
+  return (
+    <g className="road">
+      <path className="road-edge" d={line} strokeWidth={BUTTERFLY.gap * 4 + 4} />
+      <path className="road-top" d={line} strokeWidth={BUTTERFLY.gap * 4} />
     </g>
   );
 }
