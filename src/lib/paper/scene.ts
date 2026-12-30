@@ -15,63 +15,13 @@ export const RIGHT_FACETS = [
   "214,292 290,344 270,520 220,520",
   "548,286 610,322 620,520 556,520",
 ];
-// Dubai is flat, so the ground hardly moves. The bridges do the climbing.
-export const DUNES = "M0 356C180 348 330 350 520 357S880 361 1060 353S1320 349 1440 356";
+// Dubai is flat, so the ground hardly moves. The bridges in interchange.ts do the climbing.
+export const DUNES = "M0 341C180 338 330 336 520 328S880 329 1060 324S1320 320 1440 325";
 export const OASIS = "M0 489C260 485 520 492 760 488S1220 485 1440 489";
 export const FRONT = "M0 579C240 583 430 576 640 579S1100 584 1440 577";
 
 /** The road on the ground, as wide as the scene. */
 export const HIGHWAY = { path: "M0 540H1440", width: 60 };
-
-export type Bridge = {
-  /** Where the deck is level, from left to right. It climbs or drops smoothly between two points. */
-  points: readonly (readonly [x: number, y: number])[];
-  width: number;
-  /** Where the columns stand, and the ground they stand on. */
-  columns: readonly number[];
-  ground: number;
-};
-
-/** From far to near. The ramp climbs from the edge of the road. */
-export const BRIDGES = {
-  top: {
-    points: [[-90, 396], [40, 396], [420, 318], [1530, 318]],
-    width: 17,
-    columns: [240, 350, 460, 570, 680, 790, 900, 1010, 1120, 1230, 1340],
-    ground: 392,
-  },
-  butterfly: {
-    points: [[-90, 384], [1530, 384]],
-    width: 18,
-    columns: [30, 150, 270, 390, 510, 610, 838, 938, 1058, 1178, 1298, 1418],
-    ground: 428,
-  },
-  ramp: {
-    points: [[-90, 366], [60, 366], [680, 515], [1530, 515]],
-    width: 20,
-    columns: [0, 140, 280, 400],
-    ground: 506,
-  },
-} as const satisfies Record<string, Bridge>;
-
-/** How high a bridge is at any x. */
-export function bridgeHeight(points: Bridge["points"], x: number) {
-  const next = Math.min(points.length - 1, Math.max(1, points.findIndex((point) => point[0] >= x)));
-  const [[fromX, fromY], [toX, toY]] = [points[next - 1], points[next]];
-  const t = Math.min(1, Math.max(0, (x - fromX) / (toX - fromX)));
-  return fromY + (toY - fromY) * t * t * (3 - 2 * t);
-}
-
-/** The same line as a path. With the handles at one and two thirds, the curve matches `bridgeHeight`. */
-export const bridgePath = (points: Bridge["points"]) =>
-  points
-    .map(([x, y], i) => {
-      if (i === 0) return `M${x} ${y}`;
-      const [fromX, fromY] = points[i - 1];
-      const third = (x - fromX) / 3;
-      return `C${fromX + third} ${fromY} ${x - third} ${y} ${x} ${y}`;
-    })
-    .join("");
 
 const TOWERS = [
   [560, 264, 34], [600, 240, 26], [632, 274, 40], [760, 244, 30], [796, 212, 24], [826, 250, 36], [930, 228, 30],

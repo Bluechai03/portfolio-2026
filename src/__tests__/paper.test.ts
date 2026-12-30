@@ -6,8 +6,7 @@ import { contours } from "@/lib/paper/contours";
 import { firstLight } from "@/lib/paper/first-light";
 import { createHikers, fallPath, HIKERS } from "@/lib/paper/hikers";
 import { placeInLane } from "@/lib/paper/road";
-import { BUTTERFLY, LOOPS, placeOnRoute, ROUTE_LENGTH } from "@/lib/paper/butterfly";
-import { BRIDGES, bridgeHeight, bridgePath } from "@/lib/paper/scene";
+import { columnPlaces, DECKS, distances, DRIVES, FLYOVER, HALF, HIGHWAY_LINE, LOOP, LOOP_START, METRO_LINE, type Place, placeAt, SWEEP } from "@/lib/paper/interchange";
 import { placeVars, shadowVars, skyVars, sunPosition, timeOfDay } from "@/lib/paper/light";
 
 describe("the roads", () => {
@@ -24,44 +23,80 @@ describe("the roads", () => {
   });
 });
 
-describe("the bridges", () => {
-  it("are level at their points and never climb past them", () => {
-    const points = [[0, 100], [100, 40], [200, 40]] as const;
-    expect([0, 50, 100, 150].map((x) => bridgeHeight(points, x))).toEqual([100, 70, 40, 40]);
-    expect(bridgeHeight(points, -50)).toBe(100);
-    expect(bridgeHeight(points, 250)).toBe(40);
-    expect(bridgePath(points)).toMatch(/^M0 100C33.3\d* 100 66.6\d* 40 100 40C/);
-  });
+describe("the interchange", () => {
+  /** Every place where the middle of one road is over the middle of another, seen from above. */
+  const crossings = (one: Place[], other: Place[]) => {
+    const found: { one: Place; other: Place }[] = [];
+    const side = (a: Place, b: Place, c: Place) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+    for (let i = 1; i < one.length; i++) {
+      for (let j = 1; j < other.length; j++) {
+        const [a, b, c, d] = [one[i - 1], one[i], other[j - 1], other[j]];
+        if (side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b)) found.push({ one: b, other: d });
+      }
+    }
+    return found;
+  };
 
-  it("cross over each other", () => {
-    const isTopAbove = (x: number) => bridgeHeight(BRIDGES.top.points, x) < bridgeHeight(BRIDGES.ramp.points, x);
-    expect(isTopAbove(0)).toBe(false);
-    expect(isTopAbove(420)).toBe(true);
-  });
+  const ROADS = {
+    highway: HIGHWAY_LINE,
+    "far deck": DECKS[0],
+    "near deck": DECKS[1],
+    "start of the loop": LOOP_START,
+    flyover: FLYOVER,
+    sweep: SWEEP,
+    metro: METRO_LINE,
+  };
 
-  it("have columns that reach down from the deck to the ground", () => {
-    for (const { points, columns, ground } of Object.values(BRIDGES)) {
-      for (const x of columns) expect(ground - bridgeHeight(points, x)).toBeGreaterThan(30);
+  // Read from two photos of an interchange on Sheikh Zayed Road, from the ground up.
+  it.each([
+    ["near deck", "highway"],
+    ["far deck", "highway"],
+    ["flyover", "highway"],
+    ["sweep", "highway"],
+    ["near deck", "flyover"],
+    ["far deck", "flyover"],
+    ["near deck", "start of the loop"],
+    ["metro", "near deck"],
+    ["metro", "far deck"],
+    ["metro", "sweep"],
+  ] as const)("the %s goes over the %s", (upper, lower) => {
+    const found = crossings(ROADS[upper], ROADS[lower]);
+    expect(found.length).toBeGreaterThan(0);
+    for (const { one, other } of found) {
+      expect(one.z - other.z).toBeGreaterThan(20);
+      // What is higher is also drawn later.
+      expect(one.layer).toBeGreaterThan(other.layer);
     }
   });
-});
 
-describe("the butterfly", () => {
-  it("has a loop in each corner that joins the road on the ground to the bridge", () => {
-    const corners = LOOPS.map((loop) => loop[Math.floor(loop.length / 2)]).map(({ x, y }) => [Math.sign(x), Math.sign(y)]);
-    expect(corners).toEqual([[1, 1], [1, -1], [-1, -1], [-1, 1]]);
-    const ends = LOOPS.map((loop) => [loop[0].z, loop[loop.length - 1].z]);
-    const { height } = BUTTERFLY;
-    expect(ends).toEqual([[height, 0], [0, height], [height, 0], [0, height]]);
+  it("has ramps that join the ground to the bridge without a step", () => {
+    for (const ramp of [LOOP, FLYOVER, SWEEP]) {
+      expect(ramp[0].z).toBe(0);
+      expect(ramp[ramp.length - 1].z).toBeCloseTo(DECKS[0][0].z);
+      ramp.slice(1).forEach((place, i) => expect(Math.abs(place.z - ramp[i].z)).toBeLessThan(3));
+    }
   });
 
-  it("is one way around, with no jumps", () => {
-    let last = placeOnRoute(ROUTE_LENGTH);
-    for (let distance = 0; distance <= ROUTE_LENGTH; distance += 5) {
-      const here = placeOnRoute(distance);
-      expect(Math.hypot(here.x - last.x, here.y - last.y)).toBeLessThan(5.1);
-      expect(Math.abs(here.z - last.z)).toBeLessThan(2);
-      last = here;
+  it("has drives without a jump, so no car leaves its road", () => {
+    for (const [name, line] of Object.entries(DRIVES)) {
+      line.slice(1).forEach((place, i) => {
+        const long = Math.hypot(place.x - line[i].x, place.y - line[i].y);
+        expect(long, name).toBeGreaterThan(0);
+        expect(long, name).toBeLessThan(90);
+      });
+      const along = distances(line);
+      const half = placeAt(line, along, along[along.length - 1] / 2);
+      expect(Number.isFinite(half.x + half.y + half.across), name).toBe(true);
+    }
+  });
+
+  it("keeps the columns off the highway", () => {
+    for (const line of [...DECKS, METRO_LINE, FLYOVER, SWEEP]) {
+      const columns = columnPlaces(line, 150);
+      expect(columns.length).toBeGreaterThan(2);
+      for (const { x, y } of columns) {
+        expect(Math.min(...HIGHWAY_LINE.map((place) => Math.hypot(place.x - x, place.y - y)))).toBeGreaterThan(HALF.highway);
+      }
     }
   });
 });

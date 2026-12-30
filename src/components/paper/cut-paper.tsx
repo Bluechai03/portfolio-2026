@@ -1,6 +1,6 @@
 import type { CSSProperties, SVGProps } from "react";
-import { betweenRoads, BUTTERFLY, columnPlaces, grassPath, type Place, seen, surfacePath } from "@/lib/paper/butterfly";
-import { type Bridge as BridgeShape, bridgeHeight, bridgePath, STANDING } from "@/lib/paper/scene";
+import { beside, columnPlaces, FLAT, linePath, onGround, type Place, seen, surfacePath } from "@/lib/paper/interchange";
+import { STANDING } from "@/lib/paper/scene";
 
 // The pieces every paper scene is cut from. The stylesheet moves their shadows with the sun.
 
@@ -44,78 +44,73 @@ export function Highway({ path, width }: { path: string; width: number }) {
   );
 }
 
-/** A road on columns. The columns go into the ground, so draw the sheet in front after it. */
-export function Bridge({ points, width, columns, ground, isOneWay = false }: BridgeShape & { isOneWay?: boolean }) {
-  const line = bridgePath(points);
-  const thick = width * 0.62;
-  const under = width / 2 + thick;
-  const shape = (
-    <>
-      {columns.map((x) => {
-        const top = bridgeHeight(points, x) + under - 3;
-        const [head, foot] = [width * 0.95, width * 0.24];
+/** The highway on the ground under the interchange: four lanes each way, and a barrier. */
+export function GroundRoad({ line, half }: { line: Place[]; half: number }) {
+  const lanes = [-0.75, -0.5, -0.25, 0.25, 0.5, 0.75];
+  return (
+    <g className="road">
+      <path className="ground-edge" d={surfacePath(line, half + 3)} />
+      <path className="ground-top" d={surfacePath(line, half)} />
+      {lanes.map((lane) => (
+        <path key={lane} className="lane-dashes" d={linePath(beside(line, lane * half))} />
+      ))}
+      <path className="ground-barrier" d={linePath(line)} />
+    </g>
+  );
+}
+
+/** A round garden, pressed flat like the ground, with round beds in it. */
+export function Garden({ x, y, r, beds }: { x: number; y: number; r: number; beds: readonly (readonly [x: number, y: number, r: number])[] }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(1 ${FLAT})`}>
+      <circle className="garden" r={r} />
+      {beds.map(([left, top, size]) => (
+        <circle key={left} className="garden-bed" cx={left} cy={top} r={size} />
+      ))}
+    </g>
+  );
+}
+
+/** What a raised road throws on the ground. Draw it before anything stands on the ground. */
+export function RoadShade({ line, half }: { line: Place[]; half: number }) {
+  return <path className="raised-shade" d={surfacePath(onGround(line.filter(({ z }) => z > 4)), half)} />;
+}
+
+type RaisedRoadProps = {
+  line: Place[];
+  half: number;
+  /** How far apart the columns stand. */
+  apart: number;
+  /** Where the road has edges, from 0 to 1. Outside of that it opens onto the road it joins. */
+  edges?: readonly [from: number, to: number];
+  isMetro?: boolean;
+};
+
+/** A road on single columns. Where it is on the ground, it has no columns. */
+export function RaisedRoad({ line, half, apart, edges = [0, 1], isMetro = false }: RaisedRoadProps) {
+  const edged = line.slice(Math.floor(edges[0] * line.length), Math.ceil(edges[1] * line.length));
+  // The side is as deep as the road is high, so a ramp grows out of the ground.
+  const lowered = (by: number) => edged.map((place) => ({ ...place, z: place.z - Math.min(by, place.z) }));
+  const deck = isMetro ? 6 : 7;
+  const foot = isMetro ? 3.4 : 2.8;
+  return (
+    <g className={isMetro ? "road metro-road" : "road"}>
+      {columnPlaces(line, apart).map((place) => {
+        const [top, ground] = [seen(place), seen({ ...place, z: 0 })];
+        const under = top.y + half * FLAT + deck - 3;
         // One column that opens out under the deck.
-        return <path key={x} className="bridge-column" d={`M${x - head} ${top}H${x + head}C${x + foot * 2} ${top + 5} ${x + foot} ${top + 9} ${x + foot} ${top + 17}V${ground}H${x - foot}V${top + 17}C${x - foot} ${top + 9} ${x - foot * 2} ${top + 5} ${x - head} ${top}Z`} />;
+        return <path key={place.x} className="bridge-column" d={`M${top.x - 11} ${under}H${top.x + 11}L${top.x + foot} ${under + 7}V${ground.y}H${top.x - foot}V${under + 7}Z`} />;
       })}
-      <path className="bridge-side" d={line} strokeWidth={thick} transform={`translate(0 ${(width + thick) / 2})`} />
-    </>
-  );
-  return (
-    <g className="road">
-      <g className="bridge-shade">{shape}</g>
-      {shape}
-      <path className="road-edge" d={line} strokeWidth={width + 3} />
-      <path className="road-top" d={line} strokeWidth={width} />
-      {!isOneWay && <path className="road-dashes" d={line} />}
-    </g>
-  );
-}
-
-/** What lies on the ground under the butterfly: grass, the shadows of the loops, and the road under the bridge. */
-export function ButterflyGround({ loops, top, bottom }: { loops: Place[][]; top: number; bottom: number }) {
-  const line = `M${BUTTERFLY.x} ${top}V${bottom}`;
-  return (
-    <g className="road">
-      {loops.map((loop, i) => (
-        <path key={i} className="butterfly-grass" d={grassPath(loop)} />
+      {[deck, deck / 2].map((by) => (
+        <path key={by} className="raised-side" d={surfacePath(lowered(by), half + 2)} />
       ))}
-      {loops.map((loop, i) => (
-        <path key={i} className="butterfly-shade" d={surfacePath(loop, 9, true)} />
-      ))}
-      <path className="road-edge" d={line} strokeWidth={BUTTERFLY.gap * 4 + 4} />
-      <path className="road-top" d={line} strokeWidth={BUTTERFLY.gap * 4} />
-      <path className="road-dashes" d={line} />
-    </g>
-  );
-}
-
-/** Loops that climb from the road on the ground to the bridge, on columns of their own. */
-export function ButterflyLoops({ loops }: { loops: Place[][] }) {
-  return (
-    <g className="road">
-      {loops.map((loop, i) => (
-        <g key={i}>
-          {columnPlaces(loop).map((place) => {
-            const [deck, ground] = [seen(place), seen({ ...place, z: 0 })];
-            return <path key={place.x} className="bridge-column" d={`M${deck.x - 7} ${deck.y + 6}H${deck.x + 7}L${deck.x + 2.5} ${deck.y + 13}V${ground.y}H${deck.x - 2.5}V${deck.y + 13}Z`} />;
-          })}
-          <path className="loop-side" d={surfacePath(betweenRoads(loop), 10)} transform="translate(0 6)" />
-          <path className="loop-side" d={surfacePath(betweenRoads(loop), 10)} transform="translate(0 3)" />
-          <path className="loop-edge" d={surfacePath(betweenRoads(loop), 10)} />
-          <path className="loop-top" d={surfacePath(loop, 8)} />
-        </g>
-      ))}
-    </g>
-  );
-}
-
-/** The last bit of the road under the bridge, across the grass and onto the highway. */
-export function ButterflyRoadEnd({ top, bottom }: { top: number; bottom: number }) {
-  const line = `M${BUTTERFLY.x} ${top}V${bottom}`;
-  return (
-    <g className="road">
-      <path className="road-edge" d={line} strokeWidth={BUTTERFLY.gap * 4 + 4} />
-      <path className="road-top" d={line} strokeWidth={BUTTERFLY.gap * 4} />
+      <path className="raised-edge" d={surfacePath(edged, half + 2)} />
+      <path className="raised-top" d={surfacePath(line, half)} />
+      {isMetro ? (
+        [-0.5, 0.5].map((side) => <path key={side} className="metro-track" d={linePath(beside(line, side * half))} />)
+      ) : (
+        <path className="lane-dashes" d={linePath(line)} />
+      )}
     </g>
   );
 }

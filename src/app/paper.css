@@ -206,47 +206,62 @@
   fill: color-mix(in srgb, var(--concrete) 86%, var(--ground));
 }
 
-.bridge-side {
-  stroke: var(--concrete);
-}
-
-.bridge-shade {
-  opacity: 0.2;
-  transform: translate(calc(var(--sx) * 14px), 5px);
-}
-
-.road .bridge-shade .bridge-column {
+.raised-shade {
   fill: var(--shadow);
+  opacity: 0.22;
+  transform: translate(calc(var(--sx) * 10px), 3px);
 }
 
-.bridge-shade .bridge-side {
-  stroke: var(--shadow);
-}
-
-.road .butterfly-grass {
-  fill: var(--oasis);
-}
-
-.road .butterfly-shade {
-  fill: var(--shadow);
-  opacity: 0.2;
-}
-
-.road .loop-side {
+.road .raised-side {
   fill: var(--concrete);
 }
 
-.road .loop-edge {
+.road .raised-edge,
+.road .ground-edge {
   fill: color-mix(in srgb, var(--paper) 70%, var(--road));
 }
 
-.road .loop-top {
+.road .raised-top,
+.road .ground-top {
   fill: var(--road);
 }
 
-/* The bridge goes over the cars on the road below, and under the ones on top of it. */
-.butterfly-traffic > .backdrop {
-  z-index: 2;
+
+.metro-road path.raised-top {
+  fill: color-mix(in srgb, var(--concrete) 55%, var(--road));
+}
+
+.metro-track {
+  stroke: var(--road);
+  stroke-width: 1.6;
+}
+
+.lane-dashes {
+  stroke: var(--paper);
+  stroke-opacity: 0.6;
+  stroke-width: 1;
+  stroke-dasharray: 8 8;
+}
+
+.ground-barrier {
+  stroke: var(--concrete);
+  stroke-width: 2.4;
+}
+
+.garden {
+  fill: var(--oasis);
+}
+
+.garden-bed {
+  fill: var(--dunes);
+  stroke: var(--concrete);
+  stroke-width: 1.2;
+}
+
+/* Each level of the interchange is its own layer, so the cars can go between them. */
+.interchange-layer {
+  position: absolute;
+  inset: 0;
 }
 
 .road-barrier {
@@ -356,6 +371,7 @@
   container-type: inline-size;
   --scene-height: clamp(340px, 23vw, 520px);
   --road: color-mix(in srgb, var(--ground) 84%, var(--sky));
+  --metro-glass: #35506b;
   --concrete: color-mix(in srgb, var(--paper) 78%, var(--ground));
 }
 

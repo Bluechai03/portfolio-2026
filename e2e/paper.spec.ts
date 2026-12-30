@@ -166,20 +166,20 @@ test("the cars and scooters drive both ways, and the café is on the screen", as
   expect(cafe.x + cafe.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
-test("cars drive around the butterfly, over its bridge and under it", async ({ page }) => {
+test("the interchange has four levels, and a car climbs from the ground onto the bridge", async ({ page }) => {
   await openHome(page);
-  const seen = new Set<string>();
-  const look = async () => {
-    const cars = await page.locator(".butterfly-traffic .vehicle").evaluateAll((all) =>
-      all.map((car) => ({ width: new DOMMatrix((car as SVGSVGElement).style.transform).a, level: Number((car as SVGSVGElement).style.zIndex) })),
-    );
-    for (const { width, level } of cars) {
-      seen.add(width < 0 ? "to the left" : "to the right");
-      seen.add(level > 2 ? "over" : "under");
-    }
-    return [...seen].sort();
-  };
-  await expect.poll(look, { timeout: 15_000, intervals: [100] }).toEqual(["over", "to the left", "to the right", "under"]);
+  const levels = await page.locator(".interchange-layer").evaluateAll((all) => all.map((layer) => Number(getComputedStyle(layer).zIndex)));
+  expect(levels).toEqual([0, 1000, 2000, 3000]);
+  const levelsOf = (drive: string) =>
+    page.locator(`.interchange [data-drive="${drive}"]`).evaluateAll((all) => all.map((car) => Math.floor(Number((car as SVGSVGElement).style.zIndex) / 1000)));
+  // The highway is under everything, the bridge is over it, and the metro is over them all.
+  expect(new Set(await levelsOf("highwayRight"))).toEqual(new Set([0]));
+  expect(new Set(await levelsOf("bridgeLeft"))).toEqual(new Set([2]));
+  expect(new Set(await levelsOf("metro"))).toEqual(new Set([3]));
+  const seen = new Set<number>();
+  await expect
+    .poll(async () => (await levelsOf("loop")).reduce((all, level) => all.add(level), seen).size, { timeout: 15_000, intervals: [100] })
+    .toBeGreaterThan(1);
 });
 
 test("the scooters, the cars and the café are drawn to one scale", async ({ page }) => {
