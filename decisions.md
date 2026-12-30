@@ -125,3 +125,10 @@
 - Why: people who live in Dubai know the shape, and four green loops read as a butterfly at once. The first version lay flat on the ground. The designer: they "usually are situated higher up, from the ground to the air like a bridge". So the middle road is a bridge now, and the loops climb to it on columns.
 - The cars drive all four loops in one go. A car gets narrower as it turns, like a paper cutout, which replaces the earlier rule against loops.
 - Rests on: the butterfly tests in src/__tests__/paper.test.ts and e2e/paper.spec.ts.
+
+## 2026-12-30 · The interchange follows photos of a real one
+- Decided by: the designer, who sent two photos of an interchange on Sheikh Zayed Road: "verify that it has the same structure, from the levels and the way to traverses though each other". Claude Code drew it.
+- Why: the butterfly had two levels and four equal loops, which no real interchange in the photos has. Now there are the same four levels: a wide highway on the ground, ramps, a bridge of two decks that crosses the highway at an angle, and the metro on single columns above them all. A loop climbs around a garden, and a flyover goes under the bridge, turns back and crosses over the highway.
+- The roads are one model, seen from above and then drawn from the side, so the height at every crossing can be checked. The cars drive between the levels.
+- This replaces the butterfly, the two level bridges and the ramp to the road in front.
+- Rests on: the interchange tests in src/__tests__/paper.test.ts and e2e/paper.spec.ts.

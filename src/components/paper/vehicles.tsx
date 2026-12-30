@@ -5,10 +5,12 @@ const INK = "#1f0f2b";
 const GLASS = "#cfe9f1";
 
 export type VehicleLook = {
-  kind: "car" | "taxi" | "jeep" | "scooter";
+  kind: "car" | "taxi" | "jeep" | "scooter" | "metro";
   color: string;
   /** The color of a delivery box on the back of a scooter. */
   box?: string;
+  /** Which end of a metro carriage is the end of the train. */
+  nose?: "front" | "back";
 };
 
 function Wheel({ x, r, flat }: { x: number; r: number; flat: boolean }) {
@@ -66,8 +68,26 @@ function Scooter({ color, box, flat }: VehicleLook & { flat: boolean }) {
 /** A scooter is less than half as long as a car, and its rider's helmet is about as high as the car's roof. */
 const SCOOTER_SCALE = 0.68;
 
+/** One carriage of the metro. `METRO_CARRIAGE` is how far apart two of them are. */
+export const METRO_CARRIAGE = 140;
+
+function Metro({ color, nose, flat }: VehicleLook & { flat: boolean }) {
+  const body = nose ? "M-68 -5V-46H34C54 -46 68 -28 68 -5Z" : "M-68 -5V-46H68V-5Z";
+  return (
+    <g transform={nose === "back" ? "scale(-1 1)" : undefined}>
+      <path d={body} fill={flat ? undefined : color} />
+      {!flat && (
+        <>
+          <path d="M-68 -16H66L68 -5H-68Z" fill="var(--teal)" />
+          <path d={`M-60 -38H-36V-22H-60ZM-28 -38H-4V-22H-28ZM4 -38H28V-22H4Z${nose ? "M36 -38C46 -37 54 -31 58 -22H36Z" : "M36 -38H60V-22H36Z"}`} fill="var(--metro-glass)" />
+        </>
+      )}
+    </g>
+  );
+}
+
 const Shape = (props: VehicleLook & { flat: boolean }) =>
-  props.kind === "scooter" ? <g transform={`scale(${SCOOTER_SCALE})`}><Scooter {...props} /></g> : <Car {...props} />;
+  props.kind === "metro" ? <Metro {...props} /> : props.kind === "scooter" ? <g transform={`scale(${SCOOTER_SCALE})`}><Scooter {...props} /></g> : <Car {...props} />;
 
 /** One vehicle and its shadow. The shadow falls away from the sun, whichever way the vehicle faces. */
 export function Vehicle({ toLeft, ...look }: VehicleLook & { toLeft: boolean }) {
@@ -76,7 +96,7 @@ export function Vehicle({ toLeft, ...look }: VehicleLook & { toLeft: boolean }) 
     <>
       <g className="cast"><g transform={facing}><Shape {...look} flat /></g></g>
       <g transform={facing}>
-        <path className="headlight" d={look.kind === "scooter" ? "M15 -24L78 -10V2H52Z" : "M47 -20L130 -12V2H84Z"} fill="#ffd36b" />
+        {look.kind !== "metro" && <path className="headlight" d={look.kind === "scooter" ? "M15 -24L78 -10V2H52Z" : "M47 -20L130 -12V2H84Z"} fill="#ffd36b" />}
         <g className="vehicle-body"><Shape {...look} flat={false} /></g>
       </g>
     </>

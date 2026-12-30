@@ -1,11 +1,11 @@
 # Hero traffic
 
-Paper cars and scooters drive on a flat road, a bridge, a ramp and a butterfly interchange, like the ones in Dubai, and Anna works on a laptop in a café beside the road.
+Paper cars and scooters drive on a flat road and on an interchange with four levels behind it, like the ones in Dubai, and Anna works on a laptop in a café beside the road.
 
 ## Sub-features
 
 - `traffic-drives` moves the lanes both ways, and brings each vehicle back around.
-- `traffic-butterfly` sends cars around the four loops, which climb from the road on the ground to a bridge. They go over the bridge in the middle on one road and under it on the other.
+- `traffic-interchange` keeps every vehicle on its own level: the highway on the ground, the ramps, the bridge with two decks, and the metro above them all. A car on the loop climbs from the highway onto the bridge.
 - `traffic-scale` keeps a scooter under half as long as a car, and the café about as wide as a car.
 - `traffic-night` turns on the headlights and the glow of the café at night.
 - `traffic-less-motion` keeps everything still for a visitor who asked for less motion.
