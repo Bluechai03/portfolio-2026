@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { Vehicle, type VehicleLook } from "@/components/paper/vehicles";
-import { distances, DRIVES, placeAt, seen } from "@/lib/paper/interchange";
+import { distances, DRIVES, placeAt, SAME_TURN, seen } from "@/lib/paper/interchange";
 import { addFrame, prefersReducedMotion, wake } from "@/lib/paper/loop";
 import { coverBox, placeInLane } from "@/lib/paper/road";
 
@@ -35,8 +35,8 @@ export function InterchangeTraffic({ height, scale, paces, drivers, layers }: In
     const elements = [...holder.querySelectorAll<SVGSVGElement>(".vehicle")];
     const routes = drivers.map(({ drive, start, behind = 0 }) => {
       const along = distances(DRIVES[drive]);
-      const length = along[along.length - 1];
-      return { line: DRIVES[drive], along, length, start: start - behind / length, pace: paces[drive] / length };
+      const turn = distances(DRIVES[SAME_TURN[drive] ?? drive]).at(-1)!;
+      return { line: DRIVES[drive], along, turn, wait: turn - along.at(-1)!, start: start - behind / turn, pace: paces[drive] / turn };
     });
     let seconds = 0;
     let inView = false;
@@ -44,16 +44,19 @@ export function InterchangeTraffic({ height, scale, paces, drivers, layers }: In
 
     const place = () => {
       const { left, top, unit } = box;
-      routes.forEach(({ line, along, length, start, pace }, i) => {
-        const here = placeAt(line, along, placeInLane(start, pace * seconds) * length);
+      routes.forEach(({ line, along, turn, wait, start, pace }, i) => {
+        const { style } = elements[i];
+        const gone = placeInLane(start, pace * seconds) * turn - wait;
+        const isWaiting = gone < 0;
+        style.opacity = isWaiting ? "0" : "1";
+        if (isWaiting) return;
+        const here = placeAt(line, along, gone);
         const { x, y } = seen(here);
         // A vehicle is a flat piece. It leans with its road, and gets narrower as it turns away from you.
         const facing = (here.across < 0 ? -1 : 1) * Math.max(0.3, Math.abs(here.across));
         const size = scale * unit;
-        const { style } = elements[i];
         style.transform = `translate3d(${(left + x * unit).toFixed(2)}px, ${(top + (y + 2) * unit).toFixed(2)}px, 0) matrix(${(size * facing).toFixed(4)}, ${(size * here.down).toFixed(4)}, 0, ${size.toFixed(4)}, 0, 0)`;
         style.zIndex = String(here.layer * LAYER_STEP + 1 + Math.round(y));
-        style.opacity = "1";
       });
     };
 

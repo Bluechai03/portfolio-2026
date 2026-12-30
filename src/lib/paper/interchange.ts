@@ -139,12 +139,12 @@ const end = (line: Place[]) => line[line.length - 1];
 /** A lane of the highway. People drive on the right, so the near side goes to the right. */
 const highwayLane = (by: number) => (by > 0 ? beside(HIGHWAY_LINE, by) : beside(HIGHWAY_LINE, by).reverse());
 
-/** The drives a vehicle can take, from one side of the scene to the other. */
+/** The drives a vehicle can take, from one side of the scene to the other. The lanes at the edge are for the ramps. */
 export const DRIVES = {
-  highwayRight: highwayLane(20),
-  highwayRightFast: highwayLane(36),
-  highwayLeft: highwayLane(-20),
-  highwayLeftFast: highwayLane(-38),
+  highwayRight: highwayLane(14),
+  highwayRightFast: highwayLane(30),
+  highwayLeft: highwayLane(-14),
+  highwayLeftFast: highwayLane(-30),
   bridgeLeft: [...DECKS[0]].reverse(),
   bridgeRight: DECKS[1],
   loop: join(until(highwayLane(-44), LOOP[0]), LOOP, after(DECKS[1], end(LOOP))),
@@ -158,6 +158,9 @@ export const distances = (line: Place[]) => {
   let gone = 0;
   return line.map(({ x, y }, i) => (gone += i ? Math.hypot(x - line[i - 1].x, y - line[i - 1].y) : 0));
 };
+
+/** Drives that end on the same road. They take turns of the same length, so a car never meets another where they join. */
+export const SAME_TURN: Partial<Record<keyof typeof DRIVES, keyof typeof DRIVES>> = { bridgeRight: "loop" };
 
 /** Where you are after driving this far, and which way you go in the drawing. */
 export function placeAt(line: Place[], along: number[], distance: number) {
