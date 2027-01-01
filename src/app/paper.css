@@ -440,6 +440,14 @@
   font-weight: 500;
 }
 
+/* On a 390px phone the text only just needs a sixth line. The stand-in font needed five, so the page jumped. This
+   moves that close call to widths no common phone has. Check it again with e2e/stability.spec.ts when the words change. */
+@media (max-width: 440px) {
+  .hero-support {
+    padding-right: 6px;
+  }
+}
+
 .hero-links,
 .link-line,
 .footer-links {
