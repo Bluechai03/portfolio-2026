@@ -97,11 +97,11 @@ function Andagain() {
         </div>
         <div className="app-phone">
           <Image
-            src="/work/andagain/practice.png"
+            src="/work/andagain/practice.webp"
             width={780}
             height={1328}
             sizes="320px"
-            alt="Practicing in Andagain: a drawn dancer, mirrored at half speed, with one 8-count repeating between two yellow handles"
+            alt="Practicing in Andagain: a video of a dancer with both fists up, mirrored at half speed, with one 8-count repeating between two yellow handles"
           />
         </div>
       </div>
