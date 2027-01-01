@@ -20,36 +20,6 @@ export const strutCaseStudy = {
       ],
     },
     {
-      id: "how",
-      title: "How I built it",
-      paragraphs: [
-        "Strut is my idea. I decide what goes in, test it on my own iPhone and Apple Watch, and change what doesn't work on a real walk. I built it with Claude Code, an AI coding assistant that writes much of the code.",
-        "I typed the fix that lets only your own phone cancel your reminders. Claude explained the ideas, gave me some of the lines and reviewed each step.",
-      ],
-      links: [{ label: "The fix", href: `${REPO}/pull/97` }],
-    },
-    {
-      id: "real-walks",
-      title: "What I learned on real walks",
-      intro: "I found these on my own phone. My tests didn't catch any of them.",
-      items: [
-        {
-          title: "My reminder didn't come",
-          body: "I locked my screen on a real walk, and no reminder came. My Apple Watch Shortcut had opened Strut in Safari, and on iPhone only the installed app can send reminders. The walk now starts in the app, and the browser version tells you reminders won't come.",
-          links: [{ label: "The fix", href: `${REPO}/pull/32` }],
-        },
-        {
-          title: "The app forgot my name",
-          body: "The first time I saved my name, the form went blank and asked again. Saving it had created my guest account, and the page thought I was someone new. I added a test for that moment.",
-          links: [{ label: "The fix", href: `${REPO}/pull/31` }],
-        },
-        {
-          title: "A permission my local tests missed",
-          body: "Saving a name failed on the real database. New Supabase projects block a table until you allow it, and my test database allowed it by default. The tests now start blocked too.",
-        },
-      ],
-    },
-    {
       id: "rooms",
       title: "Walk with friends",
       status: "In progress",
@@ -80,6 +50,53 @@ export const strutCaseStudy = {
       ],
     },
     {
+      id: "checks",
+      title: "How I checked it",
+      intro: "Automated tests run on every pull request. The most useful ones came from real problems on my phone.",
+      items: [
+        {
+          title: "Several browsers in one crew",
+          body: "One test opens several browsers in one crew. One phone clock is 45 seconds fast and another is 30 seconds slow, and the countdowns still have to match. I broke the clock fix on purpose to check that the test fails.",
+          links: [{ label: "The browser test", href: `${REPO}/pull/40` }],
+        },
+        {
+          title: "Database rules tested in SQL",
+          body: "The tests check who can read and change each crew. I weakened each rule on purpose to check that its test fails.",
+          links: [{ label: "The SQL tests", href: `${REPO}/tree/main/supabase/tests` }],
+        },
+      ],
+    },
+    {
+      id: "how",
+      title: "How I built it",
+      paragraphs: [
+        "Strut is my idea. I decide what goes in, test it on my own iPhone and Apple Watch, and change what doesn't work on a real walk. I built it with Claude Code, an AI coding assistant that writes much of the code.",
+        "I typed the fix that lets only your own phone cancel your reminders. Claude explained the ideas, gave me some of the lines and reviewed each step.",
+      ],
+      links: [{ label: "The fix", href: `${REPO}/pull/97` }],
+    },
+    {
+      id: "real-walks",
+      title: "What I learned on real walks",
+      intro: "I found these on my own phone. My tests didn't catch any of them.",
+      items: [
+        {
+          title: "My reminder didn't come",
+          body: "I locked my screen on a real walk, and no reminder came. My Apple Watch Shortcut had opened Strut in Safari, and on iPhone only the installed app can send reminders. The walk now starts in the app, and the browser version tells you reminders won't come.",
+          links: [{ label: "The fix", href: `${REPO}/pull/32` }],
+        },
+        {
+          title: "The app forgot my name",
+          body: "The first time I saved my name, the form went blank and asked again. Saving it had created my guest account, and the page thought I was someone new. I added a test for that moment.",
+          links: [{ label: "The fix", href: `${REPO}/pull/31` }],
+        },
+        {
+          title: "A permission my local tests missed",
+          body: "Saving a name failed on the real database. New Supabase projects block a table until you allow it, and my test database allowed it by default. The tests now start blocked too.",
+        },
+      ],
+    },
+    {
       id: "decisions",
       title: "Decisions I made",
       items: [
@@ -105,23 +122,6 @@ export const strutCaseStudy = {
             { label: "The new look", href: `${REPO}/pull/43` },
             { label: "The ready screen", href: `${REPO}/pull/50` },
           ],
-        },
-      ],
-    },
-    {
-      id: "checks",
-      title: "How I checked it",
-      intro: "Automated tests run on every pull request. The most useful ones came from real problems on my phone.",
-      items: [
-        {
-          title: "Several browsers in one crew",
-          body: "One test opens several browsers in one crew. One phone clock is 45 seconds fast and another is 30 seconds slow, and the countdowns still have to match. I broke the clock fix on purpose to check that the test fails.",
-          links: [{ label: "The browser test", href: `${REPO}/pull/40` }],
-        },
-        {
-          title: "Database rules tested in SQL",
-          body: "The tests check who can read and change each crew. I weakened each rule on purpose to check that its test fails.",
-          links: [{ label: "The SQL tests", href: `${REPO}/tree/main/supabase/tests` }],
         },
       ],
     },
