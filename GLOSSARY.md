@@ -23,10 +23,10 @@ A project Anna hasn't committed to building yet.
 A project Anna has committed to but not started.
 
 **In progress**:
-A project being built that isn't publicly usable yet.
+A project still being built towards its first full version. People may already be able to try it.
 
 **Live**:
-A project anyone can use publicly, even if work on it continues.
+A project whose first full version anyone can use, even if work on it continues.
 _Avoid_: Shipped, Released, Done
 
 **Sentence case**:

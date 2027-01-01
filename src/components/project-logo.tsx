@@ -23,7 +23,29 @@ function EarlyBootsLogo() {
   );
 }
 
-const LOGOS = { strut: StrutLogo, "early-boots": EarlyBootsLogo };
+function AndagainLogo() {
+  return (
+    <svg viewBox="0 0 160 160">
+      <rect x="0" y="0" width="160" height="160" rx="0" fill="#161616" />
+      <rect x="6" y="24" width="148" height="112" rx="22" fill="#FFD400" />
+      <rect x="29" y="31" width="102" height="98" rx="8" fill="#161616" />
+      <rect x="14" y="50" width="5" height="60" rx="2.5" fill="#161616" />
+      <rect x="141" y="50" width="5" height="60" rx="2.5" fill="#161616" />
+      <g transform="translate(34 59.45) scale(0.4380952380952381 0.5479066666666668)">
+        <rect x="17" y="4" width="50" height="24" rx="6" fill="#FF5A3C" transform="skewX(-9)" />
+        <rect x="75" y="10" width="20" height="16" rx="6" fill="#FF5A3C" transform="skewX(-9)" />
+        <rect x="103" y="12" width="43" height="22" rx="6" fill="#FF5A3C" transform="skewX(-9)" />
+        <rect x="153" y="2" width="58" height="27" rx="6" fill="#FF5A3C" transform="skewX(-9)" />
+        <rect x="13" y="48" width="54" height="24" rx="6" fill="#FF5A3C" transform="skewX(-9)" />
+        <rect x="75" y="42" width="44" height="22" rx="6" fill="#FF5A3C" transform="skewX(-9)" />
+        <rect x="127" y="48" width="20" height="16" rx="6" fill="#FF5A3C" transform="skewX(-9)" />
+        <rect x="155" y="45" width="56" height="28" rx="6" fill="#FF5A3C" transform="skewX(-9)" />
+      </g>
+    </svg>
+  );
+}
+
+const LOGOS = { strut: StrutLogo, "early-boots": EarlyBootsLogo, andagain: AndagainLogo };
 
 export type LogoName = keyof typeof LOGOS;
 

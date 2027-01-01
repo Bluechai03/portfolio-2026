@@ -681,6 +681,7 @@
 
 .strut,
 .boots,
+.andagain,
 .experience,
 .about,
 .site-footer {
@@ -988,6 +989,36 @@ pre {
   margin-top: 1.125rem;
   font-size: 0.875rem;
   text-align: center;
+}
+
+.andagain {
+  padding-block: 4rem clamp(110px, 12vw, 180px);
+  background: var(--paper);
+}
+
+/* A project's name, with its status beside it. */
+.title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.app-phone {
+  width: min(320px, 78%);
+  margin-inline: auto;
+  padding: 10px;
+  border-radius: 30px 32px 31px 33px;
+  background: #161616;
+  box-shadow: calc(var(--sx) * 16px) 14px 0 rgb(0 0 0 / 0.26);
+  transform: rotate(2deg);
+}
+
+.app-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
 }
 
 .experience {

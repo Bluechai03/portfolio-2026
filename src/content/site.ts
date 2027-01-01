@@ -87,6 +87,21 @@ export const site = {
         { label: "See what I chose and why", href: "/work/early-boots" },
       ],
     },
+    {
+      title: "Andagain",
+      description:
+        "Learn a dance from a video on your phone. Mirror it, slow it down and loop the part you're learning. Your videos are never uploaded.",
+      status: "In progress",
+      myPart: {
+        lead: "I came up with the idea and I decide how it works.",
+        rest: "I test it on my own iPhone. In the first version, the loop jumped from count to count while I dragged it. Now it follows your finger and snaps to the count when you let go. Next, I'm adding saved loops and a way to open it offline. Built with Claude Code.",
+      },
+      builtWith: ["Next.js", "React", "TypeScript", "IndexedDB", "Tailwind CSS", "Playwright"],
+      links: [
+        { label: "Open Andagain", href: "https://dance-practice-ten.vercel.app" },
+        { label: "See the code", href: "https://github.com/Bluechai03/dance-practice" },
+      ],
+    },
   ],
   contactHeading: "Let's talk!",
   contactSupport:

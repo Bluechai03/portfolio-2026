@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, within } from "@testing-library/react";
 import Home from "@/app/page";
 import { site } from "@/content/site";
 
@@ -15,11 +15,14 @@ describe("home page", () => {
     }
   });
 
-  it("shows only Live projects, each with a working link", () => {
+  it("links every project, and says which ones are still in progress", () => {
     const { container } = render(<Home />);
     const work = container.querySelector("#work")!;
     for (const project of site.projects) {
-      expect(project.status).toBe("Live");
+      const section = within(work as HTMLElement).getByRole("region", { name: project.title });
+      const label = within(section).queryByText("In progress");
+      if (project.status === "Live") expect(label, project.title).toBeNull();
+      else expect(label, project.title).not.toBeNull();
       for (const link of project.links) {
         const anchor = work.querySelector(`a[href="${link.href}"]`);
         expect(anchor, link.label).not.toBeNull();
