@@ -21,8 +21,8 @@ describe("site content", () => {
 
   it("says what Anna did on every project, and how it was made", () => {
     for (const project of site.projects) {
-      expect(project.myPart.lead, project.title).toMatch(/^(Built|Made) /);
-      expect(project.myPart.rest, project.title).toMatch(/\bI\b/);
+      expect(project.myPart.lead, project.title).toMatch(/^I /);
+      expect(project.myPart.rest, project.title).toMatch(/\b(Built|Made) (with|by) /);
     }
   });
 

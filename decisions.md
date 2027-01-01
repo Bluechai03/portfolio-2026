@@ -132,3 +132,9 @@
 - The roads are one model, seen from above and then drawn from the side, so the height at every crossing can be checked. The cars drive between the levels.
 - This replaces the butterfly, the two level bridges and the ramp to the road in front.
 - Rests on: the interchange tests in src/__tests__/paper.test.ts and e2e/paper.spec.ts.
+
+## 2027-01-01 · Each project starts with what Anna did
+- Decided by: the designer
+- Why: the bold text is what people read first, and it says what Anna decided. "Built with Claude Code" stays on every project, as the last sentence.
+- This replaces the bold "Built with Claude Code" label from 2026-12-27.
+- Rests on: the project test in src/__tests__/site-content.test.ts.

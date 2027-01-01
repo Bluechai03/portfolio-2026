@@ -9,7 +9,7 @@ export const strutCaseStudy = {
   support:
     "A timer for Japanese interval walking, and what I learned from using it on real walks.",
   // The facts on this page were checked against the app and its code on this date.
-  asOf: "28 December 2026",
+  asOf: "1 January 2027",
   sections: [
     {
       id: "why",
@@ -24,7 +24,9 @@ export const strutCaseStudy = {
       title: "How I built it",
       paragraphs: [
         "Strut is my idea. I decide what goes in, test it on my own iPhone and Apple Watch, and change what doesn't work on a real walk. I built it with Claude Code, an AI coding assistant that writes much of the code.",
+        "I typed the fix that lets only your own phone cancel your reminders. Claude explained the ideas, gave me some of the lines and reviewed each step.",
       ],
+      links: [{ label: "The fix", href: `${REPO}/pull/97` }],
     },
     {
       id: "real-walks",
