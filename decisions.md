@@ -138,3 +138,12 @@
 - Why: the bold text is what people read first, and it says what Anna decided. "Built with Claude Code" stays on every project, as the last sentence.
 - This replaces the bold "Built with Claude Code" label from 2026-12-27.
 - Rests on: the project test in src/__tests__/site-content.test.ts.
+
+## 2027-01-01 · Andagain is on the home page while it's still in progress
+- Decided by: the designer asked for the card and its "In progress" label. Claude Code chose the layout.
+- Why: anyone can already try the app, and the label says it isn't finished. Only unfinished projects show a label, because "Live" on the others says nothing new. "In progress" in GLOSSARY.md now means the first full version isn't done, even if people can try it.
+- The card shows a picture of the app instead of a small demo. The app has its own sample dance, one tap away.
+- The dancer in the picture is a real one, because the designer asked for something more realistic than the app's drawn sample dance. The clip is a free stock video from Mixkit (mixkit.co, "Five young people dancing a choreography in the street"), cropped, brightened a little and opened in the real app. The designer chose it because the dancer faces the camera, as in a choreography class. It is under the Mixkit Stock Video Free License (mixkit.co/license), which doesn't ask for a credit.
+- The phone has the shape of an iPhone 17 (a 402 by 874 screen), because the designer asked for it. The picture shows the app filling the whole screen, as it does when opened from the Home Screen.
+- Rejected: a case study page for now. It comes after the designer has learned a whole dance with the app.
+- Rests on: the project test in src/__tests__/home-page.test.tsx.

@@ -6,6 +6,7 @@ A visitor moves between the sections of the home page and the other pages. Every
 
 - `way-sections` goes to a section of the home page from the header.
 - `way-projects` opens each project's page and comes back.
+- `way-in-progress` shows the project that is still being built, with its label and links.
 - `way-notes` opens the build notes and the playground.
 - `way-old-address` sends the old `/system` address to the build notes.
 - `way-skip` lets a keyboard user skip the header.
@@ -14,7 +15,7 @@ A visitor moves between the sections of the home page and the other pages. Every
 ## How to get to it (user POV)
 
 - Choose `Work`, `Experience`, `About` or `Contact` in the header of the home page, or `See my work`.
-- Choose `Read the case study` or `See what I chose and why` under a project.
+- Choose `Read the case study` or `See what I chose and why` under a project. Andagain has `Open Andagain` and `See the code`, which leave the site.
 - Choose `How I built this site` at the bottom of any page, and `Playground` at the top of the build notes.
 - Choose `Back home` or `Anna Montero` at the top of any other page.
 
@@ -28,6 +29,7 @@ Preconditions:
 - **A project.** Run `$C click link "Read the case study : Strut"` and `$C see-page /work/interval-walking-timer`. The heading is `Strut`.
 - **Back.** Run `$C click link "Back home"` and `$C see-page /`.
 - **The other project.** Run `$C click link "See what I chose and why : Early Boots"` and `$C see-page /work/early-boots`. The heading is `Early Boots`.
+- **The project in progress.** Run `$C scroll-to heading "Andagain"`, `$C see "In progress"`, `$C link "Open Andagain"`, `$C link "See the code : Andagain"` and `$C shot find-your-way/andagain`. The first address is the dance app and the second is its repo. The picture shows the label beside or under the name, and the app on a phone.
 - **Build notes.** Run `$C click link "How I built this site"` and `$C see-page /how-its-built`.
 - **Playground.** Run `$C click link "Playground"` and `$C see-page /playground`.
 - **Old address.** Run `$C open /system`. The `url` ends with `/how-its-built`.

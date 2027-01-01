@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { HikeMap } from "@/components/hike-map";
 import { LinkRow } from "@/components/link-row";
 import { Backdrop, CutEdge, Sheet, Standing } from "@/components/paper/cut-paper";
@@ -5,9 +6,9 @@ import { Lit } from "@/components/paper/lit";
 import { ProjectLogo } from "@/components/project-logo";
 import { StrutTimer, StrutWalk, StrutWalker } from "@/components/strut-walk";
 import { site } from "@/content/site";
-import { Button } from "@/design-system";
+import { Badge, Button } from "@/design-system";
 
-const [strut, earlyBoots] = site.projects;
+const [strut, earlyBoots, andagain] = site.projects;
 
 const RIDGE_HEIGHT = 300;
 const FAR_RIDGE = "M0 170C180 110 340 190 560 150S920 70 1120 130S1340 190 1440 150";
@@ -81,11 +82,39 @@ function EarlyBoots() {
   );
 }
 
+function Andagain() {
+  return (
+    <Lit className="andagain" aria-labelledby="andagain-heading">
+      <CutEdge color="var(--paper)" cut="b" />
+      <div className="wrap two-columns">
+        <div>
+          <ProjectLogo name="andagain" />
+          <div className="title-line">
+            <h2 id="andagain-heading" className="paper-title">{andagain.title}</h2>
+            <Badge>{andagain.status}</Badge>
+          </div>
+          <ProjectWords project={andagain} variant="dark" />
+        </div>
+        <div className="app-phone">
+          <Image
+            src="/work/andagain/practice.webp"
+            width={804}
+            height={1748}
+            sizes="270px"
+            alt="Practicing in Andagain: a video of a dancer facing the camera with both arms out and two others dancing behind, mirrored at half speed, with one 8-count repeating between two yellow handles"
+          />
+        </div>
+      </div>
+    </Lit>
+  );
+}
+
 export function Projects() {
   return (
     <div id="work">
       <Strut />
       <EarlyBoots />
+      <Andagain />
     </div>
   );
 }
