@@ -98,9 +98,9 @@ function Andagain() {
         <div className="app-phone">
           <Image
             src="/work/andagain/practice.webp"
-            width={780}
-            height={1328}
-            sizes="320px"
+            width={804}
+            height={1748}
+            sizes="270px"
             alt="Practicing in Andagain: a video of a dancer facing the camera with both arms out and two others dancing behind, mirrored at half speed, with one 8-count repeating between two yellow handles"
           />
         </div>
