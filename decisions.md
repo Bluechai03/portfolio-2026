@@ -147,3 +147,10 @@
 - The phone has the shape of an iPhone 17 (a 402 by 874 screen), because the designer asked for it. The picture shows the app filling the whole screen, as it does when opened from the Home Screen.
 - Rejected: a case study page for now. It comes after the designer has learned a whole dance with the app.
 - Rests on: the project test in src/__tests__/home-page.test.tsx.
+
+## 2027-01-01 · Andagain comes before Early Boots, and the proof is easier to find
+- Decided by: the designer said yes to the three changes. Claude Code suggested them and wrote the text.
+- Why: Andagain is the main project, and its card now says that the phone makes the new video itself.
+- The first sentence of the home page names dashboards, real-time data and API routes, which were only in Experience before.
+- The Strut card links to the fix the designer typed. The case study links to the access rules, and says that its browser test covers someone who joins late.
+- Rests on: the project tests in src/__tests__/site-content.test.ts and the evidence test in src/__tests__/strut-case-study.test.tsx.

@@ -56,13 +56,19 @@ export const strutCaseStudy = {
       items: [
         {
           title: "Several browsers in one crew",
-          body: "One test opens several browsers in one crew. One phone clock is 45 seconds fast and another is 30 seconds slow, and the countdowns still have to match. I broke the clock fix on purpose to check that the test fails.",
-          links: [{ label: "The browser test", href: `${REPO}/pull/40` }],
+          body: "One test opens several browsers in one crew. One phone clock is 45 seconds fast and another is 30 seconds slow, and the countdowns still have to match. The slow one joins after the walk has started. I broke the clock fix on purpose to check that the test fails.",
+          links: [
+            { label: "The browser test", href: `${REPO}/blob/main/e2e/rooms.spec.ts` },
+            { label: "When I added it", href: `${REPO}/pull/40` },
+          ],
         },
         {
           title: "Database rules tested in SQL",
           body: "The tests check who can read and change each crew. I weakened each rule on purpose to check that its test fails.",
-          links: [{ label: "The SQL tests", href: `${REPO}/tree/main/supabase/tests` }],
+          links: [
+            { label: "The rules", href: `${REPO}/blob/main/docs/security.md` },
+            { label: "The SQL tests", href: `${REPO}/tree/main/supabase/tests` },
+          ],
         },
       ],
     },

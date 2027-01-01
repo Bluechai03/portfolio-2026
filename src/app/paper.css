@@ -440,6 +440,14 @@
   font-weight: 500;
 }
 
+/* On a 390px phone the text only just needed a sixth line in our font, and not in the one shown before it arrives, so
+   the page jumped. A little more room gives five lines in both. Run e2e/stability.spec.ts when the words change. */
+@media (max-width: 440px) {
+  .hero-support {
+    margin-right: -0.5rem;
+  }
+}
+
 .hero-links,
 .link-line,
 .footer-links {
