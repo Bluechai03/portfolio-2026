@@ -63,8 +63,8 @@ export const site = {
         "I wanted a walking routine that's easy to follow and easy to stick with. Strut is a timer for Japanese interval walking: 3 minutes fast, 3 minutes slow. It tells you when to switch, and you follow along. You can walk with friends too, and everyone's countdown stays in sync.",
       status: "Live",
       myPart: {
-        lead: "Built with Claude Code, from my own idea.",
-        rest: "I decide every feature and test it on my own walks.",
+        lead: "I came up with Strut and I decide every feature.",
+        rest: "I test it on my own walks. On one of them my reminder never came, because iPhones only allow reminders from the installed app. Now the walk starts there. Built with Claude Code.",
       },
       builtWith: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Playwright"],
       links: [
@@ -78,8 +78,8 @@ export const site = {
         "A demo website for a made-up hiking company. The hikes are real places in the UAE, and there are no fake reviews. Walk along a 3D route and see which hike you'd pick.",
       status: "Live",
       myPart: {
-        lead: "Built with Claude Code.",
-        rest: "I chose the idea and the design, and made the product decisions.",
+        lead: "I chose the idea and the design.",
+        rest: "It only has four maps, and I didn't want to add a 3D library just for that. Built with Claude Code.",
       },
       builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
       links: [

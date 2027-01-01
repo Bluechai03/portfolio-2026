@@ -69,6 +69,7 @@ export function StrutCaseStudy() {
             {"intro" in section && <p>{section.intro}</p>}
             {"paragraphs" in section &&
               section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {"links" in section && <LinkRow links={section.links} className="mt-1" />}
             {"items" in section && (
               <ul className="space-y-8">
                 {section.items.map((item) => (
