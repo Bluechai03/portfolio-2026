@@ -8,7 +8,7 @@ import { StrutTimer, StrutWalk, StrutWalker } from "@/components/strut-walk";
 import { site } from "@/content/site";
 import { Badge, Button } from "@/design-system";
 
-const [strut, earlyBoots, andagain] = site.projects;
+const [strut, andagain, earlyBoots] = site.projects;
 
 const RIDGE_HEIGHT = 300;
 const FAR_RIDGE = "M0 170C180 110 340 190 560 150S920 70 1120 130S1340 190 1440 150";
@@ -66,26 +66,10 @@ function Strut() {
   );
 }
 
-function EarlyBoots() {
-  return (
-    <Lit className="boots" aria-labelledby="boots-heading">
-      <CutEdge color="var(--accent)" />
-      <div className="wrap two-columns">
-        <div className="boots-words">
-          <ProjectLogo name="early-boots" />
-          <h2 id="boots-heading" className="paper-title">{earlyBoots.title}</h2>
-          <ProjectWords project={earlyBoots} variant="dark" />
-        </div>
-        <HikeMap />
-      </div>
-    </Lit>
-  );
-}
-
 function Andagain() {
   return (
     <Lit className="andagain" aria-labelledby="andagain-heading">
-      <CutEdge color="var(--paper)" cut="b" />
+      <CutEdge color="var(--paper)" />
       <div className="wrap two-columns">
         <div>
           <ProjectLogo name="andagain" />
@@ -109,12 +93,28 @@ function Andagain() {
   );
 }
 
+function EarlyBoots() {
+  return (
+    <Lit className="boots" aria-labelledby="boots-heading">
+      <CutEdge color="var(--accent)" cut="b" />
+      <div className="wrap two-columns">
+        <div className="boots-words">
+          <ProjectLogo name="early-boots" />
+          <h2 id="boots-heading" className="paper-title">{earlyBoots.title}</h2>
+          <ProjectWords project={earlyBoots} variant="dark" />
+        </div>
+        <HikeMap />
+      </div>
+    </Lit>
+  );
+}
+
 export function Projects() {
   return (
     <div id="work">
       <Strut />
-      <EarlyBoots />
       <Andagain />
+      <EarlyBoots />
     </div>
   );
 }
