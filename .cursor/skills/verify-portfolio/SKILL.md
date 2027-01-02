@@ -24,7 +24,7 @@ $env:CI = '1'
 $run = Join-Path '.verify' ([guid]::NewGuid().ToString())
 $env:PLAYWRIGHT_HTML_OUTPUT_DIR = "$run/report"
 $env:PLAYWRIGHT_HTML_OPEN = 'never'
-pnpm test:e2e e2e/home.spec.ts -g 'opens the Strut case study from the work section' --workers=2 --retries=0 --trace=on --reporter=list,html --output "$run/results"
+pnpm test:e2e e2e/home.spec.ts -g 'opens the Strut case study from the work section' --workers=2 --retries=0 --trace=on --reporter=html --output "$run/results"
 ```
 
 Use a dedicated shell so these environment variables stay local. Keep CI enabled so Playwright rejects an occupied port instead of reusing its server. Replace the spec and filter with the feature map command when checking another path.
