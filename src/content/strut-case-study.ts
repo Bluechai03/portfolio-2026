@@ -9,14 +9,14 @@ export const strutCaseStudy = {
   support:
     "A timer for Japanese interval walking, and what I learned from using it on real walks.",
   // The facts on this page were checked against the app and its code on this date.
-  asOf: "1 January 2027",
+  asOf: "2 January 2027",
   sections: [
     {
       id: "why",
       title: "Why I made it",
       paragraphs: [
         "I wanted a walking routine that's easy to follow and easy to stick with. Japanese interval walking is three minutes fast, three minutes slow, five rounds. I didn't want to keep checking a clock while I walk.",
-        "Strut beeps and tells you out loud when to switch, and you just follow along. It keeps the screen on, shows a target heart rate, and installs on your Home Screen.",
+        "Strut beeps and tells you when to switch pace. It keeps the screen on if you like to see the countdown, and you can install it on your Home Screen.",
       ],
     },
     {
@@ -55,6 +55,14 @@ export const strutCaseStudy = {
       intro: "Automated tests run on every pull request. The most useful ones came from real problems on my phone.",
       items: [
         {
+          title: "How reminder requests are limited",
+          body: "Starting, testing or canceling reminders takes server work. Strut limits how often each action can be requested. The code can use a database count so servers share the same limit. Tests check what happens when requests go over it.",
+          links: [
+            { label: "Rate limits", href: `${REPO}/pull/79` },
+            { label: "The follow-up fix", href: `${REPO}/pull/90` },
+          ],
+        },
+        {
           title: "Several browsers in one crew",
           body: "One test opens several browsers in one crew. One phone clock is 45 seconds fast and another is 30 seconds slow, and the countdowns still have to match. The slow one joins after the walk has started. I broke the clock fix on purpose to check that the test fails.",
           links: [
@@ -76,7 +84,7 @@ export const strutCaseStudy = {
       id: "how",
       title: "How I built it",
       paragraphs: [
-        "Strut is my idea. I decide what goes in, test it on my own iPhone and Apple Watch, and change what doesn't work on a real walk. I built it with Claude Code, an AI coding assistant that writes much of the code.",
+        "I decide what goes into Strut, review the changes and try them on walks with my iPhone and Apple Watch. Claude Code writes most of the code.",
         "I typed the fix that lets only your own phone cancel your reminders. Claude explained the ideas, gave me some of the lines and reviewed each step.",
       ],
       links: [{ label: "The fix", href: `${REPO}/pull/97` }],
@@ -90,6 +98,15 @@ export const strutCaseStudy = {
           title: "My reminder didn't come",
           body: "I locked my screen on a real walk, and no reminder came. My Apple Watch Shortcut had opened Strut in Safari, and on iPhone only the installed app can send reminders. The walk now starts in the app, and the browser version tells you reminders won't come.",
           links: [{ label: "The fix", href: `${REPO}/pull/32` }],
+        },
+        {
+          title: "My reminders replaced each other",
+          body: "On my iPhone, a new reminder could replace the last one without showing a banner. The test button in Settings helped me see it happen. Each reminder now gets its own notification tag. If reminders stop reaching your phone, Strut tells you and offers a fix.",
+          links: [
+            { label: "The test button", href: `${REPO}/pull/59` },
+            { label: "Separate reminders", href: `${REPO}/pull/60` },
+            { label: "Fix reminders", href: `${REPO}/pull/62` },
+          ],
         },
         {
           title: "The app forgot my name",
@@ -106,6 +123,11 @@ export const strutCaseStudy = {
       id: "decisions",
       title: "Decisions I made",
       items: [
+        {
+          title: "Effort comes first",
+          body: "My heart rate took a while to catch up when I changed pace, so I made effort the first thing Strut shows. On the fast parts, you should be able to get out a short sentence. On the slow parts, you can chat. If you enter your age, Strut also shows a rough heart rate guide for the fast parts.",
+          links: [{ label: "The change", href: `${REPO}/pull/61` }],
+        },
         {
           title: "I dropped step counting and the step goal",
           body: "A web page can't read your Watch's Health data. I tried a Shortcut that could, but everyone would have to set up about eleven actions by hand. Your Watch and iPhone already show your steps.",
@@ -139,7 +161,7 @@ export const strutCaseStudy = {
     { src: "/work/strut/strut-done.png", alt: "Strut's finished screen on a green background: Walk complete, 30:00 in very large numbers, Well done, 15 min fast, 15 min slow and 5 rounds, the filled effort strip and an amber Go again button.", caption: "Walk complete" },
   ],
   screenshotNote:
-    "Screenshots from a phone-sized browser window. The last one shows a saved walk.",
+    "Screenshots from a phone-sized browser window. The walking screen shows the earlier heart rate guidance. The last one shows a saved walk.",
   links: [
     { label: "Open the app", href: "https://strutwalk.vercel.app" },
     { label: "View the code on GitHub", href: REPO },
