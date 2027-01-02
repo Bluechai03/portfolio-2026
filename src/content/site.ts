@@ -91,13 +91,13 @@ export const site = {
     {
       title: "Early Boots",
       description:
-        "A demo website for a made-up hiking company. The hikes are real places in the UAE, and there are no fake reviews. Walk along a 3D route and see which hike you'd pick.",
+        "A made-up hiking company with four real hikes in the UAE. Pick a hike, turn the 3D map and move the group along the trail. Watch the shadows change as the sun moves across the sky.",
       status: "Live",
       myPart: {
-        lead: "I chose the idea and the design.",
-        rest: "It only has four maps, and I didn't want to add a 3D library just for that. Built with Claude Code.",
+        lead: "I chose the design and tested the demo.",
+        rest: "The first version had a flat drawing of a mountain. I replaced it with maps you can explore. Next, I'll write a story where you guide the group around Wadi Shawka Dam. Built with Claude Code and Codex.",
       },
-      builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Playwright"],
+      builtWith: ["Next.js", "React", "TypeScript", "WebGL", "Strapi", "Playwright"],
       links: [
         { label: "Open the demo", href: "https://early-boots.vercel.app" },
         { label: "See what I chose and why", href: "/work/early-boots" },
